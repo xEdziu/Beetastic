@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.honey.NectarProfile;
 
-/** Full hives show the honey of their variety and follow changes of the synced batch. */
+/** Full hives, placed and as items, show the honey of their variety; placed ones follow changes of the batch. */
 public class HiveAccentClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -40,6 +40,7 @@ public class HiveAccentClientGameTest implements FabricClientGameTest {
 				context.takeScreenshot("hive-accents-updated");
 
 				verifyPlacingFromItem(context, world, origin);
+				HiveItemScene.verify(context, world, origin);
 				HiveScene.aimAtHives(world.getServer(), origin);
 			}
 

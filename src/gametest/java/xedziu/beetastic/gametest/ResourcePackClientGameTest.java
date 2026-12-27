@@ -136,6 +136,8 @@ public class ResourcePackClientGameTest implements FabricClientGameTest {
 				assertItemSprite(client, NectarProducts.honeycomb(profile, 1), "item/honeycomb" + suffix);
 			}
 			assertItemSprite(client, new ItemStack(Items.HONEY_BOTTLE), "item/honey_bottle");
+			// Hive items keep their variety with the pack's model and textures.
+			HiveItemScene.assertSprites(client);
 			if (pack.equals("shape")) {
 				assertPackShape(client, origin.offset(2, HiveScene.BEEHIVE_Y, 0));
 				assertPackShape(client, origin.offset(2, HiveScene.BEE_NEST_Y, 0));

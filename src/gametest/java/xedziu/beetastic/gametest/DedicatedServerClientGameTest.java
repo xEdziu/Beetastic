@@ -287,7 +287,7 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 
 		context.getInput().pressKey(options -> options.keyInventory);
 		context.waitTicks(5);
-		context.takeScreenshot("hive-items-inventory");
+		context.takeScreenshot("dedicated-hive-items-inventory");
 		context.setScreen(() -> null);
 
 		// Hotbar order follows the profiles: wildflower, dandelion, cornflower, first hives, then nests.
@@ -295,7 +295,7 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 			int hotbar = slot;
 			context.getInput().pressKey(options -> options.keyHotbarSlots[hotbar]);
 			context.waitTicks(15);
-			context.takeScreenshot("hive-item-in-hand-" + NectarProfile.values()[slot].id().getPath());
+			context.takeScreenshot("dedicated-hive-item-in-hand-" + NectarProfile.values()[slot].id().getPath());
 		}
 		server.runCommand("clear @a");
 	}
