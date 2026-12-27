@@ -1,75 +1,143 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="A Minecraft bee flying against a blue sky">
+</p>
+
 # Beetastic
 
-Beetastic to utrzymana w stylu vanilla przebudowa pszczół i miodu z Minecrafta
-dla Fabrica. Pszczoły wytwarzają różne odmiany miodu z kwiatów, które zapylają,
-pozostając przy tym znajomymi pszczołami z vanilli.
+One vanilla bee, many honeys: the flowers around the hive decide what you harvest.
 
-Butelki i plastry miodu odmianowego znajdują się w osobnej karcie trybu
-kreatywnego „Beetastic” (oraz w wyszukiwarce).
+**English** | [Polski](README.pl.md)
 
-| Miód | Kwiat | Po wypiciu (ponad zwykłą butelkę) |
-|---|---|---|
-| mniszkowy | mlecz | więcej nasycenia (3,6 zamiast 1,2) |
-| chabrowy | chaber | Szybkość I, 10 s |
-| makowy | mak | licznik bezsenności od nowa: 3 dni bez fantomów |
-| orchideowy | niebieska orchidea | Oddech łodzika I, 10 s |
-| czosnkowy | czosnek | Ognioodporność I, 6 s |
-| margaretkowy | margaretka | Regeneracja I, 5 s |
-| słonecznikowy | słonecznik | Pośpiech I, 20 s |
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-green)
+![Loader: Fabric](https://img.shields.io/badge/loader-Fabric-beige)
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)
 
-Pozostałe kwiaty (np. tulipany) dają zwykły miód wielokwiatowy. Miody orchideowy, czosnkowy i słonecznikowy są
-niepospolite (inny kolor nazwy).
+Beetastic is a Fabric mod that gives Minecraft's bees and honey a little more depth while keeping the vanilla feel.
+There are no new bee species and no new machines. Your bees visit flowers as they always have, and the honey in the
+hive takes after them. Plant cornflowers around an apiary and you get cornflower honey; mix the flowers and you get
+ordinary wildflower honey.
 
-Opis butelki pokazuje, co daje wypicie: efekty tak jak przy miksturach, a dla miodu mniszkowego i makowego
-krótką linię tekstu.
+![Honey bottles and honeycombs of the eight kinds, each in its own colour](docs/images/honey-items.png)
 
-Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany, a w opisie takiego
-przedmiotu w ekwipunku widać także nazwę miodu.
+*Bottles and honeycombs. "vanilla" is wildflower honey; the other labels name the flower.*
 
-## Osiągnięcia
+![Full hives and bee nests showing honey in the colour of each variety](docs/images/honey-hives.png)
 
-Dochodzą do zakładki „Rolnictwo” z vanilli:
+*A full hive or bee nest shows the colour of its honey, and so do the drips.*
 
-| Osiągnięcie | Jak zdobyć |
+![Full hives and bee nests with three kinds of honey, next to a hive and nest that are not full yet](docs/images/full-hives.png)
+
+*From left to right: wildflower, dandelion and cornflower honey, then a hive and a nest that are not full yet
+(level 4 of 5), so they show no honey.*
+
+## Features
+
+### How a variety is decided
+
+A hive needs five deliveries of nectar to fill up, the same as in vanilla. Beetastic remembers which flower each
+delivery came from:
+
+- if at least 3 of the 5 deliveries come from one flower in the table below, the hive gives that variety;
+- otherwise it gives wildflower honey, which is the ordinary vanilla honey.
+
+### The honeys
+
+| Honey | Flower | Effect of drinking a bottle, on top of the vanilla one | Rarity |
+|---|---|---|---|
+| Dandelion | Dandelion | more saturation (3.6 instead of 1.2) | common |
+| Cornflower | Cornflower | Speed I, 10 s | common |
+| Poppy | Poppy | resets your time without sleep: no phantoms for 3 days | common |
+| Orchid | Blue Orchid | Breath of the Nautilus I, 10 s | uncommon |
+| Allium | Allium | Fire Resistance I, 6 s | uncommon |
+| Daisy | Oxeye Daisy | Regeneration I, 5 s | common |
+| Sunflower | Sunflower | Haste I, 20 s | uncommon |
+
+All other flowers, tulips included, give wildflower honey. Uncommon honeys have a differently coloured name. A
+bottle's tooltip tells you what drinking it does.
+
+### Harvesting
+
+- **Glass bottle** on a full hive or nest: a bottle of that variety.
+- **Shears**: honeycombs of that variety, in its colour.
+- **Dispenser** with a bottle or shears: the same varieties a player would get.
+- **Silk Touch**: a moved hive or nest keeps its nectar. The tooltip of a full one names the variety.
+
+Everything else about hives, campfires, comparators and bees works as in vanilla.
+
+### Recipes
+
+Every variety of honey bottle and honeycomb works wherever the ordinary one does: honey block, sugar, candle, beehive,
+waxing copper. Any four honeycombs, mixed ones too, make an ordinary honeycomb block.
+
+The varieties have their own creative tab, "Beetastic", and can be found with the creative search.
+
+### Advancements
+
+Five advancements join the vanilla Husbandry tab:
+
+| Advancement | How to get it |
 |---|---|
-| Z jednego kwiatu | zdobądź butelkę albo plaster miodu odmianowego |
-| Koneser miodu | wypij miód każdej z siedmiu odmian (wyzwanie, 50 punktów doświadczenia) |
-| Z całym dobytkiem | przenieś ul lub gniazdo razem z nektarem (Jedwabny Dotyk) |
-| Miodowy sen | wypij miód makowy po trzech dniach bez snu |
-| Na gorąco | wypij miód czosnkowy, płonąc |
+| Single Origin | get a bottle or honeycomb of a flower variety |
+| Honey Sommelier | drink all seven varieties (challenge, 50 experience) |
+| Moving House | move a hive or nest together with its nectar |
+| Honey Dreams | drink poppy honey after three days without sleep |
+| Liquid Courage | drink allium honey while on fire |
 
-## Instalacja
+## In development (0.2)
 
-To wersja beta – przed użyciem warto zrobić kopię zapasową świata.
+These are already implemented and come in 0.2. They are **not part of the current beta**:
 
-1. Zainstaluj [Fabric Loader](https://fabricmc.net/use/) w wersji 0.19.3 lub nowszej dla Minecrafta 26.2.
-2. Pobierz [Fabric API](https://modrinth.com/mod/fabric-api) dla Minecrafta 26.2.
-3. Włóż pliki jar Fabric API i Beetastic do folderu `mods`.
+- **Honey cake**, a placeable cake made from honey bottles, wheat, an egg and milk.
+- **Mead**, brewed in a brewing stand from honey and wheat. Its effects last half as long as a potion's, it stacks to
+  16, and every bottle brings Tipsiness: keep drinking and you will feel sick.
+- **Dark honey**, from a wither rose in a flower pot, since a planted one kills the bees (except on Peaceful).
 
-Mod musi być zainstalowany zarówno u gracza (klient), jak i na serwerze.
+## Installation
 
-## Rozwój
-- Minecraft 26.2
-- Fabric Loader i Fabric API
-- JDK 25
+This is a beta. **Back up your world** before using it.
 
-## Testy
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.3 or newer for Minecraft 26.2 (Java 25).
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 26.2.
+3. Download Beetastic from [GitHub Releases](https://github.com/xEdziu/Beetastic/releases).
+4. Put both jar files in your `mods` folder.
 
-Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
+In multiplayer the mod has to be installed on both the server and every client.
+
+## Compatibility
+
+- **Sodium** 0.9.4: tested.
+- **Resource packs** that change the colours of honey can hide the differences between varieties, which may then look
+  like ordinary honey.
+- **Flowers from other mods** give wildflower honey.
+- **Shaders**: not tested.
+
+## For developers
+
+You need JDK 25. Commands for PowerShell, with `JAVA_HOME` pointing at JDK 25:
 
 ```powershell
-.\gradlew.bat runGameTest        # testy serwerowe, bez okna; uruchamiane też przez build i check
-.\gradlew.bat runGameTest -PnaturalTests  # dodatkowo testy z prawdziwymi pszczołami i fantomami (ok. 20 s dłużej)
-.\gradlew.bat runClientGameTest  # test klienta, otwiera okno gry; nie należy do build
-.\gradlew.bat runClientGameTest -Psodium  # to samo z Sodium (z Modrinth, tylko do testów i uruchomień deweloperskich)
+.\gradlew.bat build                           # build the mod; includes the server game tests
+.\gradlew.bat runGameTest                     # server tests, no window
+.\gradlew.bat runGameTest -PnaturalTests      # also the tests with real bees and phantoms (slower, random)
+.\gradlew.bat runClientGameTest               # client test, opens a game window; not part of build
+.\gradlew.bat runClientGameTest -Psodium      # the same with Sodium, for testing only
 ```
 
-Testy `-PnaturalTests` niczego nie przyspieszają sztucznie: pszczoły same znajdują kwiat, zapylają i wracają do ula
-(każdy kwiat, pełny ul z jednego kwiatu, dwa kwiaty naraz, witherowa róża), a fantomy przywołuje mechanizm gry przed
-i po wypiciu miodu makowego. Są losowe i dłuższe, więc nie należą do zwykłego `build` ani do CI.
+The client test saves screenshots to `build/run/clientGameTest/screenshots/`.
 
-Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
+## Bug reports
 
-## Licencja
+Please use [GitHub Issues](https://github.com/xEdziu/Beetastic/issues).
 
-MIT. Zobacz `LICENSE`.
+## Use of AI
+
+AI was used to develop this mod. I do not plan to publish it to any site with Minecraft mods, such as CurseForge or
+Modrinth.
+
+## Licence
+
+The code of Beetastic and the mod's own art are released under the MIT licence, see [LICENSE](LICENSE). The icon and
+the screenshots show Minecraft content, which belongs to Mojang and is not covered by that licence. Apart from the
+picture in the icon, the mod does not include Minecraft textures.
+
+This is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
