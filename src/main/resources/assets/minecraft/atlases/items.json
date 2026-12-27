@@ -17,6 +17,24 @@
         "minecraft:item/honey_bottle",
         "minecraft:item/honeycomb"
       ]
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "beetastic:palettes/mead_key",
+      "permutations": {
+        "beetastic_wildflower": "beetastic:palettes/mead_wildflower",
+        "beetastic_dandelion": "beetastic:palettes/mead_dandelion",
+        "beetastic_cornflower": "beetastic:palettes/mead_cornflower",
+        "beetastic_poppy": "beetastic:palettes/mead_poppy",
+        "beetastic_orchid": "beetastic:palettes/mead_orchid",
+        "beetastic_allium": "beetastic:palettes/mead_allium",
+        "beetastic_daisy": "beetastic:palettes/mead_daisy",
+        "beetastic_sunflower": "beetastic:palettes/mead_sunflower",
+        "beetastic_dark": "beetastic:palettes/mead_dark"
+      },
+      "textures": [
+        "minecraft:item/ominous_bottle"
+      ]
     }
   ]
 }

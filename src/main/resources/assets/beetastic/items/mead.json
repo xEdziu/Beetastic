@@ -1,0 +1,69 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "beetastic:nectar_profile",
+    "cases": [
+      {
+        "when": "beetastic:dandelion",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/dandelion_mead"
+        }
+      },
+      {
+        "when": "beetastic:cornflower",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/cornflower_mead"
+        }
+      },
+      {
+        "when": "beetastic:poppy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/poppy_mead"
+        }
+      },
+      {
+        "when": "beetastic:orchid",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/orchid_mead"
+        }
+      },
+      {
+        "when": "beetastic:allium",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/allium_mead"
+        }
+      },
+      {
+        "when": "beetastic:daisy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/daisy_mead"
+        }
+      },
+      {
+        "when": "beetastic:sunflower",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/sunflower_mead"
+        }
+      },
+      {
+        "when": "beetastic:dark",
+        "model": {
+          "type": "minecraft:model",
+          "model": "beetastic:item/dark_mead"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "beetastic:item/wildflower_mead"
+    }
+  }
+}

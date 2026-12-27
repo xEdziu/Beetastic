@@ -3,7 +3,6 @@ package xedziu.beetastic.honey;
 import java.util.List;
 import java.util.function.Consumer;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
@@ -12,9 +11,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.alchemy.PotionContents;
 
-/** What drinking a honey does on top of the vanilla bottle, and the tooltip lines that say so. */
+/** One thing drinking a honey or a mead does, and the tooltip lines that say so. */
 @FunctionalInterface
-interface DrinkEffect {
+public interface DrinkEffect {
 	DrinkEffect NONE = new DrinkEffect() {
 		@Override
 		public void apply(LivingEntity drinker) {
@@ -33,7 +32,7 @@ interface DrinkEffect {
 	}
 
 	/** A status effect, described by vanilla exactly as on a potion. */
-	record Status(Holder<MobEffect> effect, int seconds) implements DrinkEffect {
+	record Status(Holder<MobEffect> effect, int ticks, int amplifier) implements DrinkEffect {
 		@Override
 		public void apply(LivingEntity drinker) {
 			drinker.addEffect(this.instance());
@@ -44,8 +43,8 @@ interface DrinkEffect {
 			PotionContents.addPotionTooltip(List.of(this.instance()), lines, 1.0F, tickRate);
 		}
 
-		private MobEffectInstance instance() {
-			return new MobEffectInstance(this.effect, this.seconds * SharedConstants.TICKS_PER_SECOND);
+		public MobEffectInstance instance() {
+			return new MobEffectInstance(this.effect, this.ticks, this.amplifier);
 		}
 	}
 }

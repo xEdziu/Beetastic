@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.function.Consumer;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -132,6 +133,6 @@ public enum NectarProfile {
 	}
 
 	private static DrinkEffect effect(Holder<MobEffect> effect, int seconds) {
-		return new DrinkEffect.Status(effect, seconds);
+		return new DrinkEffect.Status(effect, seconds * SharedConstants.TICKS_PER_SECOND, 0);
 	}
 }

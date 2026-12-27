@@ -8,6 +8,6 @@ public class BeetasticClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		VarietalHives.initialize();
-		HoneyBottleTooltip.initialize();
+		DrinkTooltip.initialize();
 	}
 }

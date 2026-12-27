@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 
 import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.honey.NectarBatch;
+import xedziu.beetastic.mead.MeadStrength;
 
 public final class BeetasticComponents {
 	public static final DataComponentType<Identifier> NECTAR_PROFILE = Registry.register(
@@ -28,6 +29,16 @@ public final class BeetasticComponents {
 		DataComponentType.<NectarBatch>builder()
 			.persistent(NectarBatch.CODEC)
 			.networkSynchronized(NectarBatch.STREAM_CODEC)
+			.build()
+	);
+
+	/** How a mead was brewed further; absent on a base mead. */
+	public static final DataComponentType<MeadStrength> MEAD_STRENGTH = Registry.register(
+		BuiltInRegistries.DATA_COMPONENT_TYPE,
+		Beetastic.id("mead_strength"),
+		DataComponentType.<MeadStrength>builder()
+			.persistent(MeadStrength.CODEC)
+			.networkSynchronized(MeadStrength.STREAM_CODEC)
 			.build()
 	);
 

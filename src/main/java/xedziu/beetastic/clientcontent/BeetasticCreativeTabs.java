@@ -15,6 +15,7 @@ import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
+import xedziu.beetastic.mead.MeadEffects;
 
 public final class BeetasticCreativeTabs {
 	private BeetasticCreativeTabs() {
@@ -31,6 +32,7 @@ public final class BeetasticCreativeTabs {
 					output.acceptAll(honeyBottles());
 					output.acceptAll(honeycombs());
 					output.accept(BeetasticBlocks.HONEY_CAKE_ITEM);
+					output.acceptAll(meads());
 				})
 				.build()
 		);
@@ -42,6 +44,13 @@ public final class BeetasticCreativeTabs {
 
 	private static List<ItemStack> honeycombs() {
 		return varietalProfiles().stream().map(profile -> NectarProducts.honeycomb(profile, 1)).toList();
+	}
+
+	private static List<ItemStack> meads() {
+		return Arrays.stream(NectarProfile.values())
+			.flatMap(profile -> MeadEffects.strengths(profile).stream()
+				.map(strength -> NectarProducts.mead(profile, strength)))
+			.toList();
 	}
 
 	private static List<NectarProfile> varietalProfiles() {

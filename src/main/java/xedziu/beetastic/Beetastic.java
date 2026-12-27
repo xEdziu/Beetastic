@@ -13,6 +13,7 @@ import xedziu.beetastic.clientcontent.BeetasticCreativeTabs;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.honey.HiveBatchTransport;
 import xedziu.beetastic.honey.NectarDrinkEffect;
+import xedziu.beetastic.mead.MeadContent;
 
 public class Beetastic implements ModInitializer {
 	public static final String MOD_ID = "beetastic";
@@ -30,6 +31,7 @@ public class Beetastic implements ModInitializer {
 		BeetasticCreativeTabs.initialize();
 		HiveBatchTransport.initialize();
 		NectarDrinkEffect.initialize();
+		MeadContent.initialize();
 
 		LOGGER.info("Beetastic initialized");
 	}

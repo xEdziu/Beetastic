@@ -6,7 +6,10 @@
 		"BeeMixin",
 		"BeehiveBlockMixin",
 		"BeehiveBlockEntityMixin",
-		"GlassBottleDispenseMixin"
+		"BrewingStandBlockEntityMixin",
+		"BrewingStandPotionSlotMixin",
+		"GlassBottleDispenseMixin",
+		"PotionBrewingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
