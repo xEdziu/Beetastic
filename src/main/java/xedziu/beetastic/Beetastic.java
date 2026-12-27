@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import xedziu.beetastic.attachment.BeetasticAttachments;
+import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.clientcontent.BeetasticCreativeTabs;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.honey.HiveBatchTransport;
@@ -25,6 +26,7 @@ public class Beetastic implements ModInitializer {
 	public void onInitialize() {
 		BeetasticComponents.initialize();
 		BeetasticAttachments.initialize();
+		BeetasticBlocks.initialize();
 		BeetasticCreativeTabs.initialize();
 		HiveBatchTransport.initialize();
 		NectarDrinkEffect.initialize();

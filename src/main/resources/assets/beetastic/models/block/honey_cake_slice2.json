@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cake_slice2",
+  "textures": {
+    "particle": "beetastic:block/honey_cake_side",
+    "bottom": "beetastic:block/honey_cake_bottom",
+    "top": "beetastic:block/honey_cake_top",
+    "side": "beetastic:block/honey_cake_side",
+    "inside": "beetastic:block/honey_cake_inner"
+  }
+}

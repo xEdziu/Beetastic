@@ -12,6 +12,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 import xedziu.beetastic.Beetastic;
+import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
 
@@ -29,6 +30,7 @@ public final class BeetasticCreativeTabs {
 				.displayItems((parameters, output) -> {
 					output.acceptAll(honeyBottles());
 					output.acceptAll(honeycombs());
+					output.accept(BeetasticBlocks.HONEY_CAKE_ITEM);
 				})
 				.build()
 		);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:honey_bottle",
+    "M": "minecraft:milk_bucket",
+    "E": "#minecraft:eggs",
+    "W": "minecraft:wheat"
+  },
+  "pattern": [
+    "HMH",
+    "HEH",
+    "WWW"
+  ],
+  "result": {
+    "id": "beetastic:honey_cake"
+  }
+}
