@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "beetastic-gametest",
+	"version": "1.0.0",
+	"name": "Beetastic Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"xedziu.beetastic.gametest.HarvestGameTest"
+		],
+		"fabric-client-gametest": [
+			"xedziu.beetastic.gametest.CreativeTabClientGameTest"
+		]
+	},
+	"depends": {
+		"beetastic": "*"
+	}
+}

@@ -12,6 +12,17 @@ kreatywnego „Beetastic” (oraz w wyszukiwarce).
 - Fabric Loader i Fabric API
 - JDK 25
 
+## Testy
+
+Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
+
+```powershell
+.\gradlew.bat runGameTest        # testy serwerowe, bez okna; uruchamiane też przez build i check
+.\gradlew.bat runClientGameTest  # test klienta, otwiera okno gry; nie należy do build
+```
+
+Test klienta zapisuje zrzut ekranu w `build/run/clientGameTest/screenshots/`.
+
 ## Licencja
 
 CC0-1.0. Zobacz `LICENSE`.
