@@ -17,21 +17,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import xedziu.beetastic.Beetastic;
 
 public enum NectarProfile {
+	// The colour is that of honey dripping from a full hive, null for vanilla's; it matches the variety's palette.
 	// The last argument is what drinking the honey does on top of the vanilla honey bottle.
-	WILDFLOWER("wildflower", null, drinker -> { }),
+	WILDFLOWER("wildflower", null, null, drinker -> { }),
 	// Brings the saturation of a bottle from vanilla's 1.2 to 3.6.
-	DANDELION("dandelion", flowerTag("dandelion"), drinker -> addSaturation(drinker, 2.4F)),
-	CORNFLOWER("cornflower", flowerTag("cornflower"), drinker -> drinker.addEffect(new MobEffectInstance(MobEffects.SPEED, 200)));
+	DANDELION("dandelion", flowerTag("dandelion"), 0xFFE62B, drinker -> addSaturation(drinker, 2.4F)),
+	CORNFLOWER("cornflower", flowerTag("cornflower"), 0x5C8CFF, drinker -> drinker.addEffect(new MobEffectInstance(MobEffects.SPEED, 200)));
 
 	private final String path;
 	private final Identifier id;
 	private final TagKey<Block> flowerTag;
+	private final Integer dripColor;
 	private final Consumer<LivingEntity> drinkEffect;
 
-	NectarProfile(String path, TagKey<Block> flowerTag, Consumer<LivingEntity> drinkEffect) {
+	NectarProfile(String path, TagKey<Block> flowerTag, Integer dripColor, Consumer<LivingEntity> drinkEffect) {
 		this.path = path;
 		this.id = Beetastic.id(path);
 		this.flowerTag = flowerTag;
+		this.dripColor = dripColor;
 		this.drinkEffect = drinkEffect;
 	}
 
@@ -53,6 +56,11 @@ public enum NectarProfile {
 
 	public Identifier honeycombModel() {
 		return Beetastic.id(this.path + "_honeycomb");
+	}
+
+	/** The RGB colour of honey dripping from a full hive, or null when it stays vanilla. */
+	public Integer dripColor() {
+		return this.dripColor;
 	}
 
 	public boolean isWildflower() {

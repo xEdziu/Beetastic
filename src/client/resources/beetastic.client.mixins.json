@@ -3,8 +3,12 @@
 	"package": "xedziu.beetastic.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"BeehiveDripMixin",
 		"BeehiveRenderDataMixin",
-		"ItemStackRenderStateAccessor"
+		"DripParticleMixin",
+		"ItemStackRenderStateAccessor",
+		"ParticleEngineMixin",
+		"SingleQuadParticleAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
