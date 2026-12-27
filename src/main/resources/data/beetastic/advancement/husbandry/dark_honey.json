@@ -1,0 +1,37 @@
+{
+	"parent": "beetastic:husbandry/varietal_honey",
+	"criteria": {
+		"dark_honey": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:honey_bottle",
+							"minecraft:honeycomb"
+						],
+						"components": {
+							"beetastic:nectar_profile": "beetastic:dark"
+						}
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:honey_bottle",
+			"components": {
+				"minecraft:item_model": "beetastic:dark_honey_bottle",
+				"beetastic:nectar_profile": "beetastic:dark"
+			}
+		},
+		"title": {
+			"translate": "advancements.beetastic.husbandry.dark_honey.title"
+		},
+		"description": {
+			"translate": "advancements.beetastic.husbandry.dark_honey.description"
+		},
+		"frame": "goal"
+	}
+}

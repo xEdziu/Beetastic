@@ -10,7 +10,8 @@
         "beetastic_orchid": "beetastic:palettes/orchid",
         "beetastic_allium": "beetastic:palettes/allium",
         "beetastic_daisy": "beetastic:palettes/daisy",
-        "beetastic_sunflower": "beetastic:palettes/sunflower"
+        "beetastic_sunflower": "beetastic:palettes/sunflower",
+        "beetastic_dark": "beetastic:palettes/dark"
       },
       "textures": [
         "minecraft:item/honey_bottle",

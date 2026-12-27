@@ -37,7 +37,9 @@ public enum NectarProfile {
 	ORCHID(0x35E0B8, Rarity.UNCOMMON, effect(MobEffects.BREATH_OF_THE_NAUTILUS, 10)),
 	ALLIUM(0xA030D0, Rarity.UNCOMMON, effect(MobEffects.FIRE_RESISTANCE, 6)),
 	DAISY(0xFFFDF6, Rarity.COMMON, effect(MobEffects.REGENERATION, 5)),
-	SUNFLOWER(0x6A3A14, Rarity.UNCOMMON, effect(MobEffects.HASTE, 20));
+	SUNFLOWER(0x6A3A14, Rarity.UNCOMMON, effect(MobEffects.HASTE, 20)),
+	// A wither rose hurts bees, unless it stands in a flower pot.
+	DARK(0x2B2230, Rarity.RARE, drinker -> drinker.removeEffect(MobEffects.WITHER));
 
 	private final Identifier id;
 	private final TagKey<Block> flowerTag;
