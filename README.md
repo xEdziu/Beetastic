@@ -22,6 +22,7 @@ Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
 ```powershell
 .\gradlew.bat runGameTest        # testy serwerowe, bez okna; uruchamiane też przez build i check
 .\gradlew.bat runClientGameTest  # test klienta, otwiera okno gry; nie należy do build
+.\gradlew.bat runClientGameTest -Psodium  # to samo z Sodium (z Modrinth, tylko do testów i uruchomień deweloperskich)
 ```
 
 Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
