@@ -1,0 +1,99 @@
+package xedziu.beetastic.gametest;
+
+import java.util.Arrays;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.animal.bee.Bee;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import xedziu.beetastic.attachment.BeetasticAttachments;
+import xedziu.beetastic.honey.NectarBatch;
+import xedziu.beetastic.honey.NectarProfile;
+
+/** Arrangement and assertion helpers shared by the hive game tests. */
+final class HiveTestSupport {
+	static final BlockPos HIVE_POS = new BlockPos(3, 2, 2);
+
+	private HiveTestSupport() {
+	}
+
+	static BeehiveBlockEntity placeHive(GameTestHelper helper, int honeyLevel, NectarProfile... contributions) {
+		return placeHive(helper, Blocks.BEEHIVE, honeyLevel, contributions);
+	}
+
+	static BeehiveBlockEntity placeHive(GameTestHelper helper, Block block, int honeyLevel, NectarProfile... contributions) {
+		helper.setBlock(HIVE_POS, block.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL, honeyLevel));
+		BeehiveBlockEntity hive = helper.getBlockEntity(HIVE_POS, BeehiveBlockEntity.class);
+		hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, batch(contributions));
+		return hive;
+	}
+
+	/** Lets a bee that has just visited the given flower drop its nectar off at the hive. */
+	static void deliverNectar(GameTestHelper helper, Block flower) {
+		BlockPos flowerPos = new BlockPos(5, 2, 5);
+		helper.setBlock(flowerPos.below(), Blocks.GRASS_BLOCK);
+		helper.setBlock(flowerPos, flower);
+
+		Bee bee = helper.spawnWithNoFreeWill(EntityTypes.BEE, flowerPos.above());
+		bee.setHivePos(helper.absolutePos(HIVE_POS));
+		bee.setSavedFlowerPos(helper.absolutePos(flowerPos));
+		bee.dropOffNectar();
+	}
+
+	static ServerPlayer mockPlayer(GameTestHelper helper, GameType gameType, ItemStack stack) {
+		ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(gameType);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		return player;
+	}
+
+	static ServerPlayer useOnHive(GameTestHelper helper, ItemStack stack) {
+		ServerPlayer player = mockPlayer(helper, GameType.SURVIVAL, stack);
+		click(helper, player, HIVE_POS, Direction.NORTH);
+		return player;
+	}
+
+	// Goes through the game mode, like a real click, so that Fabric's UseBlockCallback fires.
+	static void click(GameTestHelper helper, ServerPlayer player, BlockPos relativePos, Direction face) {
+		BlockPos pos = helper.absolutePos(relativePos);
+		player.gameMode.useItemOn(
+			player,
+			helper.getLevel(),
+			player.getMainHandItem(),
+			InteractionHand.MAIN_HAND,
+			new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false)
+		);
+	}
+
+	static NectarBatch batch(NectarProfile... contributions) {
+		return new NectarBatch(Arrays.stream(contributions).map(NectarProfile::id).toList());
+	}
+
+	static void assertBatch(GameTestHelper helper, BeehiveBlockEntity hive, NectarProfile... expected) {
+		helper.assertValueEqual(
+			hive.getAttachedOrElse(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY),
+			batch(expected),
+			"nectar batch"
+		);
+	}
+
+	// Compares components too, so a plain stack never matches a varietal one and vice versa.
+	static void assertStack(GameTestHelper helper, ItemStack actual, ItemStack expected) {
+		helper.assertTrue(ItemStack.matches(actual, expected), "expected " + describe(expected) + ", got " + describe(actual));
+	}
+
+	static String describe(ItemStack stack) {
+		return stack + " " + stack.getComponentsPatch();
+	}
+}
