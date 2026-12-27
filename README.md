@@ -8,6 +8,7 @@ Butelki i plastry miodu odmianowego znajdują się w osobnej karcie trybu
 kreatywnego „Beetastic” (oraz w wyszukiwarce).
 
 Miód mniszkowy syci bardziej niż zwykły, a chabrowy daje na chwilę Szybkość.
+Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany.
 
 ## Rozwój
 - Minecraft 26.2
@@ -23,7 +24,7 @@ Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
 .\gradlew.bat runClientGameTest  # test klienta, otwiera okno gry; nie należy do build
 ```
 
-Test klienta zapisuje zrzut ekranu w `build/run/clientGameTest/screenshots/`.
+Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
 
 ## Licencja
 
