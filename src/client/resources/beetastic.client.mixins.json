@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "xedziu.beetastic.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BeehiveRenderDataMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

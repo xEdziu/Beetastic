@@ -22,7 +22,11 @@
 		]
 	},
 	"mixins": [
-		"beetastic.mixins.json"
+		"beetastic.mixins.json",
+		{
+			"config": "beetastic.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",

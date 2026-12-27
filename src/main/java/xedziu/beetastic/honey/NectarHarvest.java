@@ -9,6 +9,13 @@ public final class NectarHarvest {
 	private NectarHarvest() {
 	}
 
+	/** The profile of the honey a full hive would yield now, without consuming anything. */
+	public static NectarProfile peekProfile(BeehiveBlockEntity hive) {
+		return hive.getAttachedOrElse(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY)
+			.completeForHarvest()
+			.dominantProfile();
+	}
+
 	/**
 	 * Consumes the hive's nectar batch and returns the profile of the honey it yields.
 	 * Call only when a harvest actually happens.
@@ -18,9 +25,7 @@ public final class NectarHarvest {
 			return NectarProfile.WILDFLOWER;
 		}
 
-		NectarProfile profile = hive.getAttachedOrCreate(BeetasticAttachments.HIVE_NECTAR_BATCH)
-			.completeForHarvest()
-			.dominantProfile();
+		NectarProfile profile = peekProfile(hive);
 		hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
 		hive.setChanged();
 		return profile;
