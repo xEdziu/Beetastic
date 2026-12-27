@@ -10,9 +10,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 
+import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -25,15 +28,19 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 
 import xedziu.beetastic.attachment.BeetasticAttachments;
+import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarBatch;
 import xedziu.beetastic.honey.NectarProfile;
+import xedziu.beetastic.mead.MeadContent;
+import xedziu.beetastic.mead.MeadStrength;
 
-/** A client connected to a dedicated server over TCP: synced looks and real clicks. */
+/** A client connected to a dedicated server over TCP: synced looks, real clicks, brewing, drinking and eating. */
 public class DedicatedServerClientGameTest implements FabricClientGameTest {
 	// Not 25565: a server of the developer may be running.
 	private static final String PORT = "25599";
@@ -76,6 +83,9 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 				verifyShears(context, server, connection, work);
 				verifyDrinking(context, server, connection, work);
 				verifySilkTouch(context, server, connection, work);
+				// Beside the hive, which stays for the check after rejoining.
+				verifyMead(context, server, connection, work, work.east(2));
+				verifyHoneyCake(context, server, connection, work.west(2));
 				takeItemScreenshots(context, server, connection);
 				HiveScene.showHud(context, false);
 				HiveScene.aimAtHives(server, origin);
@@ -194,19 +204,14 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 		BlockPos work
 	) {
 		giveOnly(context, server, connection, NectarProducts.honeyBottle(NectarProfile.CORNFLOWER));
-		// Looking at the sky, so that no block takes the click.
-		server.runCommand("tp @a %s %s %s 0 -90".formatted(work.getX() + 0.5, work.getY(), work.getZ() - 1.5));
-		HiveScene.sync(context, connection);
+		lookAtSky(context, server, connection, work);
 		context.runOnClient(client -> {
 			if (client.player.hasEffect(MobEffects.SPEED)) {
 				throw new AssertionError("The player has Speed before drinking");
 			}
 		});
 
-		context.getInput().holdKey(options -> options.keyUse);
-		int ticks = context.waitFor(client -> client.player.hasEffect(MobEffects.SPEED), 100);
-		context.getInput().releaseKey(options -> options.keyUse);
-		HiveScene.sync(context, connection);
+		int ticks = drink(context, connection, MobEffects.SPEED);
 
 		context.runOnClient(client -> {
 			MobEffectInstance speed = client.player.getEffect(MobEffects.SPEED);
@@ -219,6 +224,106 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 		context.takeScreenshot("dedicated-drinking");
 		server.runCommand("effect clear @a");
 		standBeforeWorkPlace(context, server, connection, work);
+	}
+
+	// So that no block takes the click.
+	private static void lookAtSky(
+		ClientGameTestContext context,
+		TestDedicatedServerContext server,
+		TestDedicatedServerConnection connection,
+		BlockPos work
+	) {
+		server.runCommand("tp @a %s %s %s 0 -90".formatted(work.getX() + 0.5, work.getY(), work.getZ() - 1.5));
+		HiveScene.sync(context, connection);
+	}
+
+	/** Holds the use key until the effect arrives and returns how many ticks that took. */
+	private static int drink(
+		ClientGameTestContext context,
+		TestDedicatedServerConnection connection,
+		Holder<MobEffect> effect
+	) {
+		context.getInput().holdKey(options -> options.keyUse);
+		int ticks = context.waitFor(client -> client.player.hasEffect(effect), 100);
+		context.getInput().releaseKey(options -> options.keyUse);
+		HiveScene.sync(context, connection);
+		return ticks;
+	}
+
+	/** Brews dark mead from dark honey in a real stand screen and drinks it. */
+	private static void verifyMead(
+		ClientGameTestContext context,
+		TestDedicatedServerContext server,
+		TestDedicatedServerConnection connection,
+		BlockPos work,
+		BlockPos stand
+	) {
+		server.runCommand("clear @a");
+		server.runOnServer(minecraftServer -> {
+			minecraftServer.overworld().setBlock(stand, Blocks.BREWING_STAND.defaultBlockState(), Block.UPDATE_ALL);
+			Inventory inventory = HiveScene.player(minecraftServer).getInventory();
+			List<ItemStack> stacks = List.of(
+				new ItemStack(Items.BLAZE_POWDER),
+				NectarProducts.honeyBottle(NectarProfile.DARK),
+				new ItemStack(Items.WHEAT));
+			for (int i = 0; i < stacks.size(); i++) {
+				inventory.setItem(Inventory.getSelectionSize() + i, stacks.get(i));
+			}
+		});
+		standBeforeWorkPlace(context, server, connection, stand);
+		context.getInput().lookAt(stand);
+		context.waitTicks(2);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(BrewingStandScreen.class);
+		for (int i = 0; i < 3; i++) {
+			MeadClientGameTest.shiftClick(context, MeadClientGameTest.MENU_INVENTORY + i);
+		}
+
+		ItemStack mead = NectarProducts.mead(NectarProfile.DARK, MeadStrength.BASE);
+		context.waitFor(client -> ItemStack.matches(client.player.containerMenu.getSlot(0).getItem(), mead), 600);
+		context.takeScreenshot("dedicated-mead-brewed");
+		// Out of the stand into the empty inventory, which fills from the last hotbar slot.
+		MeadClientGameTest.shiftClick(context, 0);
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitForScreen(null);
+		context.getInput().pressKey(options -> options.keyHotbarSlots[Inventory.getSelectionSize() - 1]);
+		lookAtSky(context, server, connection, work);
+		assertInventory(context, server, mead);
+
+		drink(context, connection, MobEffects.RESISTANCE);
+		context.runOnClient(client -> {
+			if (!client.player.hasEffect(MeadContent.TIPSY)) {
+				throw new AssertionError("No tipsiness after the mead");
+			}
+		});
+		assertInventory(context, server, new ItemStack(Items.GLASS_BOTTLE));
+		context.takeScreenshot("dedicated-mead-drunk");
+		server.runCommand("effect clear @a");
+	}
+
+	/** Places a honey cake and eats one slice of it. */
+	private static void verifyHoneyCake(
+		ClientGameTestContext context,
+		TestDedicatedServerContext server,
+		TestDedicatedServerConnection connection,
+		BlockPos cake
+	) {
+		giveOnly(context, server, connection, new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM));
+		standBeforeWorkPlace(context, server, connection, cake);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitFor(client -> client.level.getBlockState(cake).is(BeetasticBlocks.HONEY_CAKE));
+
+		server.runOnServer(minecraftServer -> HiveScene.player(minecraftServer).getFoodData().setFoodLevel(10));
+		context.waitFor(client -> client.player.getFoodData().getFoodLevel() == 10);
+		context.getInput().lookAt(cake);
+		context.waitTicks(2);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitFor(client -> client.level.getBlockState(cake).is(BeetasticBlocks.HONEY_CAKE)
+			&& client.level.getBlockState(cake).getValue(CakeBlock.BITES) == 1
+			&& client.player.getFoodData().getFoodLevel() == 13);
+		connection.waitForServerboundPackets();
+		HiveScene.sync(context, connection);
+		context.takeScreenshot("dedicated-honey-cake");
 	}
 
 	private static void verifySilkTouch(
@@ -269,6 +374,7 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 		TestDedicatedServerConnection connection
 	) {
 		List<ItemStack> stacks = new ArrayList<>();
+		// All hives first, so that they are in the order of the profiles from the start of the hotbar.
 		for (Block block : List.of(Blocks.BEEHIVE, Blocks.BEE_NEST)) {
 			for (NectarProfile profile : NectarProfile.values()) {
 				ItemStack stack = new ItemStack(block);
@@ -280,11 +386,8 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 
 		server.runCommand("clear @a");
 		server.runOnServer(minecraftServer -> {
-			// Hives from the start of the hotbar, nests from the start of the row below the top one.
-			for (int index = 0; index < stacks.size(); index++) {
-				int profiles = NectarProfile.values().length;
-				int slot = index / profiles * Inventory.getSelectionSize() + index % profiles;
-				HiveScene.player(minecraftServer).getInventory().setItem(slot, stacks.get(index).copy());
+			for (int slot = 0; slot < stacks.size(); slot++) {
+				HiveScene.player(minecraftServer).getInventory().setItem(slot, stacks.get(slot).copy());
 			}
 		});
 		HiveScene.sync(context, connection);
@@ -294,12 +397,11 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 		context.takeScreenshot("dedicated-hive-items-inventory");
 		context.setScreen(() -> null);
 
-		// The hotbar holds the hives in the order of the profiles.
-		for (int slot = 0; slot < NectarProfile.values().length; slot++) {
-			int hotbar = slot;
-			context.getInput().pressKey(options -> options.keyHotbarSlots[hotbar]);
+		// One at a time, as there can be more varieties than hotbar slots. The beehives come first.
+		for (NectarProfile profile : NectarProfile.values()) {
+			giveOnly(context, server, connection, stacks.get(profile.ordinal()));
 			context.waitTicks(15);
-			context.takeScreenshot("dedicated-hive-item-in-hand-" + NectarProfile.values()[slot].id().getPath());
+			context.takeScreenshot("dedicated-hive-item-in-hand-" + profile.id().getPath());
 		}
 		server.runCommand("clear @a");
 	}

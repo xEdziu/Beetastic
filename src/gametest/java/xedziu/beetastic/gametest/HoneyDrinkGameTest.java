@@ -53,16 +53,16 @@ public class HoneyDrinkGameTest {
 	private static final float HEALTH_BEFORE = 10.0F;
 
 	// What each honey does on top of vanilla's: the saturation of the bottle and the only effect, if any.
-	private static final Map<NectarProfile, Drink> DRINKS = Map.of(
-		WILDFLOWER, new Drink(VANILLA_SATURATION, null, 0),
-		DANDELION, new Drink(3.6F, null, 0),
-		CORNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.SPEED, 200),
-		POPPY, new Drink(VANILLA_SATURATION, null, 0),
-		ORCHID, new Drink(VANILLA_SATURATION, MobEffects.BREATH_OF_THE_NAUTILUS, 200),
-		ALLIUM, new Drink(VANILLA_SATURATION, MobEffects.FIRE_RESISTANCE, 120),
-		DAISY, new Drink(VANILLA_SATURATION, MobEffects.REGENERATION, 100),
-		SUNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.HASTE, 400),
-		DARK, new Drink(VANILLA_SATURATION, null, 0)
+	private static final Map<NectarProfile, Drink> DRINKS = Map.ofEntries(
+		Map.entry(WILDFLOWER, new Drink(VANILLA_SATURATION, null, 0)),
+		Map.entry(DANDELION, new Drink(3.6F, null, 0)),
+		Map.entry(CORNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.SPEED, 200)),
+		Map.entry(POPPY, new Drink(VANILLA_SATURATION, null, 0)),
+		Map.entry(ORCHID, new Drink(VANILLA_SATURATION, MobEffects.BREATH_OF_THE_NAUTILUS, 200)),
+		Map.entry(ALLIUM, new Drink(VANILLA_SATURATION, MobEffects.FIRE_RESISTANCE, 120)),
+		Map.entry(DAISY, new Drink(VANILLA_SATURATION, MobEffects.REGENERATION, 100)),
+		Map.entry(SUNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.HASTE, 400)),
+		Map.entry(DARK, new Drink(VANILLA_SATURATION, null, 0))
 	);
 	// Every other honey is common.
 	private static final Map<NectarProfile, Rarity> RARITIES =

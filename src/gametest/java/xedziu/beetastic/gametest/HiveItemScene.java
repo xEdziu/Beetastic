@@ -48,15 +48,15 @@ import xedziu.beetastic.honey.NectarProfile;
 /** Hive items in the inventory, in hand, dropped and framed, and the checks of what they show. */
 final class HiveItemScene {
 	private static final int FULL = HiveScene.FULL;
-	private static final Map<NectarProfile, String> POLISH = Map.of(
-		NectarProfile.DANDELION, "mniszkowa",
-		NectarProfile.CORNFLOWER, "chabrowa",
-		NectarProfile.POPPY, "makowa",
-		NectarProfile.ORCHID, "orchideowa",
-		NectarProfile.ALLIUM, "czosnkowa",
-		NectarProfile.DAISY, "margaretkowa",
-		NectarProfile.SUNFLOWER, "słonecznikowa",
-		NectarProfile.DARK, "ciemna"
+	private static final Map<NectarProfile, String> POLISH = Map.ofEntries(
+		Map.entry(NectarProfile.DANDELION, "mniszkowa"),
+		Map.entry(NectarProfile.CORNFLOWER, "chabrowa"),
+		Map.entry(NectarProfile.POPPY, "makowa"),
+		Map.entry(NectarProfile.ORCHID, "orchideowa"),
+		Map.entry(NectarProfile.ALLIUM, "czosnkowa"),
+		Map.entry(NectarProfile.DAISY, "margaretkowa"),
+		Map.entry(NectarProfile.SUNFLOWER, "słonecznikowa"),
+		Map.entry(NectarProfile.DARK, "ciemna")
 	);
 	// The order is the column order in the inventory and in the frames. POLISH must be declared above.
 	private static final List<Sample> BEEHIVES = samples(Blocks.BEEHIVE);
@@ -232,7 +232,9 @@ final class HiveItemScene {
 			}
 		});
 		world.getServer().runCommand("gamemode spectator @a");
-		world.getServer().runCommand("tp @a %s %s %s 0 20".formatted(base.getX() + BEEHIVES.size() / 2.0, base.getY() + 1.6, base.getZ() - 8.0));
+		// The wider the wall, the farther the camera: it has to show the whole nearest row, 2.5 blocks in front of it.
+		world.getServer().runCommand("tp @a %s %s %s 0 12".formatted(
+			base.getX() + BEEHIVES.size() / 2.0, base.getY() + 1.6, base.getZ() - 2.5 - BEEHIVES.size() * 0.8));
 	}
 
 	// Dropped items spin, so a second shot half a turn later shows the sides hidden in the first one.
@@ -247,11 +249,13 @@ final class HiveItemScene {
 		world.getServer().runOnServer(server -> {
 			Inventory inventory = HiveScene.player(server).getInventory();
 			inventory.clearContent();
+			int row = Inventory.getSelectionSize();
 			for (int column = 0; column < BEEHIVES.size(); column++) {
-				// The first and second row of the main inventory; what does not fit goes to the hotbar.
-				int row = Inventory.getSelectionSize();
-				inventory.setItem(column < row ? row + column : 2 * (column - row), BEEHIVES.get(column).stack.copy());
-				inventory.setItem(column < row ? 2 * row + column : 2 * (column - row) + 1, BEE_NESTS.get(column).stack.copy());
+				// Beehives in the first row of the main inventory and nests under them. What does not fit in a row goes to
+				// the next such pair of rows, the second row of which is the hotbar.
+				int beehive = (row + 2 * row * (column / row) + column % row) % Inventory.INVENTORY_SIZE;
+				inventory.setItem(beehive, BEEHIVES.get(column).stack.copy());
+				inventory.setItem((beehive + row) % Inventory.INVENTORY_SIZE, BEE_NESTS.get(column).stack.copy());
 			}
 		});
 		world.getServer().runCommand("gamemode survival @a");

@@ -73,25 +73,26 @@ public class MeadGameTest {
 	private static final Stat<Identifier> SINCE_REST = Stats.CUSTOM.get(Stats.TIME_SINCE_REST);
 
 	// The approved table: what each mead does besides tipsiness. A missing strength does not exist.
-	private static final Map<NectarProfile, Map<MeadStrength, Expected>> TABLE = Map.of(
-		WILDFLOWER, Map.of(BASE, status(MobEffects.LUCK, 1800, 0)),
-		DANDELION, Map.of(BASE, food(7.2F), STRONG, food(12.0F)),
-		CORNFLOWER, Map.of(
+	private static final Map<NectarProfile, Map<MeadStrength, Expected>> TABLE = Map.ofEntries(
+		Map.entry(WILDFLOWER, Map.of(BASE, status(MobEffects.LUCK, 1800, 0))),
+		Map.entry(DANDELION, Map.of(BASE, food(7.2F), STRONG, food(12.0F))),
+		Map.entry(CORNFLOWER, Map.of(
 			BASE, status(MobEffects.SPEED, 1800, 0),
 			LONG, status(MobEffects.SPEED, 4800, 0),
-			STRONG, status(MobEffects.SPEED, 900, 1)),
-		POPPY, Map.of(BASE, status(MobEffects.NIGHT_VISION, 1800, 0), LONG, status(MobEffects.NIGHT_VISION, 4800, 0)),
-		ORCHID, Map.of(
+			STRONG, status(MobEffects.SPEED, 900, 1))),
+		Map.entry(POPPY, Map.of(
+			BASE, status(MobEffects.NIGHT_VISION, 1800, 0), LONG, status(MobEffects.NIGHT_VISION, 4800, 0))),
+		Map.entry(ORCHID, Map.of(
 			BASE, status(MobEffects.BREATH_OF_THE_NAUTILUS, 1800, 0),
-			LONG, status(MobEffects.BREATH_OF_THE_NAUTILUS, 4800, 0)),
-		ALLIUM, Map.of(
-			BASE, status(MobEffects.FIRE_RESISTANCE, 1800, 0), LONG, status(MobEffects.FIRE_RESISTANCE, 4800, 0)),
-		DAISY, Map.of(
+			LONG, status(MobEffects.BREATH_OF_THE_NAUTILUS, 4800, 0))),
+		Map.entry(ALLIUM, Map.of(
+			BASE, status(MobEffects.FIRE_RESISTANCE, 1800, 0), LONG, status(MobEffects.FIRE_RESISTANCE, 4800, 0))),
+		Map.entry(DAISY, Map.of(
 			BASE, status(MobEffects.REGENERATION, 450, 0),
 			LONG, status(MobEffects.REGENERATION, 900, 0),
-			STRONG, status(MobEffects.REGENERATION, 225, 1)),
-		SUNFLOWER, Map.of(BASE, status(MobEffects.HASTE, 1800, 0), LONG, status(MobEffects.HASTE, 4800, 0)),
-		DARK, Map.of(BASE, status(MobEffects.RESISTANCE, 900, 0), LONG, status(MobEffects.RESISTANCE, 1800, 0))
+			STRONG, status(MobEffects.REGENERATION, 225, 1))),
+		Map.entry(SUNFLOWER, Map.of(BASE, status(MobEffects.HASTE, 1800, 0), LONG, status(MobEffects.HASTE, 4800, 0))),
+		Map.entry(DARK, Map.of(BASE, status(MobEffects.RESISTANCE, 900, 0), LONG, status(MobEffects.RESISTANCE, 1800, 0)))
 	);
 
 	@GameTest(maxTicks = 500)
@@ -262,6 +263,7 @@ public class MeadGameTest {
 		player.getFoodData().setFoodLevel(FOOD_BEFORE);
 		player.getFoodData().setSaturation(0.0F);
 		player.addEffect(new MobEffectInstance(MobEffects.POISON, 600));
+		player.addEffect(new MobEffectInstance(MobEffects.WITHER, 600));
 		player.awardStat(SINCE_REST, TIRED);
 		player.getMainHandItem().finishUsingItem(helper.getLevel(), player);
 
@@ -272,7 +274,9 @@ public class MeadGameTest {
 		}
 		assertEffect(helper, player, MeadContent.TIPSY, 1200, 0, name);
 		helper.assertTrue(player.hasEffect(MobEffects.POISON), name + " should not cure poison");
-		helper.assertValueEqual(player.getActiveEffects().size(), effects.size() + 2, name + " effect count");
+		// Also not dark mead, unlike dark honey.
+		helper.assertTrue(player.hasEffect(MobEffects.WITHER), name + " should not cure wither");
+		helper.assertValueEqual(player.getActiveEffects().size(), effects.size() + 3, name + " effect count");
 		helper.assertValueEqual(
 			player.getFoodData().getFoodLevel(), expected.saturation > 0 ? FOOD_BEFORE + 6 : FOOD_BEFORE, name + " food");
 		helper.assertTrue(
@@ -291,7 +295,7 @@ public class MeadGameTest {
 			if (profile == POPPY) {
 				profile.addDrinkTooltip(said::add, SharedConstants.TICKS_PER_SECOND);
 			} else {
-				said.add(Component.translatable("tooltip.beetastic.dandelion_mead")
+				said.add(Component.translatable("tooltip.beetastic.dandelion_mead" + (strength == STRONG ? "_strong" : ""))
 					.withStyle(ChatFormatting.BLUE));
 			}
 			effects.clear();

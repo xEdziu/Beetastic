@@ -37,7 +37,7 @@ import xedziu.beetastic.mead.MeadStrength;
 /** Brews mead with real clicks, then shows the meads, their tooltips and the tipsiness icon. */
 public class MeadClientGameTest implements FabricClientGameTest {
 	// The first slot of the main inventory in the brewing stand menu.
-	private static final int MENU_INVENTORY = 5;
+	static final int MENU_INVENTORY = 5;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -114,7 +114,7 @@ public class MeadClientGameTest implements FabricClientGameTest {
 	}
 
 	// The test input sends mouse buttons without modifiers, so the click with Shift is given to the screen itself.
-	private static void shiftClick(ClientGameTestContext context, int index) {
+	static void shiftClick(ClientGameTestContext context, int index) {
 		context.runOnClient(client -> {
 			AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) client.gui.screen();
 			Slot slot = screen.getMenu().getSlot(index);
@@ -171,6 +171,8 @@ public class MeadClientGameTest implements FabricClientGameTest {
 		context.runOnClient(client -> {
 			assertTooltipHas(HiveItemScene.tooltip(client, NectarProducts.mead(NectarProfile.DANDELION, MeadStrength.BASE)),
 				"Miód pitny mniszkowy", "Sycący: 6 głodu i dodatkowe nasycenie", "Rausz (01:00)");
+			assertTooltipHas(HiveItemScene.tooltip(client, NectarProducts.mead(NectarProfile.DANDELION, MeadStrength.STRONG)),
+				"Sycący: 6 głodu i duże dodatkowe nasycenie");
 			assertTooltipHas(HiveItemScene.tooltip(client, NectarProducts.mead(NectarProfile.POPPY, MeadStrength.LONG)),
 				"Miód pitny makowy", "Noktowizja (04:00)", "Jak przespana noc: 3 dni bez fantomów", "Rausz (01:00)");
 		});

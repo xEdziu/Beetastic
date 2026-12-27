@@ -31,15 +31,15 @@ public class HoneyDripClientGameTest implements FabricClientGameTest {
 		new float[] {0.582F, 0.448F, 0.082F},
 		new float[] {0.522F, 0.408F, 0.082F}
 	);
-	private static final Map<NectarProfile, Integer> VARIETIES = Map.of(
-		NectarProfile.DANDELION, 0xFFE62B,
-		NectarProfile.CORNFLOWER, 0x5C8CFF,
-		NectarProfile.POPPY, 0xE03A2F,
-		NectarProfile.ORCHID, 0x35E0B8,
-		NectarProfile.ALLIUM, 0xA030D0,
-		NectarProfile.DAISY, 0xFFFDF6,
-		NectarProfile.SUNFLOWER, 0x6A3A14,
-		NectarProfile.DARK, 0x2B2230
+	private static final Map<NectarProfile, Integer> VARIETIES = Map.ofEntries(
+		Map.entry(NectarProfile.DANDELION, 0xFFE62B),
+		Map.entry(NectarProfile.CORNFLOWER, 0x5C8CFF),
+		Map.entry(NectarProfile.POPPY, 0xE03A2F),
+		Map.entry(NectarProfile.ORCHID, 0x35E0B8),
+		Map.entry(NectarProfile.ALLIUM, 0xA030D0),
+		Map.entry(NectarProfile.DAISY, 0xFFFDF6),
+		Map.entry(NectarProfile.SUNFLOWER, 0x6A3A14),
+		Map.entry(NectarProfile.DARK, 0x574764)
 	);
 	private static final List<String> PHASES = List.of("DripHangParticle", "HoneyFallAndLandParticle", "DripLandParticle");
 	// Enough attempts for vanilla's 30% of skipped drips never to matter.

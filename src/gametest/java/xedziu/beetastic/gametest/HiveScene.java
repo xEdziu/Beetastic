@@ -82,9 +82,9 @@ final class HiveScene {
 
 	static void aimAtHives(TestServerContext server, BlockPos origin) {
 		server.runCommand("gamemode spectator @a");
-		// Centres the camera on the hives: the eyes are 1.62 above the feet.
+		// Centres the camera on the hives: the eyes are 1.62 above the feet. The wider the wall, the farther it is.
 		server.runCommand("tp @a %s %s %s 0 0".formatted(
-			origin.getX() + COLUMNS.size() / 2.0, origin.getY() + 3.5 - 1.62, origin.getZ() - 7.5));
+			origin.getX() + COLUMNS.size() / 2.0, origin.getY() + 3.5 - 1.62, origin.getZ() - COLUMNS.size() * 0.85));
 	}
 
 	static void placeHives(TestServerContext server, BlockPos origin) {
