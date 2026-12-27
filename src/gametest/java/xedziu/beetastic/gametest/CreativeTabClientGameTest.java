@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -29,6 +30,8 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 			world.getConnection().waitForChunksRender();
 			world.getServer().runCommand("gamemode creative @a");
 			context.waitFor(client -> client.player.hasInfiniteMaterials());
+			fillHotbarForComparison(world);
+			context.waitFor(client -> !client.player.getInventory().getItem(5).isEmpty());
 
 			context.getInput().pressKey(options -> options.keyInventory);
 			context.waitForScreen(CreativeModeInventoryScreen.class);
@@ -45,6 +48,24 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 			context.waitTicks(2);
 			context.takeScreenshot("beetastic-creative-tab");
 		}
+	}
+
+	/** Vanilla products next to the varietal ones, so the screenshot shows the colours side by side. */
+	private static void fillHotbarForComparison(TestSingleplayerContext world) {
+		List<ItemStack> stacks = List.of(
+			new ItemStack(Items.HONEY_BOTTLE),
+			NectarProducts.honeyBottle(NectarProfile.DANDELION),
+			NectarProducts.honeyBottle(NectarProfile.CORNFLOWER),
+			new ItemStack(Items.HONEYCOMB),
+			NectarProducts.honeycomb(NectarProfile.DANDELION, 1),
+			NectarProducts.honeycomb(NectarProfile.CORNFLOWER, 1)
+		);
+		world.getServer().runOnServer(server -> {
+			Inventory inventory = server.getPlayerList().getPlayers().getFirst().getInventory();
+			for (int slot = 0; slot < stacks.size(); slot++) {
+				inventory.setItem(slot, stacks.get(slot).copy());
+			}
+		});
 	}
 
 	private static void assertBeetasticTab(Collection<ItemStack> items) {
