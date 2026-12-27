@@ -37,9 +37,14 @@ Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
 
 ```powershell
 .\gradlew.bat runGameTest        # testy serwerowe, bez okna; uruchamiane też przez build i check
+.\gradlew.bat runGameTest -PnaturalTests  # dodatkowo testy z prawdziwymi pszczołami i fantomami (ok. 20 s dłużej)
 .\gradlew.bat runClientGameTest  # test klienta, otwiera okno gry; nie należy do build
 .\gradlew.bat runClientGameTest -Psodium  # to samo z Sodium (z Modrinth, tylko do testów i uruchomień deweloperskich)
 ```
+
+Testy `-PnaturalTests` niczego nie przyspieszają sztucznie: pszczoły same znajdują kwiat, zapylają i wracają do ula
+(każdy kwiat, pełny ul z jednego kwiatu, dwa kwiaty naraz, róża Withera), a fantomy przywołuje mechanizm gry przed
+i po wypiciu miodu makowego. Są losowe i dłuższe, więc nie należą do zwykłego `build` ani do CI.
 
 Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
 
