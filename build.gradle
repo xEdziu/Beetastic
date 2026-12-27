@@ -74,6 +74,25 @@ processResources {
 	}
 }
 
+// The tests that wait for unassisted bees and phantoms take much longer than the rest, so they are opt-in
+// (-PnaturalTests): only then are their classes added to the game test entrypoint.
+tasks.named("processGametestResources") {
+	def natural = project.hasProperty("naturalTests")
+	inputs.property "naturalTests", natural
+
+	doLast {
+		if (natural) {
+			def file = new File(destinationDir, "fabric.mod.json")
+			def mod = new groovy.json.JsonSlurper().parse(file)
+			mod.entrypoints["fabric-gametest"].addAll([
+				"xedziu.beetastic.gametest.NaturalBeeGameTest",
+				"xedziu.beetastic.gametest.NaturalPhantomGameTest"
+			])
+			file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod))
+		}
+	}
+}
+
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }

@@ -158,12 +158,7 @@ public class HoneyDrinkGameTest {
 		player.setHealth(HEALTH_BEFORE);
 		player.awardStat(SINCE_REST, TIRED);
 
-		player.gameMode.useItem(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
-		int ticks = 0;
-		while (player.isUsingItem() && ticks <= VANILLA_DRINK_TICKS) {
-			player.doTick();
-			ticks++;
-		}
+		int ticks = HiveTestSupport.useHeldItemToTheEnd(helper, player, VANILLA_DRINK_TICKS);
 
 		helper.assertValueEqual(ticks, VANILLA_DRINK_TICKS, "drinking ticks");
 		helper.assertTrue(!player.hasEffect(MobEffects.POISON), "honey should remove poison");

@@ -50,7 +50,19 @@ final class HiveTestSupport {
 
 	/** As above; for a tall flower the bee remembers the half given by the state. */
 	static void deliverNectar(GameTestHelper helper, BlockState flower) {
-		BlockPos ground = new BlockPos(5, 1, 5);
+		BlockPos flowerPos = placeFlower(helper, new BlockPos(5, 1, 5), flower);
+
+		Bee bee = helper.spawnWithNoFreeWill(EntityTypes.BEE, flowerPos.above());
+		bee.setHivePos(helper.absolutePos(HIVE_POS));
+		bee.setSavedFlowerPos(helper.absolutePos(flowerPos));
+		bee.dropOffNectar();
+	}
+
+	/**
+	 * Plants the flower on grass at the given ground position and returns the position of the block given by the state,
+	 * which for a tall flower is the half a bee would remember.
+	 */
+	static BlockPos placeFlower(GameTestHelper helper, BlockPos ground, BlockState flower) {
 		helper.setBlock(ground, Blocks.GRASS_BLOCK);
 		BlockPos flowerPos = ground.above();
 		if (flower.getBlock() instanceof DoublePlantBlock) {
@@ -63,11 +75,18 @@ final class HiveTestSupport {
 			helper.setBlock(flowerPos, flower);
 		}
 		helper.assertValueEqual(helper.getBlockState(flowerPos), flower, "visited flower");
+		return flowerPos;
+	}
 
-		Bee bee = helper.spawnWithNoFreeWill(EntityTypes.BEE, flowerPos.above());
-		bee.setHivePos(helper.absolutePos(HIVE_POS));
-		bee.setSavedFlowerPos(helper.absolutePos(flowerPos));
-		bee.dropOffNectar();
+	/** Has the player use the held item and ticks them until they are done, at most one tick over the limit. */
+	static int useHeldItemToTheEnd(GameTestHelper helper, ServerPlayer player, int limit) {
+		player.gameMode.useItem(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+		int ticks = 0;
+		while (player.isUsingItem() && ticks <= limit) {
+			player.doTick();
+			ticks++;
+		}
+		return ticks;
 	}
 
 	static ServerPlayer mockPlayer(GameTestHelper helper, GameType gameType, ItemStack stack) {

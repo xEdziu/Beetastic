@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:all_of",
+	"definitions": [
+		"beetastic-gametest:day",
+		{ "type": "minecraft:difficulty", "difficulty": "normal" }
+	]
+}
