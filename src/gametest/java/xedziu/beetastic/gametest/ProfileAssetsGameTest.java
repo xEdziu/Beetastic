@@ -19,7 +19,9 @@ import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.loader.api.FabricLoader;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.honey.NectarProfile;
@@ -43,6 +45,12 @@ public class ProfileAssetsGameTest {
 					missing.add(name + ": drip colour in NectarProfile");
 				}
 			}
+			// Varieties without a status effect describe their drink in texts of the mod.
+			profile.addDrinkTooltip(line -> {
+				if (line.getContents() instanceof TranslatableContents text && text.getKey().startsWith("tooltip.beetastic.")) {
+					keys.add(text.getKey());
+				}
+			}, SharedConstants.TICKS_PER_SECOND);
 
 			for (String language : List.of("en_us", "pl_pl")) {
 				String file = ASSETS + "lang/" + language + ".json";

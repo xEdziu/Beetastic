@@ -3,6 +3,8 @@ package xedziu.beetastic.gametest;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -15,13 +17,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import xedziu.beetastic.Beetastic;
@@ -30,6 +39,15 @@ import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
 
 public class CreativeTabClientGameTest implements FabricClientGameTest {
+	// The status effects of the bottles, as long as drinking gives them.
+	private static final Map<NectarProfile, MobEffectInstance> STATUSES = Map.of(
+		NectarProfile.CORNFLOWER, new MobEffectInstance(MobEffects.SPEED, 200),
+		NectarProfile.ORCHID, new MobEffectInstance(MobEffects.BREATH_OF_THE_NAUTILUS, 200),
+		NectarProfile.ALLIUM, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 120),
+		NectarProfile.DAISY, new MobEffectInstance(MobEffects.REGENERATION, 100),
+		NectarProfile.SUNFLOWER, new MobEffectInstance(MobEffects.HASTE, 400)
+	);
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
@@ -58,35 +76,74 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 		}
 	}
 
-	/** Only the poppy bottle says what it does, in both languages; the Polish line is also shown on screen. */
+	/** Varietal bottles say what they do, in both languages; the Polish tooltips are also shown on screen. */
 	private static void verifyBottleTooltips(ClientGameTestContext context) {
 		String language = context.computeOnClient(client -> client.getLanguageManager().getSelected());
-		context.runOnClient(client -> assertBottleTooltips(client, "Like a night's sleep: 3 days without phantoms"));
+		context.runOnClient(client -> assertBottleTooltips(client, Map.of(
+			NectarProfile.DANDELION, "Extra Saturation",
+			NectarProfile.POPPY, "Like a night's sleep: 3 days without phantoms"
+		)));
 		HiveItemScene.setLanguage(context, "pl_pl");
-		context.runOnClient(client -> assertBottleTooltips(client, "Jak przespana noc: 3 dni bez fantomów"));
-		// The tab lists the bottles in the order of the profiles; the creative inventory is 195 by 136.
-		HiveItemScene.hoverSlot(context, NectarProfile.POPPY.ordinal() - 1, 195, 136);
-		context.takeScreenshot("poppy-tooltip-polish");
+		context.runOnClient(client -> assertBottleTooltips(client, Map.of(
+			NectarProfile.DANDELION, "Dodatkowe nasycenie",
+			NectarProfile.POPPY, "Jak przespana noc: 3 dni bez fantomów"
+		)));
+		for (NectarProfile profile : NectarProfile.values()) {
+			if (!profile.isWildflower()) {
+				// The tab lists the bottles in the order of the profiles; the creative inventory is 195 by 136.
+				HiveItemScene.hoverSlot(context, profile.ordinal() - 1, 195, 136);
+				context.takeScreenshot("bottle-tooltip-polish-" + profile.id().getPath());
+			}
+		}
 		HiveItemScene.setLanguage(context, language);
 	}
 
-	private static void assertBottleTooltips(Minecraft client, String poppyLine) {
+	private static void assertBottleTooltips(Minecraft client, Map<NectarProfile, String> texts) {
+		TextColor beneficial = Component.empty()
+			.withStyle(MobEffectCategory.BENEFICIAL.getTooltipFormatting())
+			.getStyle()
+			.getColor();
 		for (NectarProfile profile : NectarProfile.values()) {
+			MobEffectInstance status = STATUSES.get(profile);
+			String text = texts.get(profile);
+			List<Line> expected = status != null ? potionLines(client, status)
+				: text != null ? List.of(new Line(text, beneficial))
+				: List.of();
+
 			ItemStack bottle = NectarProducts.honeyBottle(profile);
-			assertLine(client, bottle, poppyLine, profile == NectarProfile.POPPY);
-			assertLine(client, NectarProducts.honeycomb(profile, 1), poppyLine, false);
+			Beetastic.LOGGER.info("Tooltip of {}: {}", profile, HiveItemScene.tooltip(client, bottle));
+			assertLines(client, bottle, expected);
+			assertLines(client, NectarProducts.honeycomb(profile, 1), List.of());
 			bottle.set(
 				DataComponents.TOOLTIP_DISPLAY,
 				TooltipDisplay.DEFAULT.withHidden(BeetasticComponents.NECTAR_PROFILE, true)
 			);
-			assertLine(client, bottle, poppyLine, false);
+			assertLines(client, bottle, List.of());
 		}
 	}
 
-	private static void assertLine(Minecraft client, ItemStack stack, String line, boolean expected) {
-		List<String> tooltip = HiveItemScene.tooltip(client, stack);
-		if (tooltip.contains(line) != expected) {
-			throw new AssertionError(HiveTestSupport.describe(stack) + ": unexpected tooltip " + tooltip);
+	/** What vanilla writes under the name of a potion with only this effect. */
+	private static List<Line> potionLines(Minecraft client, MobEffectInstance effect) {
+		ItemStack potion = new ItemStack(Items.POTION);
+		potion.set(
+			DataComponents.POTION_CONTENTS,
+			new PotionContents(Optional.empty(), Optional.empty(), List.of(effect), Optional.empty())
+		);
+		return linesUnderName(client, potion);
+	}
+
+	private static List<Line> linesUnderName(Minecraft client, ItemStack stack) {
+		return stack.getTooltipLines(Item.TooltipContext.of(client.level), client.player, TooltipFlag.NORMAL)
+			.stream()
+			.skip(1)
+			.map(line -> new Line(line.getString(), line.getStyle().getColor()))
+			.toList();
+	}
+
+	private static void assertLines(Minecraft client, ItemStack stack, List<Line> expected) {
+		List<Line> actual = linesUnderName(client, stack);
+		if (!actual.equals(expected)) {
+			throw new AssertionError(HiveTestSupport.describe(stack) + ": expected " + expected + ", got " + actual);
 		}
 	}
 
@@ -124,5 +181,8 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 		if (items.stream().anyMatch(stack -> stack.has(BeetasticComponents.NECTAR_PROFILE))) {
 			throw new AssertionError(key + " contains varietal stacks");
 		}
+	}
+
+	private record Line(String text, TextColor color) {
 	}
 }
