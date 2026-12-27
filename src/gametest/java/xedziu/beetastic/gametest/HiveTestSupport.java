@@ -4,12 +4,15 @@ import java.util.Arrays;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
@@ -93,6 +96,27 @@ final class HiveTestSupport {
 		ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(gameType);
 		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 		return player;
+	}
+
+	/**
+	 * A survival player with a connection, which drinking and advancements need. The caller removes it from the player
+	 * list when done.
+	 */
+	@SuppressWarnings("removal") // The only mock player with a connection.
+	static ServerPlayer mockPlayerInLevel(GameTestHelper helper, ItemStack stack) {
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		return player;
+	}
+
+	static ItemStack silkTouchAxe(GameTestHelper helper) {
+		ItemStack axe = new ItemStack(Items.DIAMOND_AXE);
+		axe.enchant(
+			helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH),
+			1
+		);
+		return axe;
 	}
 
 	static ServerPlayer useOnHive(GameTestHelper helper, ItemStack stack) {

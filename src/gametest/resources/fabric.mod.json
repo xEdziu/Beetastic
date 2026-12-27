@@ -6,6 +6,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
+			"xedziu.beetastic.gametest.AdvancementGameTest",
 			"xedziu.beetastic.gametest.HarvestGameTest",
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
 			"xedziu.beetastic.gametest.HiveRelocationGameTest",
@@ -13,6 +14,7 @@
 			"xedziu.beetastic.gametest.VarietyGameTest"
 		],
 		"fabric-client-gametest": [
+			"xedziu.beetastic.gametest.AdvancementClientGameTest",
 			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
 			"xedziu.beetastic.gametest.HiveAccentClientGameTest",
 			"xedziu.beetastic.gametest.HoneyDripClientGameTest",

@@ -72,6 +72,8 @@ public class ProfileAssetsGameTest {
 			String file = "assets/minecraft/atlases/" + atlas + ".json";
 			require(missing, file, "sources", "\"beetastic_" + name + "\":\"beetastic:palettes/" + name + "\"");
 		}
+		require(missing, "data/beetastic/advancement/husbandry/all_varieties.json", "criteria",
+			"\"beetastic:nectar_profile\":\"beetastic:" + name + "\"");
 		for (String product : List.of("honey_bottle", "honeycomb")) {
 			String item = name + "_" + product;
 			require(missing, ASSETS + "items/" + item + ".json", "model", "\"beetastic:item/" + item + "\"");

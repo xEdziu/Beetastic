@@ -7,6 +7,7 @@ import static xedziu.beetastic.gametest.HiveTestSupport.click;
 import static xedziu.beetastic.gametest.HiveTestSupport.deliverNectar;
 import static xedziu.beetastic.gametest.HiveTestSupport.mockPlayer;
 import static xedziu.beetastic.gametest.HiveTestSupport.placeHive;
+import static xedziu.beetastic.gametest.HiveTestSupport.silkTouchAxe;
 import static xedziu.beetastic.gametest.HiveTestSupport.useOnHive;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
@@ -17,7 +18,6 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +26,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
@@ -139,15 +138,6 @@ public class HiveRelocationGameTest {
 		ServerPlayer player = useOnHive(helper, new ItemStack(Items.GLASS_BOTTLE));
 		assertStack(helper, player.getMainHandItem(), NectarProducts.honeyBottle(CORNFLOWER));
 		helper.succeed();
-	}
-
-	private static ItemStack silkTouchAxe(GameTestHelper helper) {
-		ItemStack axe = new ItemStack(Items.DIAMOND_AXE);
-		axe.enchant(
-			helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH),
-			1
-		);
-		return axe;
 	}
 
 	private static void breakHive(GameTestHelper helper, GameType gameType, ItemStack tool) {

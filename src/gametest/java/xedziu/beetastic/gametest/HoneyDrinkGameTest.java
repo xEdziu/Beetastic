@@ -30,7 +30,6 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +37,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
-import net.minecraft.world.level.GameType;
 
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.component.NectarProducts;
@@ -149,9 +147,7 @@ public class HoneyDrinkGameTest {
 	/** Has a poisoned, partly hungry survival player drink the bottle through to the end. */
 	private static ServerPlayer drink(GameTestHelper helper, ItemStack bottle) {
 		// Drinking sends packets, so this needs a mock player with a connection, unlike HiveTestSupport.mockPlayer.
-		ServerPlayer player = helper.makeMockServerPlayerInLevel();
-		player.setGameMode(GameType.SURVIVAL);
-		player.setItemInHand(InteractionHand.MAIN_HAND, bottle);
+		ServerPlayer player = HiveTestSupport.mockPlayerInLevel(helper, bottle);
 		player.getFoodData().setFoodLevel(FOOD_BEFORE);
 		player.getFoodData().setSaturation(0.0F);
 		player.addEffect(new MobEffectInstance(MobEffects.POISON, 600));
