@@ -1,28 +1,38 @@
 package xedziu.beetastic.honey;
 
 import java.util.Arrays;
+import java.util.function.Consumer;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import xedziu.beetastic.Beetastic;
 
 public enum NectarProfile {
-	WILDFLOWER("wildflower", null),
-	DANDELION("dandelion", flowerTag("dandelion")),
-	CORNFLOWER("cornflower", flowerTag("cornflower"));
+	// The last argument is what drinking the honey does on top of the vanilla honey bottle.
+	WILDFLOWER("wildflower", null, drinker -> { }),
+	// Brings the saturation of a bottle from vanilla's 1.2 to 3.6.
+	DANDELION("dandelion", flowerTag("dandelion"), drinker -> addSaturation(drinker, 2.4F)),
+	CORNFLOWER("cornflower", flowerTag("cornflower"), drinker -> drinker.addEffect(new MobEffectInstance(MobEffects.SPEED, 200)));
 
 	private final String path;
 	private final Identifier id;
 	private final TagKey<Block> flowerTag;
+	private final Consumer<LivingEntity> drinkEffect;
 
-	NectarProfile(String path, TagKey<Block> flowerTag) {
+	NectarProfile(String path, TagKey<Block> flowerTag, Consumer<LivingEntity> drinkEffect) {
 		this.path = path;
 		this.id = Beetastic.id(path);
 		this.flowerTag = flowerTag;
+		this.drinkEffect = drinkEffect;
 	}
 
 	public Identifier id() {
@@ -49,6 +59,10 @@ public enum NectarProfile {
 		return this == WILDFLOWER;
 	}
 
+	public void applyDrinkEffect(LivingEntity drinker) {
+		this.drinkEffect.accept(drinker);
+	}
+
 	public static NectarProfile fromFlower(BlockState flower) {
 		return Arrays.stream(values())
 			.filter(profile -> profile.flowerTag != null && flower.is(profile.flowerTag))
@@ -61,6 +75,13 @@ public enum NectarProfile {
 			.filter(profile -> profile.id.equals(id))
 			.findFirst()
 			.orElse(WILDFLOWER);
+	}
+
+	// Capped by the food level, like the saturation of any food.
+	private static void addSaturation(LivingEntity drinker, float saturation) {
+		if (drinker instanceof Player player) {
+			player.getFoodData().eat(new FoodProperties(0, saturation, true));
+		}
 	}
 
 	private static TagKey<Block> flowerTag(String path) {
