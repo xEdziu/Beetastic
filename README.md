@@ -7,7 +7,22 @@ pozostając przy tym znajomymi pszczołami z vanilli.
 Butelki i plastry miodu odmianowego znajdują się w osobnej karcie trybu
 kreatywnego „Beetastic” (oraz w wyszukiwarce).
 
-Miód mniszkowy syci bardziej niż zwykły, a chabrowy daje na chwilę Szybkość.
+| Miód | Kwiat | Po wypiciu (ponad zwykłą butelkę) |
+|---|---|---|
+| mniszkowy | mlecz | więcej nasycenia (3,6 zamiast 1,2) |
+| chabrowy | chaber | Szybkość I, 10 s |
+| makowy | mak | licznik bezsenności od nowa: 3 dni bez fantomów |
+| orchideowy | niebieska orchidea | Oddech łodzika I, 10 s |
+| czosnkowy | czosnek | Ognioodporność I, 6 s |
+| margaretkowy | margaretka | Regeneracja I, 5 s |
+| słonecznikowy | słonecznik | Pośpiech I, 20 s |
+
+Pozostałe kwiaty (np. tulipany) dają zwykły miód wielokwiatowy. Miody orchideowy, czosnkowy i słonecznikowy są
+niepospolite (inny kolor nazwy).
+
+Opis butelki pokazuje, co daje wypicie: efekty tak jak przy miksturach, a dla miodu mniszkowego i makowego
+krótką linię tekstu.
+
 Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany, a w opisie takiego
 przedmiotu w ekwipunku widać także nazwę miodu.
 
