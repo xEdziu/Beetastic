@@ -38,6 +38,7 @@ import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
+import xedziu.beetastic.mead.MeadEffects;
 
 public class CreativeTabClientGameTest implements FabricClientGameTest {
 	// The status effects of the bottles, as long as drinking gives them.
@@ -166,7 +167,9 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 		List<ItemStack> expected = Stream.of(
 			varieties.stream().map(NectarProducts::honeyBottle),
 			varieties.stream().map(profile -> NectarProducts.honeycomb(profile, 1)),
-			Stream.of(new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM))
+			Stream.of(new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM)),
+			Arrays.stream(NectarProfile.values()).flatMap(profile -> MeadEffects.strengths(profile).stream()
+				.map(strength -> NectarProducts.mead(profile, strength)))
 		).flatMap(stacks -> stacks).toList();
 		List<ItemStack> actual = List.copyOf(items);
 		boolean matches = actual.size() == expected.size()

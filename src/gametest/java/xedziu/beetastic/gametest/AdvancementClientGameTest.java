@@ -19,7 +19,7 @@ import xedziu.beetastic.Beetastic;
 /** Screenshots of a toast and of the mod's entries in vanilla's husbandry tab, in Polish. */
 public class AdvancementClientGameTest implements FabricClientGameTest {
 	private static final List<String> NAMES =
-		List.of("varietal_honey", "all_varieties", "moved_hive", "calm_night", "fire_honey", "dark_honey");
+		List.of("varietal_honey", "all_varieties", "moved_hive", "calm_night", "fire_honey", "dark_honey", "mead");
 	private static final Identifier HUSBANDRY = Identifier.withDefaultNamespace("husbandry/root");
 
 	@Override

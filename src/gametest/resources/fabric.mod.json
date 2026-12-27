@@ -11,6 +11,7 @@
 			"xedziu.beetastic.gametest.HoneyCakeGameTest",
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
 			"xedziu.beetastic.gametest.HiveRelocationGameTest",
+			"xedziu.beetastic.gametest.MeadGameTest",
 			"xedziu.beetastic.gametest.ProfileAssetsGameTest",
 			"xedziu.beetastic.gametest.VarietyGameTest"
 		],
@@ -20,6 +21,7 @@
 			"xedziu.beetastic.gametest.HiveAccentClientGameTest",
 			"xedziu.beetastic.gametest.HoneyCakeClientGameTest",
 			"xedziu.beetastic.gametest.HoneyDripClientGameTest",
+			"xedziu.beetastic.gametest.MeadClientGameTest",
 			"xedziu.beetastic.gametest.DedicatedServerClientGameTest",
 			"xedziu.beetastic.gametest.ResourcePackClientGameTest"
 		]

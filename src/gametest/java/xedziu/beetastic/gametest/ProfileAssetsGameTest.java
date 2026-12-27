@@ -26,6 +26,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 
 import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.honey.NectarProfile;
+import xedziu.beetastic.mead.MeadContent;
 
 /** A variety is spread over code and resource files; this fails when one of them is forgotten. */
 public class ProfileAssetsGameTest {
@@ -39,8 +40,10 @@ public class ProfileAssetsGameTest {
 		List<String> missing = new ArrayList<>();
 		for (NectarProfile profile : NectarProfile.values()) {
 			String name = profile.id().getPath();
+			checkMeadFiles(missing, name);
 			// Also wildflower honey names itself in the tooltip of a full hive item.
-			List<String> keys = new ArrayList<>(List.of(profile.hiveTooltipTranslationKey()));
+			List<String> keys = new ArrayList<>(List.of(
+				profile.hiveTooltipTranslationKey(), MeadContent.translationKey(profile)));
 			if (!profile.isWildflower()) {
 				keys.add(profile.honeyBottleTranslationKey());
 				keys.add(profile.honeycombTranslationKey());
@@ -72,9 +75,19 @@ public class ProfileAssetsGameTest {
 		helper.succeed();
 	}
 
+	private static void checkMeadFiles(List<String> missing, String name) {
+		checkPalette(missing, ASSETS + "textures/palettes/mead_" + name + ".png", 6);
+		require(missing, "assets/minecraft/atlases/items.json", "sources",
+			"\"beetastic_" + name + "\":\"beetastic:palettes/mead_" + name + "\"");
+		// Wildflower is the fallback of the one item definition.
+		require(missing, ASSETS + "items/mead.json", "model", "\"beetastic:item/" + name + "_mead\"");
+		require(missing, ASSETS + "models/item/" + name + "_mead.json", "textures",
+			"\"minecraft:item/ominous_bottle_beetastic_" + name + "\"");
+	}
+
 	private static void checkFiles(List<String> missing, String name) {
 		require(missing, "data/beetastic/tags/block/nectar_sources/" + name + ".json", "values", null);
-		checkPalette(missing, ASSETS + "textures/palettes/" + name + ".png");
+		checkPalette(missing, ASSETS + "textures/palettes/" + name + ".png", 16);
 		for (String atlas : List.of("items", "blocks")) {
 			String file = "assets/minecraft/atlases/" + atlas + ".json";
 			require(missing, file, "sources", "\"beetastic_" + name + "\":\"beetastic:palettes/" + name + "\"");
@@ -96,7 +109,7 @@ public class ProfileAssetsGameTest {
 		}
 	}
 
-	private static void checkPalette(List<String> missing, String file) {
+	private static void checkPalette(List<String> missing, String file, int colours) {
 		Optional<Path> path = find(file);
 		if (path.isEmpty()) {
 			missing.add(file);
@@ -106,8 +119,8 @@ public class ProfileAssetsGameTest {
 		try (InputStream stream = Files.newInputStream(path.get())) {
 			var image = ImageIO.read(stream);
 			// One pixel for each colour of the palette key.
-			if (image.getWidth() != 16 || image.getHeight() != 1) {
-				missing.add("16x1 size of " + file);
+			if (image.getWidth() != colours || image.getHeight() != 1) {
+				missing.add(colours + "x1 size of " + file);
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
