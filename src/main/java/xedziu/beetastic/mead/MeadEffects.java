@@ -26,7 +26,7 @@ public final class MeadEffects {
 	private static Mead of(NectarProfile profile) {
 		return switch (profile) {
 			case WILDFLOWER -> new Mead(status(MobEffects.LUCK, 1800, 0), null, null);
-			case DANDELION -> new Mead(filling(7.2F), null, filling(12.0F));
+			case DANDELION -> new Mead(filling(7.2F, ""), null, filling(12.0F, "_strong"));
 			case CORNFLOWER -> new Mead(
 				status(MobEffects.SPEED, 1800, 0), status(MobEffects.SPEED, 4800, 0), status(MobEffects.SPEED, 900, 1));
 			// Besides night vision it does what poppy honey does.
@@ -72,11 +72,19 @@ public final class MeadEffects {
 		return new DrinkEffect.Status(MobEffects.NIGHT_VISION, ticks, 0);
 	}
 
-	// The only mead that feeds.
-	private static Version filling(float saturation) {
-		return new Version(null, drinker -> {
-			if (drinker instanceof Player player) {
-				player.getFoodData().eat(new FoodProperties(6, saturation, true));
+	// The only mead that feeds. The suffix gives a version that feeds better a tooltip text of its own.
+	private static Version filling(float saturation, String textSuffix) {
+		return new Version(null, new DrinkEffect() {
+			@Override
+			public void apply(LivingEntity drinker) {
+				if (drinker instanceof Player player) {
+					player.getFoodData().eat(new FoodProperties(6, saturation, true));
+				}
+			}
+
+			@Override
+			public void addTooltip(String textKey, Consumer<Component> lines, float tickRate) {
+				DrinkEffect.super.addTooltip(textKey + textSuffix, lines, tickRate);
 			}
 		});
 	}
