@@ -38,6 +38,16 @@ Dochodzą do zakładki „Rolnictwo” z vanilli:
 | Miodowy sen | wypij miód makowy po trzech dniach bez snu |
 | Na gorąco | wypij miód czosnkowy, płonąc |
 
+## Instalacja
+
+To wersja beta – przed użyciem warto zrobić kopię zapasową świata.
+
+1. Zainstaluj [Fabric Loader](https://fabricmc.net/use/) w wersji 0.19.3 lub nowszej dla Minecrafta 26.2.
+2. Pobierz [Fabric API](https://modrinth.com/mod/fabric-api) dla Minecrafta 26.2.
+3. Włóż pliki jar Fabric API i Beetastic do folderu `mods`.
+
+Mod musi być zainstalowany zarówno u gracza (klient), jak i na serwerze.
+
 ## Rozwój
 - Minecraft 26.2
 - Fabric Loader i Fabric API
@@ -62,4 +72,4 @@ Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
 
 ## Licencja
 
-CC0-1.0. Zobacz `LICENSE`.
+MIT. Zobacz `LICENSE`.
