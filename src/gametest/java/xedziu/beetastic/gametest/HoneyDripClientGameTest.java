@@ -38,7 +38,8 @@ public class HoneyDripClientGameTest implements FabricClientGameTest {
 		NectarProfile.ORCHID, 0x35E0B8,
 		NectarProfile.ALLIUM, 0xA030D0,
 		NectarProfile.DAISY, 0xFFFDF6,
-		NectarProfile.SUNFLOWER, 0x6A3A14
+		NectarProfile.SUNFLOWER, 0x6A3A14,
+		NectarProfile.DARK, 0x2B2230
 	);
 	private static final List<String> PHASES = List.of("DripHangParticle", "HoneyFallAndLandParticle", "DripLandParticle");
 	// Enough attempts for vanilla's 30% of skipped drips never to matter.
@@ -58,7 +59,7 @@ public class HoneyDripClientGameTest implements FabricClientGameTest {
 				origin.getX() - 1, origin.getY(), origin.getZ() + 1,
 				origin.getX() + HiveScene.COLUMNS.size(), origin.getY() + 7, origin.getZ() + 1
 			));
-			BlockPos honeyBlock = origin.offset(9, HiveScene.BEEHIVE_Y, 0);
+			BlockPos honeyBlock = origin.offset(HiveScene.COLUMNS.size(), HiveScene.BEEHIVE_Y, 0);
 			world.getServer().runOnServer(server -> server.overworld()
 				.setBlock(honeyBlock, Blocks.HONEY_BLOCK.defaultBlockState(), Block.UPDATE_ALL));
 			HiveScene.sync(context, world.getConnection());

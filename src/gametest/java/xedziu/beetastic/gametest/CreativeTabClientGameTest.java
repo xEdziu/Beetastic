@@ -82,12 +82,14 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 		String language = context.computeOnClient(client -> client.getLanguageManager().getSelected());
 		context.runOnClient(client -> assertBottleTooltips(client, Map.of(
 			NectarProfile.DANDELION, "Extra Saturation",
-			NectarProfile.POPPY, "Like a night's sleep: 3 days without phantoms"
+			NectarProfile.POPPY, "Like a night's sleep: 3 days without phantoms",
+			NectarProfile.DARK, "Removes Wither"
 		)));
 		HiveItemScene.setLanguage(context, "pl_pl");
 		context.runOnClient(client -> assertBottleTooltips(client, Map.of(
 			NectarProfile.DANDELION, "Dodatkowe nasycenie",
-			NectarProfile.POPPY, "Jak przespana noc: 3 dni bez fantomów"
+			NectarProfile.POPPY, "Jak przespana noc: 3 dni bez fantomów",
+			NectarProfile.DARK, "Usuwa obumieranie"
 		)));
 		for (NectarProfile profile : NectarProfile.values()) {
 			if (!profile.isWildflower()) {

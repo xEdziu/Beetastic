@@ -6,6 +6,7 @@ import static xedziu.beetastic.gametest.HiveTestSupport.placeHive;
 import static xedziu.beetastic.gametest.HiveTestSupport.silkTouchAxe;
 import static xedziu.beetastic.honey.NectarProfile.ALLIUM;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
+import static xedziu.beetastic.honey.NectarProfile.DARK;
 import static xedziu.beetastic.honey.NectarProfile.POPPY;
 import static xedziu.beetastic.honey.NectarProfile.WILDFLOWER;
 
@@ -68,7 +69,7 @@ public class AdvancementGameTest {
 	@GameTest
 	public void onlyEveryVarietyEarnsAllVarieties(GameTestHelper helper) {
 		List<NectarProfile> varieties = Arrays.stream(NectarProfile.values())
-			.filter(profile -> !profile.isWildflower())
+			.filter(profile -> !profile.isWildflower() && !ProfileAssetsGameTest.NOT_IN_ALL_VARIETIES.contains(profile))
 			.toList();
 		withPlayer(helper, ItemStack.EMPTY, player -> {
 			drink(helper, player, WILDFLOWER);
@@ -79,6 +80,32 @@ public class AdvancementGameTest {
 			drink(helper, player, varieties.getLast());
 			assertEarned(helper, player, "all_varieties", true);
 			helper.assertValueEqual(player.totalExperience - experience, 50, "experience reward");
+		});
+	}
+
+	@GameTest
+	public void onlyDarkHoneyBottleEarnsDarkHoney(GameTestHelper helper) {
+		withPlayer(helper, new ItemStack(Items.GLASS_BOTTLE), player -> {
+			placeHive(helper, FULL, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER);
+			useOnHive(helper, player);
+			assertEarned(helper, player, "dark_honey", false);
+
+			placeHive(helper, FULL, DARK, DARK, DARK, DARK, DARK);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+			useOnHive(helper, player);
+			assertEarned(helper, player, "dark_honey", true);
+		});
+	}
+
+	@GameTest
+	public void pickedUpDarkHoneycombEarnsDarkHoney(GameTestHelper helper) {
+		withPlayer(helper, new ItemStack(Items.SHEARS), player -> {
+			placeHive(helper, FULL, DARK, DARK, DARK, DARK, DARK);
+			useOnHive(helper, player);
+			assertEarned(helper, player, "dark_honey", false);
+
+			pickUpDrops(helper, player);
+			assertEarned(helper, player, "dark_honey", true);
 		});
 	}
 

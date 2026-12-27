@@ -55,7 +55,8 @@ final class HiveItemScene {
 		NectarProfile.ORCHID, "orchideowa",
 		NectarProfile.ALLIUM, "czosnkowa",
 		NectarProfile.DAISY, "margaretkowa",
-		NectarProfile.SUNFLOWER, "słonecznikowa"
+		NectarProfile.SUNFLOWER, "słonecznikowa",
+		NectarProfile.DARK, "ciemna"
 	);
 	// The order is the column order in the inventory and in the frames. POLISH must be declared above.
 	private static final List<Sample> BEEHIVES = samples(Blocks.BEEHIVE);

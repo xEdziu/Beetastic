@@ -5,6 +5,7 @@ import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
 import static xedziu.beetastic.honey.NectarProfile.ALLIUM;
 import static xedziu.beetastic.honey.NectarProfile.DAISY;
+import static xedziu.beetastic.honey.NectarProfile.DARK;
 import static xedziu.beetastic.honey.NectarProfile.ORCHID;
 import static xedziu.beetastic.honey.NectarProfile.POPPY;
 import static xedziu.beetastic.honey.NectarProfile.SUNFLOWER;
@@ -60,9 +61,12 @@ public class HoneyDrinkGameTest {
 		ORCHID, new Drink(VANILLA_SATURATION, MobEffects.BREATH_OF_THE_NAUTILUS, 200),
 		ALLIUM, new Drink(VANILLA_SATURATION, MobEffects.FIRE_RESISTANCE, 120),
 		DAISY, new Drink(VANILLA_SATURATION, MobEffects.REGENERATION, 100),
-		SUNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.HASTE, 400)
+		SUNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.HASTE, 400),
+		DARK, new Drink(VANILLA_SATURATION, null, 0)
 	);
-	private static final Set<NectarProfile> UNCOMMON = Set.of(ORCHID, ALLIUM, SUNFLOWER);
+	// Every other honey is common.
+	private static final Map<NectarProfile, Rarity> RARITIES =
+		Map.of(ORCHID, Rarity.UNCOMMON, ALLIUM, Rarity.UNCOMMON, SUNFLOWER, Rarity.UNCOMMON, DARK, Rarity.RARE);
 	private static final Stat<Identifier> SINCE_REST = Stats.CUSTOM.get(Stats.TIME_SINCE_REST);
 	// More than the three days after which phantoms come.
 	private static final int TIRED = 100_000;
@@ -104,8 +108,24 @@ public class HoneyDrinkGameTest {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void onlyDarkHoneyRemovesWither(GameTestHelper helper) {
+		for (NectarProfile profile : NectarProfile.values()) {
+			ServerPlayer player = HiveTestSupport.mockPlayerInLevel(helper, NectarProducts.honeyBottle(profile));
+			player.addEffect(new MobEffectInstance(MobEffects.WITHER, 600));
+			player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600));
+
+			HiveTestSupport.useHeldItemToTheEnd(helper, player, VANILLA_DRINK_TICKS);
+
+			helper.assertValueEqual(player.hasEffect(MobEffects.WITHER), profile != DARK, profile + " left wither");
+			helper.assertTrue(player.hasEffect(MobEffects.WEAKNESS), profile + " should leave other effects");
+			helper.getLevel().getServer().getPlayerList().remove(player);
+		}
+		helper.succeed();
+	}
+
 	// Drink numbers must not live in the stacks, or bottles made before a balance change would stop stacking. Only
-	// uncommon honey carries its rarity.
+	// honey that is not common carries its rarity.
 	@GameTest
 	public void honeyProductsCarryOnlyTheirVariety(GameTestHelper helper) {
 		for (NectarProfile profile : NectarProfile.values()) {
@@ -115,7 +135,7 @@ public class HoneyDrinkGameTest {
 					Collections.addAll(expected,
 						BeetasticComponents.NECTAR_PROFILE, DataComponents.ITEM_NAME, DataComponents.ITEM_MODEL);
 				}
-				if (UNCOMMON.contains(profile)) {
+				if (RARITIES.containsKey(profile)) {
 					expected.add(DataComponents.RARITY);
 				}
 				helper.assertValueEqual(
@@ -123,8 +143,7 @@ public class HoneyDrinkGameTest {
 					expected,
 					"changed components of " + HiveTestSupport.describe(stack)
 				);
-				helper.assertValueEqual(
-					stack.getRarity(), UNCOMMON.contains(profile) ? Rarity.UNCOMMON : Rarity.COMMON, profile + " rarity");
+				helper.assertValueEqual(stack.getRarity(), RARITIES.getOrDefault(profile, Rarity.COMMON), profile + " rarity");
 			}
 		}
 		helper.succeed();

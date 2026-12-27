@@ -8,6 +8,7 @@ import static xedziu.beetastic.honey.NectarProfile.ALLIUM;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DAISY;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
+import static xedziu.beetastic.honey.NectarProfile.DARK;
 import static xedziu.beetastic.honey.NectarProfile.ORCHID;
 import static xedziu.beetastic.honey.NectarProfile.POPPY;
 import static xedziu.beetastic.honey.NectarProfile.SUNFLOWER;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 
 import org.slf4j.Logger;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
@@ -52,10 +55,12 @@ public class NaturalBeeGameTest {
 	private static final Logger LOGGER = LoggerFactory.getLogger("beetastic-gametest");
 	private static final String DAY = "beetastic-gametest:day";
 	private static final String WITHER = "beetastic-gametest:wither";
+	private static final String PEACEFUL = "beetastic-gametest:peaceful";
 	// One visit is pollination (over 400 ticks) and 2400 ticks inside the hive.
 	private static final int ONE_DELIVERY_TICKS = 12_000;
 	private static final int FULL_HIVE_TICKS = 40_000;
 	private static final int WITHER_TICKS = 6_000;
+	private static final int POTTED_FLOWERS_TICKS = 3_000;
 	private static final BlockPos FLOWER_GROUND = new BlockPos(4, 1, 5);
 
 	@GameTest(environment = DAY, maxTicks = ONE_DELIVERY_TICKS)
@@ -107,11 +112,8 @@ public class NaturalBeeGameTest {
 		room.addBees(3);
 
 		room.run(() -> room.honeyLevel() == NectarBatch.MAX_CONTRIBUTIONS, () -> {
-			// A rare double level increase leaves a gap that the next delivery pads with wildflower.
+			room.assertOnly(DANDELION);
 			List<NectarProfile> batch = room.batch();
-			long padded = batch.stream().filter(profile -> profile == WILDFLOWER).count();
-			helper.assertTrue(batch.stream().allMatch(profile -> profile == DANDELION || profile == WILDFLOWER)
-				&& padded <= room.doubleIncreases, "unexpected contributions in " + batch);
 
 			ItemStack held = useOnHive(helper, new ItemStack(Items.GLASS_BOTTLE)).getMainHandItem();
 			assertStack(helper, held, NectarProducts.honeyBottle(DANDELION));
@@ -130,6 +132,28 @@ public class NaturalBeeGameTest {
 		// Room.observe compares every delivery with the flower the bee was at.
 		room.run(() -> room.honeyLevel() == NectarBatch.MAX_CONTRIBUTIONS,
 			() -> LOGGER.info("mixed: tick {}, {} deliveries, batch {}", helper.getTick(), room.deliveries, room.batch()));
+	}
+
+	// Peaceful: the planted rose does not hurt there.
+	@GameTest(environment = PEACEFUL, maxTicks = ONE_DELIVERY_TICKS)
+	public void plantedWitherRoseOnPeaceful(GameTestHelper helper) {
+		assertOneDelivery(helper, Blocks.WITHER_ROSE.defaultBlockState(), DARK);
+	}
+
+	@GameTest(environment = DAY, maxTicks = POTTED_FLOWERS_TICKS + 100)
+	public void otherPottedFlowersAreIgnored(GameTestHelper helper) {
+		Room room = new Room(helper);
+		List<Block> pots = List.of(Blocks.POTTED_DANDELION, Blocks.POTTED_POPPY, Blocks.POTTED_CORNFLOWER,
+			Blocks.POTTED_BLUE_ORCHID, Blocks.POTTED_ALLIUM, Blocks.POTTED_OXEYE_DAISY);
+		for (int i = 0; i < pots.size(); i++) {
+			room.plant(new BlockPos(1 + i, 1, 5), pots.get(i).defaultBlockState(), WILDFLOWER);
+		}
+		room.addBees(3);
+
+		helper.startSequence().thenExecuteFor(POTTED_FLOWERS_TICKS, () -> helper.assertTrue(
+			helper.getEntities(EntityTypes.BEE).stream().map(entity -> (Bee) entity)
+				.noneMatch(bee -> bee.hasNectar() || bee.getSavedFlowerPos() != null),
+			"a bee took to a potted flower: " + room.describeBees())).thenSucceed();
 	}
 
 	@GameTest(environment = WITHER, maxTicks = WITHER_TICKS + 100)
@@ -182,6 +206,56 @@ public class NaturalBeeGameTest {
 		watchWitherRose(helper, 9);
 	}
 
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose0(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 0);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose1(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 1);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose2(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 2);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose3(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 3);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose4(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 4);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose5(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 5);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose6(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 6);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose7(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 7);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose8(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 8);
+	}
+
+	@GameTest(environment = WITHER, maxTicks = ONE_DELIVERY_TICKS + 100)
+	public void pottedWitherRose9(GameTestHelper helper) {
+		watchPottedWitherRose(helper, 9);
+	}
+
 	private static void assertOneDelivery(GameTestHelper helper, BlockState flower, NectarProfile expected) {
 		Room room = new Room(helper);
 		BlockPos flowerPos = room.plant(FLOWER_GROUND, flower, expected);
@@ -197,31 +271,64 @@ public class NaturalBeeGameTest {
 
 	/** Watches a bee that has only a wither rose until it dies or the time is up, and reports what happened. */
 	private static void watchWitherRose(GameTestHelper helper, int number) {
+		watchBee(helper, Blocks.WITHER_ROSE.defaultBlockState(), DARK, WITHER_TICKS, (room, seen) -> {
+			LOGGER.info("wither rose bee {}: {}", number, seen);
+			helper.assertTrue(seen.damageTick >= 0, "the wither rose never hurt the bee");
+		});
+	}
+
+	/** Watches a bee that has only a potted wither rose for long enough for several visits: it must never be hurt. */
+	private static void watchPottedWitherRose(GameTestHelper helper, int number) {
+		watchBee(helper, Blocks.POTTED_WITHER_ROSE.defaultBlockState(), DARK, ONE_DELIVERY_TICKS, (room, seen) -> {
+			LOGGER.info("potted wither rose bee {}: {}, {} deliveries, honey level {}, batch {}",
+				number, seen, room.deliveries, room.honeyLevel(), room.batch());
+			helper.assertTrue(room.violations.isEmpty(), String.join("; ", room.violations));
+			helper.assertTrue(seen.damageTick < 0 && seen.deathTick < 0, "the potted wither rose hurt the bee");
+			helper.assertTrue(room.deliveries > 0, "the bee delivered no nectar");
+			room.assertOnly(DARK);
+		});
+	}
+
+	// Watches a lone bee until it dies or the time is up.
+	private static void watchBee(GameTestHelper helper, BlockState flower, NectarProfile expected, int ticks,
+			BiConsumer<Room, Sighting> report) {
 		Room room = new Room(helper);
-		room.plant(FLOWER_GROUND, Blocks.WITHER_ROSE.defaultBlockState(), WILDFLOWER);
+		room.plant(FLOWER_GROUND, flower, expected);
 		Bee bee = room.addBees(1).getFirst();
-		// First tick of damage, of nectar and of death; -1 for never.
-		long[] first = {-1, -1, -1};
+		Sighting sighting = new Sighting();
 		Bee[] seen = {bee};
 
 		helper.startSequence().thenWaitUntil(() -> {
 			// A bee that goes into the hive is replaced by a new entity when it leaves.
 			// The listing has living bees only, so the last one seen is kept to notice its death.
 			helper.getEntities(EntityTypes.BEE).forEach(entity -> seen[0] = (Bee) entity);
-			record(helper, first, 0, seen[0].getHealth() < seen[0].getMaxHealth());
-			record(helper, first, 1, seen[0].hasNectar());
-			record(helper, first, 2, seen[0].isDeadOrDying());
-			helper.assertTrue(first[2] >= 0 || helper.getTick() >= WITHER_TICKS, "watching the bee");
-		}).thenExecute(() -> {
-			LOGGER.info("wither rose bee {}: first damage tick {}, nectar tick {}, death tick {}, honey level {}",
-				number, first[0], first[1], first[2], room.honeyLevel());
-			helper.assertTrue(first[0] >= 0, "the wither rose never hurt the bee");
-		}).thenSucceed();
+			room.observe();
+			if (seen[0].getHealth() < seen[0].getMaxHealth()) {
+				sighting.damageTick = sighting.firstOf(sighting.damageTick, helper);
+			}
+			if (seen[0].hasNectar()) {
+				sighting.nectarTick = sighting.firstOf(sighting.nectarTick, helper);
+			}
+			if (seen[0].isDeadOrDying()) {
+				sighting.deathTick = sighting.firstOf(sighting.deathTick, helper);
+			}
+			helper.assertTrue(sighting.deathTick >= 0 || helper.getTick() >= ticks, "watching the bee");
+		}).thenExecute(() -> report.accept(room, sighting)).thenSucceed();
 	}
 
-	private static void record(GameTestHelper helper, long[] first, int index, boolean happened) {
-		if (happened && first[index] < 0) {
-			first[index] = helper.getTick();
+	/** The ticks at which a watched bee was first hurt, had nectar and was dead; -1 for never. */
+	private static final class Sighting {
+		private long damageTick = -1;
+		private long nectarTick = -1;
+		private long deathTick = -1;
+
+		private long firstOf(long tick, GameTestHelper helper) {
+			return tick < 0 ? helper.getTick() : tick;
+		}
+
+		@Override
+		public String toString() {
+			return "first damage tick " + this.damageTick + ", nectar tick " + this.nectarTick + ", death tick " + this.deathTick;
 		}
 	}
 
@@ -352,6 +459,16 @@ public class NaturalBeeGameTest {
 
 		private double distance(Bee bee, BlockPos flower) {
 			return bee.position().distanceTo(Vec3.atBottomCenterOf(this.helper.absolutePos(flower)));
+		}
+
+		/** The batch has the profile only, apart from the padding after double increases. */
+		private void assertOnly(NectarProfile expected) {
+			// A rare double level increase leaves a gap that the next delivery pads with wildflower.
+			List<NectarProfile> batch = this.batch();
+			long padded = batch.stream().filter(profile -> profile == WILDFLOWER).count();
+			this.helper.assertTrue(batch.contains(expected)
+				&& batch.stream().allMatch(profile -> profile == expected || profile == WILDFLOWER)
+				&& padded <= this.doubleIncreases, "unexpected contributions in " + batch);
 		}
 
 		private int honeyLevel() {

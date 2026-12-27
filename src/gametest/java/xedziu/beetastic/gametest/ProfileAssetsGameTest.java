@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import javax.imageio.ImageIO;
 
@@ -29,6 +30,9 @@ import xedziu.beetastic.honey.NectarProfile;
 /** A variety is spread over code and resource files; this fails when one of them is forgotten. */
 public class ProfileAssetsGameTest {
 	private static final String ASSETS = "assets/beetastic/";
+	private static final String ALL_VARIETIES = "data/beetastic/advancement/husbandry/all_varieties.json";
+	// Added after "Taste every variety", which players who earned it keep, so it does not ask for these.
+	static final Set<NectarProfile> NOT_IN_ALL_VARIETIES = Set.of(NectarProfile.DARK);
 
 	@GameTest
 	public void everyProfileIsComplete(GameTestHelper helper) {
@@ -41,6 +45,9 @@ public class ProfileAssetsGameTest {
 				keys.add(profile.honeyBottleTranslationKey());
 				keys.add(profile.honeycombTranslationKey());
 				checkFiles(missing, name);
+				if (!NOT_IN_ALL_VARIETIES.contains(profile)) {
+					require(missing, ALL_VARIETIES, "criteria", "\"beetastic:nectar_profile\":\"beetastic:" + name + "\"");
+				}
 				if (profile.dripColor() == null) {
 					missing.add(name + ": drip colour in NectarProfile");
 				}
@@ -72,8 +79,6 @@ public class ProfileAssetsGameTest {
 			String file = "assets/minecraft/atlases/" + atlas + ".json";
 			require(missing, file, "sources", "\"beetastic_" + name + "\":\"beetastic:palettes/" + name + "\"");
 		}
-		require(missing, "data/beetastic/advancement/husbandry/all_varieties.json", "criteria",
-			"\"beetastic:nectar_profile\":\"beetastic:" + name + "\"");
 		for (String product : List.of("honey_bottle", "honeycomb")) {
 			String item = name + "_" + product;
 			require(missing, ASSETS + "items/" + item + ".json", "model", "\"beetastic:item/" + item + "\"");

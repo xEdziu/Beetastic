@@ -10,6 +10,7 @@ import static xedziu.beetastic.honey.NectarProfile.ALLIUM;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DAISY;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
+import static xedziu.beetastic.honey.NectarProfile.DARK;
 import static xedziu.beetastic.honey.NectarProfile.ORCHID;
 import static xedziu.beetastic.honey.NectarProfile.POPPY;
 import static xedziu.beetastic.honey.NectarProfile.SUNFLOWER;
@@ -22,15 +23,18 @@ import java.util.stream.Collectors;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -49,6 +53,9 @@ public class VarietyGameTest {
 		source(Blocks.OXEYE_DAISY, DAISY),
 		sunflower(DoubleBlockHalf.LOWER),
 		sunflower(DoubleBlockHalf.UPPER),
+		source(Blocks.POTTED_WITHER_ROSE, DARK),
+		source(Blocks.WITHER_ROSE, DARK),
+		source(Blocks.POTTED_POPPY, WILDFLOWER),
 		source(Blocks.ORANGE_TULIP, WILDFLOWER),
 		source(Blocks.TORCHFLOWER, WILDFLOWER)
 	);
@@ -87,6 +94,16 @@ public class VarietyGameTest {
 			helper.getEntities(EntityTypes.ITEM, HIVE_POS, 3.0).forEach(Entity::discard);
 			helper.getEntities(EntityTypes.BEE, HIVE_POS, 8.0).forEach(Entity::discard);
 		}
+		helper.succeed();
+	}
+
+	// Vanilla bees ignore potted flowers; the mod makes an exception for the wither rose only.
+	@GameTest
+	public void onlyPottedWitherRoseAttractsBees(GameTestHelper helper) {
+		List<Block> attractive = BuiltInRegistries.BLOCK.stream()
+			.filter(block -> block instanceof FlowerPotBlock && Bee.attractsBees(block.defaultBlockState()))
+			.toList();
+		helper.assertValueEqual(attractive, List.of(Blocks.POTTED_WITHER_ROSE), "potted flowers that attract bees");
 		helper.succeed();
 	}
 
