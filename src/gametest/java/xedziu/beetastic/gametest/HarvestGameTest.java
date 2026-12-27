@@ -3,7 +3,9 @@ package xedziu.beetastic.gametest;
 import static xedziu.beetastic.gametest.HiveTestSupport.HIVE_POS;
 import static xedziu.beetastic.gametest.HiveTestSupport.assertBatch;
 import static xedziu.beetastic.gametest.HiveTestSupport.assertStack;
+import static xedziu.beetastic.gametest.HiveTestSupport.click;
 import static xedziu.beetastic.gametest.HiveTestSupport.deliverNectar;
+import static xedziu.beetastic.gametest.HiveTestSupport.mockPlayer;
 import static xedziu.beetastic.gametest.HiveTestSupport.placeHive;
 import static xedziu.beetastic.gametest.HiveTestSupport.useOnHive;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
@@ -14,21 +16,27 @@ import java.util.List;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
+import net.minecraft.advancements.AdvancementHolder;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.phys.Vec3;
 
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarBatch;
@@ -140,6 +148,54 @@ public class HarvestGameTest {
 	}
 
 	@GameTest
+	public void bottlingSmokedWildflowerHiveGrantsAdvancement(GameTestHelper helper) {
+		assertSafeHarvest(helper, true, WILDFLOWER);
+	}
+
+	@GameTest
+	public void bottlingSmokedVarietalHiveGrantsAdvancement(GameTestHelper helper) {
+		assertSafeHarvest(helper, true, CORNFLOWER);
+	}
+
+	@GameTest
+	public void bottlingUnsmokedHiveGrantsNoAdvancement(GameTestHelper helper) {
+		assertSafeHarvest(helper, false, CORNFLOWER);
+	}
+
+	@GameTest
+	public void sneakingWithBottleLeavesFullHive(GameTestHelper helper) {
+		assertSneakingLeavesHive(helper, InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+	}
+
+	@GameTest
+	public void sneakingWithShearsLeavesFullHive(GameTestHelper helper) {
+		assertSneakingLeavesHive(helper, InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+	}
+
+	// The main hand is empty here: an item in either hand suppresses the block use.
+	@GameTest
+	public void sneakingWithOffHandBottleLeavesFullHive(GameTestHelper helper) {
+		assertSneakingLeavesHive(helper, InteractionHand.OFF_HAND, new ItemStack(Items.GLASS_BOTTLE));
+	}
+
+	@GameTest
+	public void playerWithFullInventoryDropsVarietalBottle(GameTestHelper helper) {
+		placeHive(helper, FULL, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER);
+		ServerPlayer player = mockPlayer(helper, GameType.SURVIVAL, new ItemStack(Items.GLASS_BOTTLE, 2));
+		for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+			if (player.getInventory().getItem(slot).isEmpty()) {
+				player.getInventory().setItem(slot, new ItemStack(Items.STONE, 64));
+			}
+		}
+		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(HIVE_POS.north(2))));
+		click(helper, player, HIVE_POS, Direction.NORTH);
+
+		assertDropped(helper, NectarProducts.honeyBottle(CORNFLOWER));
+		assertHarvested(helper);
+		helper.succeed();
+	}
+
+	@GameTest
 	public void deliveryDiscardsOutdatedContributions(GameTestHelper helper) {
 		BeehiveBlockEntity hive = placeHive(helper, 0, DANDELION, DANDELION, DANDELION, DANDELION, DANDELION);
 		deliverNectar(helper, Blocks.CORNFLOWER);
@@ -161,6 +217,33 @@ public class HarvestGameTest {
 			dandelionComb, dandelionComb, cornflowerComb, cornflowerComb);
 		assertCrafts(helper, Items.CANDLE.getDefaultInstance(), 1, 2,
 			new ItemStack(Items.STRING), dandelionComb);
+		helper.succeed();
+	}
+
+	private static void assertSafeHarvest(GameTestHelper helper, boolean smoked, NectarProfile profile) {
+		if (smoked) {
+			helper.setBlock(HIVE_POS.below(), Blocks.CAMPFIRE);
+		}
+		placeHive(helper, FULL, profile, profile, profile, profile, profile);
+		ServerPlayer player = useOnHive(helper, new ItemStack(Items.GLASS_BOTTLE));
+
+		AdvancementHolder advancement = helper.getLevel().getServer().getAdvancements()
+			.get(Identifier.withDefaultNamespace("husbandry/safely_harvest_honey"));
+		helper.assertValueEqual(player.getAdvancements().getOrStartProgress(advancement).isDone(), smoked, "safely_harvest_honey");
+		assertHarvested(helper);
+		helper.succeed();
+	}
+
+	private static void assertSneakingLeavesHive(GameTestHelper helper, InteractionHand hand, ItemStack stack) {
+		placeHive(helper, FULL, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER);
+		ServerPlayer player = mockPlayer(helper, GameType.SURVIVAL, ItemStack.EMPTY);
+		player.setItemInHand(hand, stack.copy());
+		player.setShiftKeyDown(true);
+		click(helper, player, hand, HIVE_POS, Direction.NORTH);
+
+		assertStack(helper, player.getItemInHand(hand), stack);
+		helper.assertTrue(helper.getEntities(EntityTypes.ITEM, HIVE_POS, 3.0).isEmpty(), "nothing should drop");
+		assertUntouched(helper, FULL, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER);
 		helper.succeed();
 	}
 

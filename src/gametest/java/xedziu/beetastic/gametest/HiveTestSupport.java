@@ -64,14 +64,18 @@ final class HiveTestSupport {
 		return player;
 	}
 
-	// Goes through the game mode, like a real click, so that Fabric's UseBlockCallback fires.
+	// Goes through the game mode, like a real click, so that sneaking and criteria apply.
 	static void click(GameTestHelper helper, ServerPlayer player, BlockPos relativePos, Direction face) {
+		click(helper, player, InteractionHand.MAIN_HAND, relativePos, face);
+	}
+
+	static void click(GameTestHelper helper, ServerPlayer player, InteractionHand hand, BlockPos relativePos, Direction face) {
 		BlockPos pos = helper.absolutePos(relativePos);
 		player.gameMode.useItemOn(
 			player,
 			helper.getLevel(),
-			player.getMainHandItem(),
-			InteractionHand.MAIN_HAND,
+			player.getItemInHand(hand),
+			hand,
 			new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false)
 		);
 	}
