@@ -1,14 +1,17 @@
 # Beetastic
 
-Beetastic is a vanilla-style overhaul of Minecraft's bees and honey for Fabric.
-Bees create different honey varieties from the flowers they pollinate while
-remaining the familiar vanilla bees.
+Beetastic to utrzymana w stylu vanilla przebudowa pszczół i miodu z Minecrafta
+dla Fabrica. Pszczoły wytwarzają różne odmiany miodu z kwiatów, które zapylają,
+pozostając przy tym znajomymi pszczołami z vanilli.
 
-## Development
+Butelki i plastry miodu odmianowego znajdują się w osobnej karcie trybu
+kreatywnego „Beetastic” (oraz w wyszukiwarce).
+
+## Rozwój
 - Minecraft 26.2
-- Fabric Loader and Fabric API
+- Fabric Loader i Fabric API
 - JDK 25
 
-## License
+## Licencja
 
-CC0-1.0. See `LICENSE`.
+CC0-1.0. Zobacz `LICENSE`.

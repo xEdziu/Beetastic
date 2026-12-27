@@ -3,37 +3,34 @@ package xedziu.beetastic.clientcontent;
 import java.util.Arrays;
 import java.util.List;
 
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
+import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
 
 public final class BeetasticCreativeTabs {
-	private static final ResourceKey<CreativeModeTab> FOOD_AND_DRINKS = ResourceKey.create(
-		Registries.CREATIVE_MODE_TAB,
-		Identifier.fromNamespaceAndPath("minecraft", "food_and_drinks")
-	);
-	private static final ResourceKey<CreativeModeTab> INGREDIENTS = ResourceKey.create(
-		Registries.CREATIVE_MODE_TAB,
-		Identifier.fromNamespaceAndPath("minecraft", "ingredients")
-	);
-
 	private BeetasticCreativeTabs() {
 	}
 
 	public static void initialize() {
-		CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output ->
-			output.insertAfter(Items.HONEY_BOTTLE, honeyBottles(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
-		);
-		CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output ->
-			output.insertAfter(Items.HONEYCOMB, honeycombs(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
+		Registry.register(
+			BuiltInRegistries.CREATIVE_MODE_TAB,
+			Beetastic.id(Beetastic.MOD_ID),
+			FabricCreativeModeTab.builder()
+				.title(Component.translatable("itemGroup.beetastic"))
+				.icon(() -> NectarProducts.honeyBottle(NectarProfile.DANDELION))
+				.displayItems((parameters, output) -> {
+					output.acceptAll(honeyBottles());
+					output.acceptAll(honeycombs());
+				})
+				.build()
 		);
 	}
 
