@@ -3,7 +3,8 @@
 	"package": "xedziu.beetastic.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"BeehiveRenderDataMixin"
+		"BeehiveRenderDataMixin",
+		"ItemStackRenderStateAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

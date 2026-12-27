@@ -11,9 +11,12 @@ public final class NectarHarvest {
 
 	/** The profile of the honey a full hive would yield now, without consuming anything. */
 	public static NectarProfile peekProfile(BeehiveBlockEntity hive) {
-		return hive.getAttachedOrElse(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY)
-			.completeForHarvest()
-			.dominantProfile();
+		return profileOf(hive.getAttachedOrElse(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY));
+	}
+
+	/** The profile of the honey a full hive with this batch yields. */
+	public static NectarProfile profileOf(NectarBatch batch) {
+		return batch.completeForHarvest().dominantProfile();
 	}
 
 	/**
