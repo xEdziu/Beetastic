@@ -4,15 +4,14 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,10 +24,11 @@ import xedziu.beetastic.Beetastic;
 
 public enum NectarProfile {
 	// Each variety is: the colour of honey dripping from a full hive (matching its palette, null for vanilla's), the
-	// rarity of its products and what drinking its bottle does on top of the vanilla honey bottle.
+	// rarity of its products and what drinking its bottle does on top of the vanilla honey bottle. The bottle's
+	// tooltip is made from the same effect.
 	// The lower-case name is the id, and also names the flower tag, the translation keys and the asset files.
 	// The order is the order of the creative tab.
-	WILDFLOWER(null, Rarity.COMMON, drinker -> { }),
+	WILDFLOWER(null, Rarity.COMMON, DrinkEffect.NONE),
 	// Brings the saturation of a bottle from vanilla's 1.2 to 3.6.
 	DANDELION(0xFFE62B, Rarity.COMMON, drinker -> addSaturation(drinker, 2.4F)),
 	CORNFLOWER(0x5C8CFF, Rarity.COMMON, effect(MobEffects.SPEED, 10)),
@@ -43,9 +43,9 @@ public enum NectarProfile {
 	private final TagKey<Block> flowerTag;
 	private final Integer dripColor;
 	private final Rarity rarity;
-	private final Consumer<LivingEntity> drinkEffect;
+	private final DrinkEffect drinkEffect;
 
-	NectarProfile(Integer dripColor, Rarity rarity, Consumer<LivingEntity> drinkEffect) {
+	NectarProfile(Integer dripColor, Rarity rarity, DrinkEffect drinkEffect) {
 		this.id = Beetastic.id(this.name().toLowerCase(Locale.ROOT));
 		// Wildflower has no tag file: it is what every other flower gives.
 		this.flowerTag = TagKey.create(Registries.BLOCK, this.id.withPrefix("nectar_sources/"));
@@ -94,7 +94,12 @@ public enum NectarProfile {
 	}
 
 	public void applyDrinkEffect(LivingEntity drinker) {
-		this.drinkEffect.accept(drinker);
+		this.drinkEffect.apply(drinker);
+	}
+
+	/** The lines of a bottle's tooltip that say what drinking it does. */
+	public void addDrinkTooltip(Consumer<Component> lines, float tickRate) {
+		this.drinkEffect.addTooltip("tooltip.beetastic." + this.id.getPath() + "_honey_bottle", lines, tickRate);
 	}
 
 	public static NectarProfile fromFlower(BlockState flower) {
@@ -124,7 +129,7 @@ public enum NectarProfile {
 		}
 	}
 
-	private static Consumer<LivingEntity> effect(Holder<MobEffect> effect, int seconds) {
-		return drinker -> drinker.addEffect(new MobEffectInstance(effect, seconds * SharedConstants.TICKS_PER_SECOND));
+	private static DrinkEffect effect(Holder<MobEffect> effect, int seconds) {
+		return new DrinkEffect.Status(effect, seconds);
 	}
 }
