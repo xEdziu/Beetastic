@@ -2,11 +2,14 @@ package xedziu.beetastic.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder;
 import net.fabricmc.fabric.impl.client.renderer.LayerRenderStateExtension;
+
+import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -17,15 +20,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.AtlasIds;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.ChatVisiblity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -83,10 +91,89 @@ final class HiveItemScene {
 	static void verify(ClientGameTestContext context, TestSingleplayerContext world, BlockPos origin) {
 		BlockPos base = origin.offset(30, 0, 0);
 		context.runOnClient(HiveItemScene::assertSprites);
+		context.runOnClient(client -> assertTooltips(client, Sample::englishHoney));
 		build(world, base);
 		verifyWorld(context, world);
 		verifyInventory(context, world);
+		verifyPolishTooltips(context, world);
 		verifyHands(context, world, base);
+	}
+
+	/** Each tooltip is vanilla's, followed by the honey line of the samples that have one. */
+	private static void assertTooltips(Minecraft client, Function<Sample, String> honeyLine) {
+		for (List<Sample> samples : List.of(BEEHIVES, BEE_NESTS)) {
+			for (Sample sample : samples) {
+				ItemStack vanilla = sample.stack.copy();
+				vanilla.remove(BeetasticComponents.NECTAR_BATCH);
+				List<String> expected = new ArrayList<>(tooltip(client, vanilla));
+				if (honeyLine.apply(sample) != null) {
+					expected.add(honeyLine.apply(sample));
+				}
+				assertTooltip(client, sample.stack, expected);
+
+				ItemStack hidden = sample.stack.copy();
+				hidden.set(
+					DataComponents.TOOLTIP_DISPLAY,
+					TooltipDisplay.DEFAULT.withHidden(BeetasticComponents.NECTAR_BATCH, true)
+				);
+				assertTooltip(client, hidden, tooltip(client, vanilla));
+			}
+		}
+	}
+
+	private static void assertTooltip(Minecraft client, ItemStack stack, List<String> expected) {
+		List<String> actual = tooltip(client, stack);
+		if (!actual.equals(expected)) {
+			throw new AssertionError(HiveTestSupport.describe(stack) + ": expected " + expected + ", got " + actual);
+		}
+	}
+
+	private static List<String> tooltip(Minecraft client, ItemStack stack) {
+		return stack.getTooltipLines(Item.TooltipContext.of(client.level), client.player, TooltipFlag.NORMAL)
+			.stream()
+			.map(Component::getString)
+			.toList();
+	}
+
+	/** Checks the Polish lines and shows one of them over the open inventory, then returns to the old language. */
+	private static void verifyPolishTooltips(ClientGameTestContext context, TestSingleplayerContext world) {
+		String language = context.computeOnClient(client -> client.getLanguageManager().getSelected());
+		setLanguage(context, "pl_pl");
+		context.runOnClient(client -> assertTooltips(client, Sample::polishHoney));
+
+		openInventory(context);
+		// The dandelion bee nest sits in the second row of the main inventory.
+		double[] cursor = context.computeOnClient(client -> {
+			InventoryScreen screen = (InventoryScreen) client.gui.screen();
+			Slot slot = screen.getMenu().getSlot(18 + DANDELION);
+			Window window = client.getWindow();
+			// The inventory is 176 by 166 and centred; a slot is 16 wide.
+			double x = (window.getGuiScaledWidth() - 176) / 2 + slot.x + 8;
+			double y = (window.getGuiScaledHeight() - 166) / 2 + slot.y + 8;
+			return new double[] {
+				x * window.getScreenWidth() / window.getGuiScaledWidth(),
+				y * window.getScreenHeight() / window.getGuiScaledHeight()
+			};
+		});
+		context.getInput().setCursorPos(cursor[0], cursor[1]);
+		context.waitTicks(5);
+		context.takeScreenshot("hive-tooltip-polish");
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitForScreen(null);
+		setLanguage(context, language);
+	}
+
+	// Reloads only the translations, which is much quicker than reloading all resources.
+	private static void setLanguage(ClientGameTestContext context, String code) {
+		context.runOnClient(client -> {
+			client.getLanguageManager().setSelected(code);
+			client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+		});
+	}
+
+	private static void openInventory(ClientGameTestContext context) {
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitForScreen(InventoryScreen.class);
 	}
 
 	/** A wall of item frames with the dropped items in front of it, on a stone floor. */
@@ -151,8 +238,7 @@ final class HiveItemScene {
 		});
 		world.getServer().runCommand("gamemode survival @a");
 		context.waitFor(client -> !client.player.hasInfiniteMaterials() && !client.player.getInventory().getItem(9).isEmpty());
-		context.getInput().pressKey(options -> options.keyInventory);
-		context.waitForScreen(InventoryScreen.class);
+		openInventory(context);
 		// Keeps tooltips off the icons.
 		context.getInput().setCursorPos(0, 0);
 		context.waitTicks(5);
@@ -246,15 +332,27 @@ final class HiveItemScene {
 		NectarProfile dandelion = NectarProfile.DANDELION;
 		NectarProfile cornflower = NectarProfile.CORNFLOWER;
 		return List.of(
-			new Sample(stack(block, FULL, null), name + "_honey"),
-			new Sample(stack(block, FULL, HiveScene.batch(dandelion, FULL)), name + "_honey_beetastic_dandelion"),
-			new Sample(stack(block, FULL, HiveScene.batch(cornflower, FULL)), name + "_honey_beetastic_cornflower"),
+			new Sample(stack(block, FULL, null), name + "_honey", null, null),
+			new Sample(
+				stack(block, FULL, HiveScene.batch(dandelion, FULL)),
+				name + "_honey_beetastic_dandelion",
+				"Honey: Dandelion",
+				"Miód: mniszkowy"
+			),
+			new Sample(
+				stack(block, FULL, HiveScene.batch(cornflower, FULL)),
+				name + "_honey_beetastic_cornflower",
+				"Honey: Cornflower",
+				"Miód: chabrowy"
+			),
 			// No variety reaches the dominance threshold.
 			new Sample(
 				stack(block, FULL, HiveTestSupport.batch(dandelion, dandelion, cornflower, cornflower, wildflower)),
-				name + "_honey"
+				name + "_honey",
+				"Honey: Wildflower",
+				"Miód: wielokwiatowy"
 			),
-			new Sample(stack(block, FULL - 1, HiveScene.batch(cornflower, FULL - 1)), name)
+			new Sample(stack(block, FULL - 1, HiveScene.batch(cornflower, FULL - 1)), name, null, null)
 		);
 	}
 
@@ -268,7 +366,8 @@ final class HiveItemScene {
 		return stack;
 	}
 
-	private record Sample(ItemStack stack, String front) {
+	/** The honey lines are null when the tooltip stays vanilla. */
+	private record Sample(ItemStack stack, String front, String englishHoney, String polishHoney) {
 	}
 
 	private record Resolved(List<String> fronts, Object identity) {
