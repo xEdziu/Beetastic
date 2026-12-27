@@ -12,7 +12,9 @@
 		],
 		"fabric-client-gametest": [
 			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
-			"xedziu.beetastic.gametest.HiveAccentClientGameTest"
+			"xedziu.beetastic.gametest.HiveAccentClientGameTest",
+			"xedziu.beetastic.gametest.DedicatedServerClientGameTest",
+			"xedziu.beetastic.gametest.ResourcePackClientGameTest"
 		]
 	},
 	"depends": {

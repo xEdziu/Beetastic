@@ -32,6 +32,8 @@ fabricApi {
 	configureTests {
 		createSourceSet = true
 		modId = "beetastic-gametest"
+		// The client tests start a dedicated server; accepted for this project by its owner.
+		eula = true
 	}
 }
 
