@@ -1,0 +1,36 @@
+{
+	"parent": "minecraft:husbandry/safely_harvest_honey",
+	"criteria": {
+		"varietal_honey": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:honey_bottle",
+							"minecraft:honeycomb"
+						],
+						"predicates": {
+							"beetastic:nectar_profile": {}
+						}
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:honey_bottle",
+			"components": {
+				"minecraft:item_model": "beetastic:cornflower_honey_bottle",
+				"beetastic:nectar_profile": "beetastic:cornflower"
+			}
+		},
+		"title": {
+			"translate": "advancements.beetastic.husbandry.varietal_honey.title"
+		},
+		"description": {
+			"translate": "advancements.beetastic.husbandry.varietal_honey.description"
+		}
+	}
+}

@@ -1,0 +1,44 @@
+{
+	"parent": "minecraft:husbandry/silk_touch_nest",
+	"criteria": {
+		"moved_hive": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:beehive",
+							"minecraft:bee_nest"
+						],
+						"predicates": {
+							"beetastic:nectar_batch": {}
+						}
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:beehive",
+			"components": {
+				"minecraft:block_state": {
+					"honey_level": "5"
+				},
+				"beetastic:nectar_batch": [
+					"beetastic:cornflower",
+					"beetastic:cornflower",
+					"beetastic:cornflower",
+					"beetastic:cornflower",
+					"beetastic:cornflower"
+				]
+			}
+		},
+		"title": {
+			"translate": "advancements.beetastic.husbandry.moved_hive.title"
+		},
+		"description": {
+			"translate": "advancements.beetastic.husbandry.moved_hive.description"
+		}
+	}
+}

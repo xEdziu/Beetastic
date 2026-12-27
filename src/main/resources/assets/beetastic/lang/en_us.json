@@ -23,5 +23,15 @@
   "tooltip.beetastic.daisy_hive": "Variety: Daisy",
   "tooltip.beetastic.sunflower_hive": "Variety: Sunflower",
   "tooltip.beetastic.dandelion_honey_bottle": "Extra Saturation",
-  "tooltip.beetastic.poppy_honey_bottle": "Like a night's sleep: 3 days without phantoms"
+  "tooltip.beetastic.poppy_honey_bottle": "Like a night's sleep: 3 days without phantoms",
+  "advancements.beetastic.husbandry.varietal_honey.title": "Single Origin",
+  "advancements.beetastic.husbandry.varietal_honey.description": "Harvest honey of a single flower variety",
+  "advancements.beetastic.husbandry.all_varieties.title": "Honey Sommelier",
+  "advancements.beetastic.husbandry.all_varieties.description": "Taste every variety of honey",
+  "advancements.beetastic.husbandry.moved_hive.title": "Moving House",
+  "advancements.beetastic.husbandry.moved_hive.description": "Move a hive together with its nectar",
+  "advancements.beetastic.husbandry.calm_night.title": "Honey Dreams",
+  "advancements.beetastic.husbandry.calm_night.description": "Drink poppy honey after three days without sleep",
+  "advancements.beetastic.husbandry.fire_honey.title": "Liquid Courage",
+  "advancements.beetastic.husbandry.fire_honey.description": "Drink allium honey while on fire"
 }

@@ -1,0 +1,101 @@
+{
+	"parent": "beetastic:husbandry/varietal_honey",
+	"criteria": {
+		"dandelion": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:dandelion"
+					}
+				}
+			}
+		},
+		"cornflower": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:cornflower"
+					}
+				}
+			}
+		},
+		"poppy": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:poppy"
+					}
+				}
+			}
+		},
+		"orchid": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:orchid"
+					}
+				}
+			}
+		},
+		"allium": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:allium"
+					}
+				}
+			}
+		},
+		"daisy": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:daisy"
+					}
+				}
+			}
+		},
+		"sunflower": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:sunflower"
+					}
+				}
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:honey_bottle",
+			"components": {
+				"minecraft:item_model": "beetastic:orchid_honey_bottle",
+				"beetastic:nectar_profile": "beetastic:orchid"
+			}
+		},
+		"title": {
+			"translate": "advancements.beetastic.husbandry.all_varieties.title"
+		},
+		"description": {
+			"translate": "advancements.beetastic.husbandry.all_varieties.description"
+		},
+		"frame": "challenge"
+	},
+	"rewards": {
+		"experience": 50
+	}
+}

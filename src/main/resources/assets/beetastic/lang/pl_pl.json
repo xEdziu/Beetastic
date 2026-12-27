@@ -23,5 +23,15 @@
   "tooltip.beetastic.daisy_hive": "Odmiana: margaretkowa",
   "tooltip.beetastic.sunflower_hive": "Odmiana: słonecznikowa",
   "tooltip.beetastic.dandelion_honey_bottle": "Dodatkowe nasycenie",
-  "tooltip.beetastic.poppy_honey_bottle": "Jak przespana noc: 3 dni bez fantomów"
+  "tooltip.beetastic.poppy_honey_bottle": "Jak przespana noc: 3 dni bez fantomów",
+  "advancements.beetastic.husbandry.varietal_honey.title": "Z jednego kwiatu",
+  "advancements.beetastic.husbandry.varietal_honey.description": "Zbierz miód odmianowy",
+  "advancements.beetastic.husbandry.all_varieties.title": "Koneser miodu",
+  "advancements.beetastic.husbandry.all_varieties.description": "Spróbuj miodu każdej odmiany",
+  "advancements.beetastic.husbandry.moved_hive.title": "Przeprowadzka",
+  "advancements.beetastic.husbandry.moved_hive.description": "Przenieś ul razem z nektarem",
+  "advancements.beetastic.husbandry.calm_night.title": "Miodowy sen",
+  "advancements.beetastic.husbandry.calm_night.description": "Wypij miód makowy po trzech dniach bez snu",
+  "advancements.beetastic.husbandry.fire_honey.title": "Na gorąco",
+  "advancements.beetastic.husbandry.fire_honey.description": "Wypij miód czosnkowy, płonąc"
 }

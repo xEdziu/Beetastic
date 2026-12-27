@@ -1,0 +1,43 @@
+{
+	"parent": "beetastic:husbandry/varietal_honey",
+	"criteria": {
+		"fire_honey": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"player": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"minecraft:flags": {
+								"is_on_fire": true
+							}
+						}
+					}
+				],
+				"item": {
+					"items": "minecraft:honey_bottle",
+					"components": {
+						"beetastic:nectar_profile": "beetastic:allium"
+					}
+				}
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:honey_bottle",
+			"components": {
+				"minecraft:item_model": "beetastic:allium_honey_bottle",
+				"beetastic:nectar_profile": "beetastic:allium"
+			}
+		},
+		"title": {
+			"translate": "advancements.beetastic.husbandry.fire_honey.title"
+		},
+		"description": {
+			"translate": "advancements.beetastic.husbandry.fire_honey.description"
+		},
+		"frame": "goal"
+	}
+}
