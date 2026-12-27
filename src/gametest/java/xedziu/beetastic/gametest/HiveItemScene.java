@@ -336,21 +336,21 @@ final class HiveItemScene {
 			new Sample(
 				stack(block, FULL, HiveScene.batch(dandelion, FULL)),
 				name + "_honey_beetastic_dandelion",
-				"Honey: Dandelion",
-				"Miód: mniszkowy"
+				"Variety: Dandelion",
+				"Odmiana: mniszkowa"
 			),
 			new Sample(
 				stack(block, FULL, HiveScene.batch(cornflower, FULL)),
 				name + "_honey_beetastic_cornflower",
-				"Honey: Cornflower",
-				"Miód: chabrowy"
+				"Variety: Cornflower",
+				"Odmiana: chabrowa"
 			),
 			// No variety reaches the dominance threshold.
 			new Sample(
 				stack(block, FULL, HiveTestSupport.batch(dandelion, dandelion, cornflower, cornflower, wildflower)),
 				name + "_honey",
-				"Honey: Wildflower",
-				"Miód: wielokwiatowy"
+				"Variety: Wildflower",
+				"Odmiana: wielokwiatowa"
 			),
 			new Sample(stack(block, FULL - 1, HiveScene.batch(cornflower, FULL - 1)), name, null, null)
 		);

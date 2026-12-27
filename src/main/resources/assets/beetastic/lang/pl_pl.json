@@ -4,7 +4,7 @@
   "item.beetastic.dandelion_honeycomb": "Mniszkowy plaster miodu",
   "item.beetastic.cornflower_honey_bottle": "Butelka miodu chabrowego",
   "item.beetastic.cornflower_honeycomb": "Chabrowy plaster miodu",
-  "tooltip.beetastic.wildflower_hive": "Miód: wielokwiatowy",
-  "tooltip.beetastic.dandelion_hive": "Miód: mniszkowy",
-  "tooltip.beetastic.cornflower_hive": "Miód: chabrowy"
+  "tooltip.beetastic.wildflower_hive": "Odmiana: wielokwiatowa",
+  "tooltip.beetastic.dandelion_hive": "Odmiana: mniszkowa",
+  "tooltip.beetastic.cornflower_hive": "Odmiana: chabrowa"
 }
