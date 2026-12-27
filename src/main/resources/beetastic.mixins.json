@@ -4,9 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"BeeMixin",
+		"BeehiveBlockMixin",
 		"BeehiveBlockEntityMixin",
-		"GlassBottleDispenseMixin",
-		"ShearsDispenseMixin"
+		"GlassBottleDispenseMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

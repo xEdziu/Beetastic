@@ -11,7 +11,6 @@ import xedziu.beetastic.attachment.BeetasticAttachments;
 import xedziu.beetastic.clientcontent.BeetasticCreativeTabs;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.honey.HiveBatchTransport;
-import xedziu.beetastic.honey.HiveHarvestHandler;
 import xedziu.beetastic.honey.NectarDrinkEffect;
 
 public class Beetastic implements ModInitializer {
@@ -27,7 +26,6 @@ public class Beetastic implements ModInitializer {
 		BeetasticComponents.initialize();
 		BeetasticAttachments.initialize();
 		BeetasticCreativeTabs.initialize();
-		HiveHarvestHandler.initialize();
 		HiveBatchTransport.initialize();
 		NectarDrinkEffect.initialize();
 

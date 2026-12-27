@@ -36,7 +36,7 @@ public final class NectarHarvest {
 
 	/**
 	 * Consumes the hive's nectar batch and returns the profile of the honey it yields.
-	 * Call only when a harvest actually happens.
+	 * Call only when a harvest actually happens. A client predicting a harvest leaves the batch to the server.
 	 */
 	public static NectarProfile takeProfile(BlockEntity blockEntity) {
 		if (!(blockEntity instanceof BeehiveBlockEntity hive)) {
@@ -44,8 +44,10 @@ public final class NectarHarvest {
 		}
 
 		NectarProfile profile = peekProfile(hive);
-		hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
-		hive.setChanged();
+		if (!hive.getLevel().isClientSide()) {
+			hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
+			hive.setChanged();
+		}
 		return profile;
 	}
 }
