@@ -8,6 +8,7 @@
 		"fabric-gametest": [
 			"xedziu.beetastic.gametest.AdvancementGameTest",
 			"xedziu.beetastic.gametest.HarvestGameTest",
+			"xedziu.beetastic.gametest.HoneyCakeGameTest",
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
 			"xedziu.beetastic.gametest.HiveRelocationGameTest",
 			"xedziu.beetastic.gametest.ProfileAssetsGameTest",
@@ -17,6 +18,7 @@
 			"xedziu.beetastic.gametest.AdvancementClientGameTest",
 			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
 			"xedziu.beetastic.gametest.HiveAccentClientGameTest",
+			"xedziu.beetastic.gametest.HoneyCakeClientGameTest",
 			"xedziu.beetastic.gametest.HoneyDripClientGameTest",
 			"xedziu.beetastic.gametest.DedicatedServerClientGameTest",
 			"xedziu.beetastic.gametest.ResourcePackClientGameTest"

@@ -34,6 +34,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import xedziu.beetastic.Beetastic;
+import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
@@ -160,10 +161,11 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 		List<NectarProfile> varieties = Arrays.stream(NectarProfile.values())
 			.filter(profile -> !profile.isWildflower())
 			.toList();
-		List<ItemStack> expected = Stream.concat(
+		List<ItemStack> expected = Stream.of(
 			varieties.stream().map(NectarProducts::honeyBottle),
-			varieties.stream().map(profile -> NectarProducts.honeycomb(profile, 1))
-		).toList();
+			varieties.stream().map(profile -> NectarProducts.honeycomb(profile, 1)),
+			Stream.of(new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM))
+		).flatMap(stacks -> stacks).toList();
 		List<ItemStack> actual = List.copyOf(items);
 		boolean matches = actual.size() == expected.size()
 			&& IntStream.range(0, actual.size()).allMatch(index -> ItemStack.matches(actual.get(index), expected.get(index)));
