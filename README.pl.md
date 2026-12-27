@@ -15,22 +15,17 @@ Jedna pszczoła z vanilli, wiele miodów: o tym, co zbierzesz, decydują kwiaty 
 Beetastic to mod dla Fabrica, który dodaje pszczołom i miodowi trochę głębi, nie odbierając im klimatu vanilli. Nie
 ma tu nowych gatunków pszczół ani nowych maszyn. Pszczoły latają do kwiatów tak jak zawsze, a miód w ulu bierze
 charakter od nich. Posadź wokół pasieki chabry, a dostaniesz miód chabrowy; wymieszaj kwiaty, a wyjdzie zwykły
-wielokwiatowy.
+wielokwiatowy. Z miodu można też upiec miodownik albo uwarzyć miód pitny.
 
-![Butelki i plastry ośmiu rodzajów miodu, każdy we własnym kolorze](docs/images/honey-items.png)
+![Karta „Beetastic” w trybie kreatywnym: osiem butelek miodu, osiem plastrów, miodownik i dziewiętnaście miodów pitnych](docs/images/honey-items.png)
 
-*Butelki i plastry. Podpisy po angielsku, od lewej: wielokwiatowy („vanilla”), mniszkowy, chabrowy, makowy,
-orchideowy, czosnkowy, margaretkowy i słonecznikowy.*
+*Karta „Beetastic” w trybie kreatywnym: butelki i plastry ośmiu odmian, miodownik i miody pitne.*
 
-![Pełne ule i gniazda z miodem w kolorze każdej odmiany](docs/images/honey-hives.png)
+![Pełne ule i gniazda w kolorach dziewięciu miodów, a na prawym końcu niepełne ul i gniazdo](docs/images/honey-hives.png)
 
-*Pełny ul i gniazdo pszczół mają kolor swojego miodu, tak samo jak kapiące z nich krople. Odmiany w tej samej
-kolejności co wyżej.*
-
-![Pełne ule i gniazda z trzema rodzajami miodu obok jeszcze niepełnego ula i gniazda](docs/images/full-hives.png)
-
-*Od lewej: miód wielokwiatowy, mniszkowy i chabrowy, a na końcu jeszcze niepełne ul i gniazdo (poziom 4 z 5),
-na których nie widać miodu.*
+*Pełny ul i gniazdo pszczół mają kolor swojego miodu, tak samo jak kapiące z nich krople. Od lewej: miód
+wielokwiatowy, mniszkowy, chabrowy, makowy, orchideowy, czosnkowy, margaretkowy, słonecznikowy i ciemny, a na końcu
+jeszcze niepełne ul i gniazdo.*
 
 ## Co robi mod
 
@@ -53,9 +48,12 @@ kwiatu pochodziła każda dostawa:
 | czosnkowy | czosnek | Ognioodporność I, 6 s | niepospolity |
 | margaretkowy | margaretka | Regeneracja I, 5 s | pospolity |
 | słonecznikowy | słonecznik | Pośpiech I, 20 s | niepospolity |
+| ciemny | witherowa róża w doniczce | usuwa obumieranie | rzadki |
 
-Wszystkie pozostałe kwiaty, w tym tulipany, dają miód wielokwiatowy. Niepospolite miody mają inny kolor nazwy. Opis
-butelki mówi, co daje jej wypicie.
+Wszystkie pozostałe kwiaty, w tym tulipany, dają miód wielokwiatowy. Niepospolite i rzadkie miody mają inny kolor
+nazwy. Opis butelki mówi, co daje jej wypicie.
+
+Trzymaj witherową różę w doniczce: posadzona w ziemi zabija pszczoły (poza poziomem pokojowym).
 
 ### Zbiór
 
@@ -71,28 +69,69 @@ Cała reszta, czyli ule, ogniska, komparatory i same pszczoły, działa jak w va
 Butelka i plaster każdej odmiany pasują wszędzie tam, gdzie zwykłe: blok miodu, cukier, świeca, ul, woskowanie
 miedzi. Dowolne cztery plastry, także mieszane, dają zwykły blok plastra miodu.
 
-Odmiany mają własną kartę „Beetastic” w trybie kreatywnym i można je znaleźć w tamtejszej wyszukiwarce.
+Odmiany, miodownik i miody pitne mają własną kartę „Beetastic” w trybie kreatywnym i można je znaleźć w tamtejszej
+wyszukiwarce.
+
+### Miodownik
+
+Ciasto, które stawiasz i jesz po kawałku, tak jak to z vanilli. Pasuje każdy miód, wielokwiatowy i odmianowy,
+a wychodzi zawsze to samo. Puste butelki i wiadro zostają u ciebie.
+
+| | | |
+|:-:|:-:|:-:|
+| butelka miodu | wiadro mleka | butelka miodu |
+| butelka miodu | jajko | butelka miodu |
+| pszenica | pszenica | pszenica |
+
+Ma 7 kawałków, a każdy przywraca 3 punkty głodu i 4,8 nasycenia. Nie da się w nim zatknąć świecy i jak każde ciasto
+nie stackuje się, a po zniszczeniu nic z niego nie wypada.
+
+![Ciasto z vanilli obok całego miodownika i dwóch nadjedzonych](docs/images/honey-cake.png)
+
+*Dla porównania ciasto z vanilli, a dalej miodownik: cały i nadjedzony.*
+
+### Miód pitny
+
+Uwarz butelkę miodu z pszenicą w statywie alchemicznym. Miód pitny przejmuje odmianę miodu. Czerwony pył wydłuża
+potem działanie niektórych miodów pitnych, a jasnopył niektóre wzmacnia; można użyć tylko jednego z nich.
+
+| Miód pitny | Podstawowy | Wydłużony (czerwony pył) | Wzmocniony (jasnopył) |
+|---|---|---|---|
+| zwykły | Szczęście I, 1:30 | - | - |
+| mniszkowy | 6 punktów głodu i 7,2 nasycenia | - | 6 punktów głodu i 12 nasycenia |
+| chabrowy | Szybkość I, 1:30 | Szybkość I, 4:00 | Szybkość II, 0:45 |
+| makowy | Noktowizja, 1:30, i działanie miodu makowego | Noktowizja, 4:00, i działanie miodu makowego | - |
+| orchideowy | Oddech łodzika I, 1:30 | Oddech łodzika I, 4:00 | - |
+| czosnkowy | Ognioodporność I, 1:30 | Ognioodporność I, 4:00 | - |
+| margaretkowy | Regeneracja I, 0:22 | Regeneracja I, 0:45 | Regeneracja II, 0:11 |
+| słonecznikowy | Pośpiech I, 1:30 | Pośpiech I, 4:00 | - |
+| ciemny | Odporność I, 0:45 | Odporność I, 1:30 | - |
+
+Szybkość, Noktowizja, Ognioodporność i Regeneracja trwają o połowę krócej niż po odpowiedniej miksturze, a Szczęście
+ze zwykłego miodu pitnego jeszcze krócej. Miód pitny stackuje się do 16, można go pić z pełnym paskiem głodu i zostaje
+po nim szklana butelka. W przeciwieństwie do miodu nie usuwa trucizny, a ciemny miód pitny nie usuwa obumierania.
+
+Każda butelka daje też na minutę **Rausz**:
+
+- pierwsza nie ma żadnych skutków ubocznych;
+- druga wypita w trakcie rauszu działa, ale przynosi nudności;
+- każda kolejna nic dobrego już nie daje: nie ma efektu miodu pitnego, są tylko dłuższe nudności.
+
+Rausz usuwa mleko.
 
 ### Osiągnięcia
 
-Do zakładki „Rolnictwo” z vanilli dochodzi pięć osiągnięć:
+Do zakładki „Rolnictwo” z vanilli dochodzi siedem osiągnięć:
 
 | Osiągnięcie | Jak zdobyć |
 |---|---|
 | Z jednego kwiatu | zdobądź butelkę albo plaster miodu odmianowego |
-| Koneser miodu | wypij wszystkie siedem odmian (wyzwanie, 50 punktów doświadczenia) |
+| Koneser miodu | wypij wszystkie siedem odmian kwiatowych; ciemny miód nie jest potrzebny (wyzwanie, 50 punktów doświadczenia) |
 | Z całym dobytkiem | przenieś ul lub gniazdo razem z nektarem |
 | Miodowy sen | wypij miód makowy po trzech dniach bez snu |
 | Na gorąco | wypij miód czosnkowy, płonąc |
-
-## W przygotowaniu (0.2)
-
-Te rzeczy są już zaimplementowane i trafią do 0.2. **Nie ma ich w obecnej becie**:
-
-- **Miodownik**, stawiane ciasto z butelek miodu, pszenicy, jajka i mleka.
-- **Miód pitny**, warzony w statywie alchemicznym z miodu i pszenicy. Jego efekty trwają o połowę krócej niż
-  w miksturach, stackuje się do 16, a każda butelka daje Rausz: pij dalej, a zrobi ci się niedobrze.
-- **Ciemny miód** z witherowej róży w doniczce, bo róża posadzona w ziemi zabija pszczoły (poza poziomem pokojowym).
+| Ostrożnie z różą | zdobądź ciemny miód albo ciemny plaster |
+| Płynne złoto | zdobądź butelkę miodu pitnego |
 
 ## Instalacja
 
@@ -112,6 +151,7 @@ W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gra
   miód.
 - **Kwiaty z innych modów** dają miód wielokwiatowy.
 - **Shadery**: niesprawdzone.
+- **Przeglądarki receptur**, takie jak JEI czy REI, mogą nie pokazywać przepisów na miód pitny.
 
 ## Dla programistów
 

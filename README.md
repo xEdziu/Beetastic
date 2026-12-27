@@ -15,20 +15,16 @@ One vanilla bee, many honeys: the flowers around the hive decide what you harves
 Beetastic is a Fabric mod that gives Minecraft's bees and honey a little more depth while keeping the vanilla feel.
 There are no new bee species and no new machines. Your bees visit flowers as they always have, and the honey in the
 hive takes after them. Plant cornflowers around an apiary and you get cornflower honey; mix the flowers and you get
-ordinary wildflower honey.
+ordinary wildflower honey. The honey can also go into a honey cake or be brewed into mead.
 
-![Honey bottles and honeycombs of the eight kinds, each in its own colour](docs/images/honey-items.png)
+![The Beetastic creative tab: eight honey bottles, eight honeycombs, the honey cake and nineteen meads](docs/images/honey-items.png)
 
-*Bottles and honeycombs. "vanilla" is wildflower honey; the other labels name the flower.*
+*The Beetastic creative tab: bottles and honeycombs of the eight varieties, the honey cake and the meads.*
 
-![Full hives and bee nests showing honey in the colour of each variety](docs/images/honey-hives.png)
+![Full hives and bee nests in the colours of nine honeys, with a hive and a nest that are not full at the right end](docs/images/honey-hives.png)
 
-*A full hive or bee nest shows the colour of its honey, and so do the drips.*
-
-![Full hives and bee nests with three kinds of honey, next to a hive and nest that are not full yet](docs/images/full-hives.png)
-
-*From left to right: wildflower, dandelion and cornflower honey, then a hive and a nest that are not full yet
-(level 4 of 5), so they show no honey.*
+*A full hive or bee nest shows the colour of its honey, and so do the drips. From left to right: wildflower, dandelion,
+cornflower, poppy, orchid, allium, daisy, sunflower and dark honey, then a hive and a nest that are not full yet.*
 
 ## Features
 
@@ -51,9 +47,12 @@ delivery came from:
 | Allium | Allium | Fire Resistance I, 6 s | uncommon |
 | Daisy | Oxeye Daisy | Regeneration I, 5 s | common |
 | Sunflower | Sunflower | Haste I, 20 s | uncommon |
+| Dark | Wither Rose in a flower pot | removes Wither | rare |
 
-All other flowers, tulips included, give wildflower honey. Uncommon honeys have a differently coloured name. A
-bottle's tooltip tells you what drinking it does.
+All other flowers, tulips included, give wildflower honey. Uncommon and rare honeys have a differently coloured
+name. A bottle's tooltip tells you what drinking it does.
+
+Keep the wither rose in its pot: a planted one kills the bees (except on Peaceful).
 
 ### Harvesting
 
@@ -69,28 +68,69 @@ Everything else about hives, campfires, comparators and bees works as in vanilla
 Every variety of honey bottle and honeycomb works wherever the ordinary one does: honey block, sugar, candle, beehive,
 waxing copper. Any four honeycombs, mixed ones too, make an ordinary honeycomb block.
 
-The varieties have their own creative tab, "Beetastic", and can be found with the creative search.
+The varieties, the honey cake and the meads have their own creative tab, "Beetastic", and can be found with the
+creative search.
+
+### Honey cake
+
+A cake you place and eat slice by slice, like the vanilla one. Any honey works, wildflower or varietal, and the result
+is always the same. The empty bottles and the bucket stay with you.
+
+| | | |
+|:-:|:-:|:-:|
+| honey bottle | milk bucket | honey bottle |
+| honey bottle | egg | honey bottle |
+| wheat | wheat | wheat |
+
+It has 7 slices, each restoring 3 hunger and 4.8 saturation. It does not take candles, and like any cake it does not
+stack and drops nothing when broken.
+
+![A vanilla cake next to a whole honey cake and two partly eaten ones](docs/images/honey-cake.png)
+
+*A vanilla cake for comparison, then a honey cake: whole and partly eaten.*
+
+### Mead
+
+Brew a honey bottle with wheat in a brewing stand. The variety of the honey carries over to the mead. Redstone dust
+then makes some meads last longer and glowstone dust makes some stronger; a mead can have one of the two, not both.
+
+| Mead | Base | Longer (redstone) | Stronger (glowstone) |
+|---|---|---|---|
+| Wildflower | Luck I, 1:30 | - | - |
+| Dandelion | 6 hunger and 7.2 saturation | - | 6 hunger and 12 saturation |
+| Cornflower | Speed I, 1:30 | Speed I, 4:00 | Speed II, 0:45 |
+| Poppy | Night Vision, 1:30, and the effect of poppy honey | Night Vision, 4:00, and the effect of poppy honey | - |
+| Orchid | Breath of the Nautilus I, 1:30 | Breath of the Nautilus I, 4:00 | - |
+| Allium | Fire Resistance I, 1:30 | Fire Resistance I, 4:00 | - |
+| Daisy | Regeneration I, 0:22 | Regeneration I, 0:45 | Regeneration II, 0:11 |
+| Sunflower | Haste I, 1:30 | Haste I, 4:00 | - |
+| Dark | Resistance I, 0:45 | Resistance I, 1:30 | - |
+
+Speed, Night Vision, Fire Resistance and Regeneration last half as long as from the matching potion, and the Luck of
+wildflower mead less than that. Mead stacks to 16, can be drunk on a full stomach and leaves a glass bottle. Unlike
+honey it does not cure poison, and dark mead does not remove Wither.
+
+Every bottle also gives **Tipsiness** for one minute:
+
+- the first bottle has no drawback;
+- a second one while you are still tipsy works, but brings nausea;
+- every further one does nothing good: no mead effect, only longer nausea.
+
+Milk removes Tipsiness.
 
 ### Advancements
 
-Five advancements join the vanilla Husbandry tab:
+Seven advancements join the vanilla Husbandry tab:
 
 | Advancement | How to get it |
 |---|---|
 | Single Origin | get a bottle or honeycomb of a flower variety |
-| Honey Sommelier | drink all seven varieties (challenge, 50 experience) |
+| Honey Sommelier | drink all seven flower varieties; dark honey is not needed (challenge, 50 experience) |
 | Moving House | move a hive or nest together with its nectar |
 | Honey Dreams | drink poppy honey after three days without sleep |
 | Liquid Courage | drink allium honey while on fire |
-
-## In development (0.2)
-
-These are already implemented and come in 0.2. They are **not part of the current beta**:
-
-- **Honey cake**, a placeable cake made from honey bottles, wheat, an egg and milk.
-- **Mead**, brewed in a brewing stand from honey and wheat. Its effects last half as long as a potion's, it stacks to
-  16, and every bottle brings Tipsiness: keep drinking and you will feel sick.
-- **Dark honey**, from a wither rose in a flower pot, since a planted one kills the bees (except on Peaceful).
+| Handle with Care | get dark honey or a dark honeycomb |
+| Liquid Gold | get a bottle of mead |
 
 ## Installation
 
@@ -110,6 +150,7 @@ In multiplayer the mod has to be installed on both the server and every client.
   like ordinary honey.
 - **Flowers from other mods** give wildflower honey.
 - **Shaders**: not tested.
+- **Recipe viewers** such as JEI or REI may not show the mead recipes.
 
 ## For developers
 
