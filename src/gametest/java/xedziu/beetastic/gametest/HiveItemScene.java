@@ -2,6 +2,7 @@ package xedziu.beetastic.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -13,6 +14,7 @@ import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -46,7 +48,16 @@ import xedziu.beetastic.honey.NectarProfile;
 /** Hive items in the inventory, in hand, dropped and framed, and the checks of what they show. */
 final class HiveItemScene {
 	private static final int FULL = HiveScene.FULL;
-	// The order is the column order in the inventory and in the frames.
+	private static final Map<NectarProfile, String> POLISH = Map.of(
+		NectarProfile.DANDELION, "mniszkowa",
+		NectarProfile.CORNFLOWER, "chabrowa",
+		NectarProfile.POPPY, "makowa",
+		NectarProfile.ORCHID, "orchideowa",
+		NectarProfile.ALLIUM, "czosnkowa",
+		NectarProfile.DAISY, "margaretkowa",
+		NectarProfile.SUNFLOWER, "słonecznikowa"
+	);
+	// The order is the column order in the inventory and in the frames. POLISH must be declared above.
 	private static final List<Sample> BEEHIVES = samples(Blocks.BEEHIVE);
 	private static final List<Sample> BEE_NESTS = samples(Blocks.BEE_NEST);
 	private static final int VANILLA = 0;
@@ -128,7 +139,7 @@ final class HiveItemScene {
 		}
 	}
 
-	private static List<String> tooltip(Minecraft client, ItemStack stack) {
+	static List<String> tooltip(Minecraft client, ItemStack stack) {
 		return stack.getTooltipLines(Item.TooltipContext.of(client.level), client.player, TooltipFlag.NORMAL)
 			.stream()
 			.map(Component::getString)
@@ -142,14 +153,23 @@ final class HiveItemScene {
 		context.runOnClient(client -> assertTooltips(client, Sample::polishHoney));
 
 		openInventory(context);
-		// The dandelion bee nest sits in the second row of the main inventory.
+		// The dandelion bee nest sits in the second row of the main inventory; the inventory is 176 by 166.
+		hoverSlot(context, 18 + DANDELION, 176, 166);
+		context.takeScreenshot("hive-tooltip-polish");
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitForScreen(null);
+		setLanguage(context, language);
+	}
+
+	/** Puts the cursor on a slot of the open screen, whose centred panel has the given size. */
+	static void hoverSlot(ClientGameTestContext context, int index, int panelWidth, int panelHeight) {
 		double[] cursor = context.computeOnClient(client -> {
-			InventoryScreen screen = (InventoryScreen) client.gui.screen();
-			Slot slot = screen.getMenu().getSlot(18 + DANDELION);
+			AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) client.gui.screen();
+			Slot slot = screen.getMenu().getSlot(index);
 			Window window = client.getWindow();
-			// The inventory is 176 by 166 and centred; a slot is 16 wide.
-			double x = (window.getGuiScaledWidth() - 176) / 2 + slot.x + 8;
-			double y = (window.getGuiScaledHeight() - 166) / 2 + slot.y + 8;
+			// A slot is 16 wide.
+			double x = (window.getGuiScaledWidth() - panelWidth) / 2 + slot.x + 8;
+			double y = (window.getGuiScaledHeight() - panelHeight) / 2 + slot.y + 8;
 			return new double[] {
 				x * window.getScreenWidth() / window.getGuiScaledWidth(),
 				y * window.getScreenHeight() / window.getGuiScaledHeight()
@@ -157,14 +177,10 @@ final class HiveItemScene {
 		});
 		context.getInput().setCursorPos(cursor[0], cursor[1]);
 		context.waitTicks(5);
-		context.takeScreenshot("hive-tooltip-polish");
-		context.getInput().pressKey(options -> options.keyInventory);
-		context.waitForScreen(null);
-		setLanguage(context, language);
 	}
 
 	// Reloads only the translations, which is much quicker than reloading all resources.
-	private static void setLanguage(ClientGameTestContext context, String code) {
+	static void setLanguage(ClientGameTestContext context, String code) {
 		context.runOnClient(client -> {
 			client.getLanguageManager().setSelected(code);
 			client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
@@ -180,7 +196,7 @@ final class HiveItemScene {
 	private static void build(TestSingleplayerContext world, BlockPos base) {
 		world.getServer().runOnServer(server -> {
 			ServerLevel level = server.overworld();
-			for (int x = -1; x <= 5; x++) {
+			for (int x = -1; x <= BEEHIVES.size(); x++) {
 				for (int z = -6; z <= 0; z++) {
 					level.setBlock(base.offset(x, -1, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
 				}
@@ -215,7 +231,7 @@ final class HiveItemScene {
 			}
 		});
 		world.getServer().runCommand("gamemode spectator @a");
-		world.getServer().runCommand("tp @a %s %s %s 0 20".formatted(base.getX() + 2.5, base.getY() + 1.6, base.getZ() - 6.0));
+		world.getServer().runCommand("tp @a %s %s %s 0 20".formatted(base.getX() + BEEHIVES.size() / 2.0, base.getY() + 1.6, base.getZ() - 8.0));
 	}
 
 	// Dropped items spin, so a second shot half a turn later shows the sides hidden in the first one.
@@ -231,9 +247,10 @@ final class HiveItemScene {
 			Inventory inventory = HiveScene.player(server).getInventory();
 			inventory.clearContent();
 			for (int column = 0; column < BEEHIVES.size(); column++) {
-				// The first and second row of the main inventory.
-				inventory.setItem(9 + column, BEEHIVES.get(column).stack.copy());
-				inventory.setItem(18 + column, BEE_NESTS.get(column).stack.copy());
+				// The first and second row of the main inventory; what does not fit goes to the hotbar.
+				int row = Inventory.getSelectionSize();
+				inventory.setItem(column < row ? row + column : 2 * (column - row), BEEHIVES.get(column).stack.copy());
+				inventory.setItem(column < row ? 2 * row + column : 2 * (column - row) + 1, BEE_NESTS.get(column).stack.copy());
 			}
 		});
 		world.getServer().runCommand("gamemode survival @a");
@@ -331,29 +348,29 @@ final class HiveItemScene {
 		NectarProfile wildflower = NectarProfile.WILDFLOWER;
 		NectarProfile dandelion = NectarProfile.DANDELION;
 		NectarProfile cornflower = NectarProfile.CORNFLOWER;
-		return List.of(
-			new Sample(stack(block, FULL, null), name + "_honey", null, null),
-			new Sample(
-				stack(block, FULL, HiveScene.batch(dandelion, FULL)),
-				name + "_honey_beetastic_dandelion",
-				"Variety: Dandelion",
-				"Odmiana: mniszkowa"
-			),
-			new Sample(
-				stack(block, FULL, HiveScene.batch(cornflower, FULL)),
-				name + "_honey_beetastic_cornflower",
-				"Variety: Cornflower",
-				"Odmiana: chabrowa"
-			),
-			// No variety reaches the dominance threshold.
-			new Sample(
-				stack(block, FULL, HiveTestSupport.batch(dandelion, dandelion, cornflower, cornflower, wildflower)),
-				name + "_honey",
-				"Variety: Wildflower",
-				"Odmiana: wielokwiatowa"
-			),
-			new Sample(stack(block, FULL - 1, HiveScene.batch(cornflower, FULL - 1)), name, null, null)
-		);
+		List<Sample> samples = new ArrayList<>();
+		samples.add(new Sample(stack(block, FULL, null), name + "_honey", null, null));
+		// The varieties in their order, so dandelion and cornflower keep the columns named above.
+		for (NectarProfile profile : NectarProfile.values()) {
+			if (!profile.isWildflower()) {
+				String variety = profile.id().getPath();
+				samples.add(new Sample(
+					stack(block, FULL, HiveScene.batch(profile, FULL)),
+					name + "_honey_beetastic_" + variety,
+					"Variety: " + Character.toUpperCase(variety.charAt(0)) + variety.substring(1),
+					"Odmiana: " + POLISH.get(profile)
+				));
+			}
+		}
+		// No variety reaches the dominance threshold.
+		samples.add(new Sample(
+			stack(block, FULL, HiveTestSupport.batch(dandelion, dandelion, cornflower, cornflower, wildflower)),
+			name + "_honey",
+			"Variety: Wildflower",
+			"Odmiana: wielokwiatowa"
+		));
+		samples.add(new Sample(stack(block, FULL - 1, HiveScene.batch(cornflower, FULL - 1)), name, null, null));
+		return List.copyOf(samples);
 	}
 
 	/** A hive item as silk touch drops it. */

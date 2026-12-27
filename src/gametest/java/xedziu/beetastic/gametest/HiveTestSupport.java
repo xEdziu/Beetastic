@@ -14,7 +14,10 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -42,9 +45,24 @@ final class HiveTestSupport {
 
 	/** Lets a bee that has just visited the given flower drop its nectar off at the hive. */
 	static void deliverNectar(GameTestHelper helper, Block flower) {
-		BlockPos flowerPos = new BlockPos(5, 2, 5);
-		helper.setBlock(flowerPos.below(), Blocks.GRASS_BLOCK);
-		helper.setBlock(flowerPos, flower);
+		deliverNectar(helper, flower.defaultBlockState());
+	}
+
+	/** As above; for a tall flower the bee remembers the half given by the state. */
+	static void deliverNectar(GameTestHelper helper, BlockState flower) {
+		BlockPos ground = new BlockPos(5, 1, 5);
+		helper.setBlock(ground, Blocks.GRASS_BLOCK);
+		BlockPos flowerPos = ground.above();
+		if (flower.getBlock() instanceof DoublePlantBlock) {
+			helper.setBlock(flowerPos, flower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+			helper.setBlock(flowerPos.above(), flower.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+			if (flower.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
+				flowerPos = flowerPos.above();
+			}
+		} else {
+			helper.setBlock(flowerPos, flower);
+		}
+		helper.assertValueEqual(helper.getBlockState(flowerPos), flower, "visited flower");
 
 		Bee bee = helper.spawnWithNoFreeWill(EntityTypes.BEE, flowerPos.above());
 		bee.setHivePos(helper.absolutePos(HIVE_POS));

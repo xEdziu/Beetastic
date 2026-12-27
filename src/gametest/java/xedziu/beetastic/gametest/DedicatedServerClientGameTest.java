@@ -16,6 +16,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -279,8 +280,11 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 
 		server.runCommand("clear @a");
 		server.runOnServer(minecraftServer -> {
-			for (int slot = 0; slot < stacks.size(); slot++) {
-				HiveScene.player(minecraftServer).getInventory().setItem(slot, stacks.get(slot).copy());
+			// Hives from the start of the hotbar, nests from the start of the row below the top one.
+			for (int index = 0; index < stacks.size(); index++) {
+				int profiles = NectarProfile.values().length;
+				int slot = index / profiles * Inventory.getSelectionSize() + index % profiles;
+				HiveScene.player(minecraftServer).getInventory().setItem(slot, stacks.get(index).copy());
 			}
 		});
 		HiveScene.sync(context, connection);
@@ -290,7 +294,7 @@ public class DedicatedServerClientGameTest implements FabricClientGameTest {
 		context.takeScreenshot("dedicated-hive-items-inventory");
 		context.setScreen(() -> null);
 
-		// Hotbar order follows the profiles: wildflower, dandelion, cornflower, first hives, then nests.
+		// The hotbar holds the hives in the order of the profiles.
 		for (int slot = 0; slot < NectarProfile.values().length; slot++) {
 			int hotbar = slot;
 			context.getInput().pressKey(options -> options.keyHotbarSlots[hotbar]);

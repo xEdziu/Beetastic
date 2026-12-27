@@ -3,10 +3,26 @@ package xedziu.beetastic.gametest;
 import static xedziu.beetastic.gametest.HiveTestSupport.assertStack;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
+import static xedziu.beetastic.honey.NectarProfile.ALLIUM;
+import static xedziu.beetastic.honey.NectarProfile.DAISY;
+import static xedziu.beetastic.honey.NectarProfile.ORCHID;
+import static xedziu.beetastic.honey.NectarProfile.POPPY;
+import static xedziu.beetastic.honey.NectarProfile.SUNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.WILDFLOWER;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.stream.Collectors;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.Identifier;
+import net.minecraft.stats.Stat;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.item.Rarity;
 import java.util.Set;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -35,53 +51,83 @@ public class HoneyDrinkGameTest {
 	private static final int FOOD_AFTER = FOOD_BEFORE + 6;
 	private static final float VANILLA_SATURATION = 1.2F;
 	private static final int VANILLA_DRINK_TICKS = 40;
+	private static final float HEALTH_BEFORE = 10.0F;
+
+	// What each honey does on top of vanilla's: the saturation of the bottle and the only effect, if any.
+	private static final Map<NectarProfile, Drink> DRINKS = Map.of(
+		WILDFLOWER, new Drink(VANILLA_SATURATION, null, 0),
+		DANDELION, new Drink(3.6F, null, 0),
+		CORNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.SPEED, 200),
+		POPPY, new Drink(VANILLA_SATURATION, null, 0),
+		ORCHID, new Drink(VANILLA_SATURATION, MobEffects.BREATH_OF_THE_NAUTILUS, 200),
+		ALLIUM, new Drink(VANILLA_SATURATION, MobEffects.FIRE_RESISTANCE, 120),
+		DAISY, new Drink(VANILLA_SATURATION, MobEffects.REGENERATION, 100),
+		SUNFLOWER, new Drink(VANILLA_SATURATION, MobEffects.HASTE, 400)
+	);
+	private static final Set<NectarProfile> UNCOMMON = Set.of(ORCHID, ALLIUM, SUNFLOWER);
+	private static final Stat<Identifier> SINCE_REST = Stats.CUSTOM.get(Stats.TIME_SINCE_REST);
+	// More than the three days after which phantoms come.
+	private static final int TIRED = 100_000;
 
 	@GameTest
-	public void plainHoneyStaysVanilla(GameTestHelper helper) {
-		ServerPlayer player = drink(helper, NectarProducts.honeyBottle(WILDFLOWER));
+	public void everyHoneyHasItsDrinkEffect(GameTestHelper helper) {
+		ServerPlayer bystander = helper.makeMockServerPlayerInLevel();
+		bystander.awardStat(SINCE_REST, TIRED);
 
-		assertFood(helper, player, VANILLA_SATURATION);
-		helper.assertTrue(player.getActiveEffects().isEmpty(), "plain honey should give no effect");
-		helper.succeed();
-	}
+		for (NectarProfile profile : NectarProfile.values()) {
+			Drink expected = DRINKS.get(profile);
+			helper.assertTrue(expected != null, "no expected drink for " + profile);
+			ServerPlayer player = drink(helper, NectarProducts.honeyBottle(profile));
 
-	@GameTest
-	public void dandelionHoneyIsMoreSaturating(GameTestHelper helper) {
-		ServerPlayer player = drink(helper, NectarProducts.honeyBottle(DANDELION));
+			assertFood(helper, player, expected.saturation);
+			helper.assertValueEqual(player.getActiveEffects().size(), expected.effect == null ? 0 : 1, profile + " effect count");
+			if (expected.effect != null) {
+				MobEffectInstance effect = player.getEffect(expected.effect);
+				helper.assertTrue(effect != null, profile + " should give " + expected.effect.getRegisteredName());
+				helper.assertValueEqual(effect.getAmplifier(), 0, profile + " amplifier");
+				helper.assertTrue(
+					effect.getDuration() >= expected.ticks - 1 && effect.getDuration() <= expected.ticks,
+					profile + " duration " + effect.getDuration()
+				);
+			}
 
-		assertFood(helper, player, 3.6F);
-		helper.assertTrue(player.getActiveEffects().isEmpty(), "dandelion honey should give no effect");
-		helper.succeed();
-	}
-
-	@GameTest
-	public void cornflowerHoneyGivesSpeed(GameTestHelper helper) {
-		ServerPlayer player = drink(helper, NectarProducts.honeyBottle(CORNFLOWER));
-
-		assertFood(helper, player, VANILLA_SATURATION);
-		helper.assertValueEqual(player.getActiveEffects().size(), 1, "effect count");
-		MobEffectInstance speed = player.getEffect(MobEffects.SPEED);
-		helper.assertTrue(speed != null, "cornflower honey should give speed");
-		helper.assertValueEqual(speed.getAmplifier(), 0, "speed amplifier");
-		helper.assertTrue(speed.getDuration() >= 199 && speed.getDuration() <= 200, "speed duration " + speed.getDuration());
-		helper.succeed();
-	}
-
-	// Drink numbers must not live in the stacks, or bottles made before a balance change would stop stacking.
-	@GameTest
-	public void honeyBottlesCarryNoExtraComponents(GameTestHelper helper) {
-		helper.assertTrue(
-			NectarProducts.honeyBottle(WILDFLOWER).getComponentsPatch().isEmpty(),
-			"plain honey should have no component changes"
-		);
-		for (NectarProfile profile : List.of(DANDELION, CORNFLOWER)) {
-			helper.assertValueEqual(
-				NectarProducts.honeyBottle(profile).getComponentsPatch().entrySet().stream()
-					.map(entry -> entry.getKey())
-					.collect(java.util.stream.Collectors.toSet()),
-				Set.of(BeetasticComponents.NECTAR_PROFILE, DataComponents.ITEM_NAME, DataComponents.ITEM_MODEL),
-				"changed components"
+			int sinceRest = player.getStats().getValue(SINCE_REST);
+			// The tick that finishes the drink may already count again.
+			helper.assertTrue(
+				profile == POPPY ? sinceRest <= 1 : sinceRest >= TIRED,
+				profile + " left time since rest at " + sinceRest
 			);
+			helper.assertValueEqual(player.getHealth(), HEALTH_BEFORE, profile + " health");
+			helper.assertTrue(player.getRespawnConfig() == null, profile + " should not set the spawn point");
+		}
+
+		helper.assertValueEqual(bystander.getStats().getValue(SINCE_REST), TIRED, "time since rest of another player");
+		helper.getLevel().getServer().getPlayerList().remove(bystander);
+		helper.succeed();
+	}
+
+	// Drink numbers must not live in the stacks, or bottles made before a balance change would stop stacking. Only
+	// uncommon honey carries its rarity.
+	@GameTest
+	public void honeyProductsCarryOnlyTheirVariety(GameTestHelper helper) {
+		for (NectarProfile profile : NectarProfile.values()) {
+			for (ItemStack stack : List.of(NectarProducts.honeyBottle(profile), NectarProducts.honeycomb(profile, 1))) {
+				Set<DataComponentType<?>> expected = new HashSet<>();
+				if (!profile.isWildflower()) {
+					Collections.addAll(expected,
+						BeetasticComponents.NECTAR_PROFILE, DataComponents.ITEM_NAME, DataComponents.ITEM_MODEL);
+				}
+				if (UNCOMMON.contains(profile)) {
+					expected.add(DataComponents.RARITY);
+				}
+				helper.assertValueEqual(
+					stack.getComponentsPatch().entrySet().stream().map(Map.Entry::getKey).collect(Collectors.toSet()),
+					expected,
+					"changed components of " + HiveTestSupport.describe(stack)
+				);
+				helper.assertValueEqual(
+					stack.getRarity(), UNCOMMON.contains(profile) ? Rarity.UNCOMMON : Rarity.COMMON, profile + " rarity");
+			}
 		}
 		helper.succeed();
 	}
@@ -109,6 +155,8 @@ public class HoneyDrinkGameTest {
 		player.getFoodData().setFoodLevel(FOOD_BEFORE);
 		player.getFoodData().setSaturation(0.0F);
 		player.addEffect(new MobEffectInstance(MobEffects.POISON, 600));
+		player.setHealth(HEALTH_BEFORE);
+		player.awardStat(SINCE_REST, TIRED);
 
 		player.gameMode.useItem(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
 		int ticks = 0;
@@ -130,5 +178,8 @@ public class HoneyDrinkGameTest {
 			Math.abs(player.getFoodData().getSaturationLevel() - saturation) < 0.001F,
 			"expected saturation " + saturation + ", got " + player.getFoodData().getSaturationLevel()
 		);
+	}
+
+	private record Drink(float saturation, Holder<MobEffect> effect, int ticks) {
 	}
 }

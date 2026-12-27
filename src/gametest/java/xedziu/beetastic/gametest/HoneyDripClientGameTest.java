@@ -33,7 +33,12 @@ public class HoneyDripClientGameTest implements FabricClientGameTest {
 	);
 	private static final Map<NectarProfile, Integer> VARIETIES = Map.of(
 		NectarProfile.DANDELION, 0xFFE62B,
-		NectarProfile.CORNFLOWER, 0x5C8CFF
+		NectarProfile.CORNFLOWER, 0x5C8CFF,
+		NectarProfile.POPPY, 0xE03A2F,
+		NectarProfile.ORCHID, 0x35E0B8,
+		NectarProfile.ALLIUM, 0xA030D0,
+		NectarProfile.DAISY, 0xFFFDF6,
+		NectarProfile.SUNFLOWER, 0x6A3A14
 	);
 	private static final List<String> PHASES = List.of("DripHangParticle", "HoneyFallAndLandParticle", "DripLandParticle");
 	// Enough attempts for vanilla's 30% of skipped drips never to matter.
@@ -51,7 +56,7 @@ public class HoneyDripClientGameTest implements FabricClientGameTest {
 			// A dark wall behind the hives, so that the small drips stand out in the screenshot.
 			world.getServer().runCommand("fill %d %d %d %d %d %d minecraft:gray_concrete".formatted(
 				origin.getX() - 1, origin.getY(), origin.getZ() + 1,
-				origin.getX() + 8, origin.getY() + 7, origin.getZ() + 1
+				origin.getX() + HiveScene.COLUMNS.size(), origin.getY() + 7, origin.getZ() + 1
 			));
 			BlockPos honeyBlock = origin.offset(9, HiveScene.BEEHIVE_Y, 0);
 			world.getServer().runOnServer(server -> server.overworld()

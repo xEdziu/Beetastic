@@ -1,8 +1,10 @@
 package xedziu.beetastic.gametest;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
 import net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -35,19 +37,19 @@ import xedziu.beetastic.honey.NectarProfile;
 /** A wall of hives in front of the camera and the checks of what they show, shared by the client tests. */
 final class HiveScene {
 	static final int FULL = BeehiveBlock.MAX_HONEY_LEVELS;
-	// Left to right on screen: the camera looks south, so +x is to the left.
-	static final List<Hive> COLUMNS = List.of(
-		new Hive(6, FULL, NectarProfile.WILDFLOWER),
-		new Hive(4, FULL, NectarProfile.DANDELION),
-		new Hive(2, FULL, NectarProfile.CORNFLOWER),
-		new Hive(0, FULL - 1, NectarProfile.CORNFLOWER)
-	);
+	// Left to right on screen: the camera looks south, so +x is to the left. Every honey, then a hive not yet full.
+	static final List<Hive> COLUMNS = Stream.concat(
+		Arrays.stream(NectarProfile.values())
+			.map(profile -> new Hive(column(profile), FULL, profile)),
+		Stream.of(new Hive(0, FULL - 1, NectarProfile.CORNFLOWER))
+	).toList();
 	// The beehives are the top row, the bee nests the bottom one.
 	static final int BEEHIVE_Y = 4;
 	static final int BEE_NEST_Y = 2;
 	// What changeHives() leaves behind.
-	static final List<Hive> CHANGED_BEEHIVES = replace(new Hive(2, FULL, NectarProfile.DANDELION));
-	static final List<Hive> CHANGED_BEE_NESTS = replace(new Hive(2, 0, NectarProfile.WILDFLOWER));
+	private static final int CHANGED_X = column(NectarProfile.CORNFLOWER);
+	static final List<Hive> CHANGED_BEEHIVES = replace(new Hive(CHANGED_X, FULL, NectarProfile.DANDELION));
+	static final List<Hive> CHANGED_BEE_NESTS = replace(new Hive(CHANGED_X, 0, NectarProfile.WILDFLOWER));
 
 	private HiveScene() {
 	}
@@ -81,7 +83,8 @@ final class HiveScene {
 	static void aimAtHives(TestServerContext server, BlockPos origin) {
 		server.runCommand("gamemode spectator @a");
 		// Centres the camera on the hives: the eyes are 1.62 above the feet.
-		server.runCommand("tp @a %s %s %s 0 0".formatted(origin.getX() + 3.5, origin.getY() + 3.5 - 1.62, origin.getZ() - 6.0));
+		server.runCommand("tp @a %s %s %s 0 0".formatted(
+			origin.getX() + COLUMNS.size() / 2.0, origin.getY() + 3.5 - 1.62, origin.getZ() - 7.5));
 	}
 
 	static void placeHives(TestServerContext server, BlockPos origin) {
@@ -96,8 +99,8 @@ final class HiveScene {
 	/** Only the attachment of the cornflower beehive changes; the cornflower bee nest is harvested. */
 	static void changeHives(TestServerContext server, BlockPos origin) {
 		server.runOnServer(minecraftServer -> {
-			setBatch(hive(minecraftServer, origin.offset(2, BEEHIVE_Y, 0)), NectarProfile.DANDELION, FULL);
-			BlockPos nestPos = origin.offset(2, BEE_NEST_Y, 0);
+			setBatch(hive(minecraftServer, origin.offset(CHANGED_X, BEEHIVE_Y, 0)), NectarProfile.DANDELION, FULL);
+			BlockPos nestPos = origin.offset(CHANGED_X, BEE_NEST_Y, 0);
 			ServerLevel level = minecraftServer.overworld();
 			NectarHarvest.takeProfile(hive(minecraftServer, nestPos));
 			level.setBlock(nestPos, level.getBlockState(nestPos).setValue(BeehiveBlock.HONEY_LEVEL, 0), Block.UPDATE_ALL);
@@ -117,6 +120,10 @@ final class HiveScene {
 
 	static NectarBatch batch(NectarProfile profile, int size) {
 		return HiveTestSupport.batch(Collections.nCopies(size, profile).toArray(NectarProfile[]::new));
+	}
+
+	private static int column(NectarProfile profile) {
+		return NectarProfile.values().length - profile.ordinal();
 	}
 
 	private static List<Hive> replace(Hive changed) {

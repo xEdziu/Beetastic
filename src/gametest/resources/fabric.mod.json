@@ -8,7 +8,9 @@
 		"fabric-gametest": [
 			"xedziu.beetastic.gametest.HarvestGameTest",
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
-			"xedziu.beetastic.gametest.HiveRelocationGameTest"
+			"xedziu.beetastic.gametest.HiveRelocationGameTest",
+			"xedziu.beetastic.gametest.ProfileAssetsGameTest",
+			"xedziu.beetastic.gametest.VarietyGameTest"
 		],
 		"fabric-client-gametest": [
 			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
