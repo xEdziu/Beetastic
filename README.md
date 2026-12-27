@@ -26,6 +26,18 @@ krótką linię tekstu.
 Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany, a w opisie takiego
 przedmiotu w ekwipunku widać także nazwę miodu.
 
+## Osiągnięcia
+
+Dochodzą do zakładki „Rolnictwo” z vanilli:
+
+| Osiągnięcie | Jak zdobyć |
+|---|---|
+| Z jednego kwiatu | zdobądź butelkę albo plaster miodu odmianowego |
+| Koneser miodu | wypij miód każdej z siedmiu odmian (wyzwanie, 50 punktów doświadczenia) |
+| Przeprowadzka | przenieś ul lub gniazdo razem z nektarem (Jedwabny Dotyk) |
+| Miodowy sen | wypij miód makowy po trzech dniach bez snu |
+| Na gorąco | wypij miód czosnkowy, płonąc |
+
 ## Rozwój
 - Minecraft 26.2
 - Fabric Loader i Fabric API
@@ -43,7 +55,7 @@ Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na JDK 25:
 ```
 
 Testy `-PnaturalTests` niczego nie przyspieszają sztucznie: pszczoły same znajdują kwiat, zapylają i wracają do ula
-(każdy kwiat, pełny ul z jednego kwiatu, dwa kwiaty naraz, róża Withera), a fantomy przywołuje mechanizm gry przed
+(każdy kwiat, pełny ul z jednego kwiatu, dwa kwiaty naraz, witherowa róża), a fantomy przywołuje mechanizm gry przed
 i po wypiciu miodu makowego. Są losowe i dłuższe, więc nie należą do zwykłego `build` ani do CI.
 
 Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
