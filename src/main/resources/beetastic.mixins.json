@@ -3,7 +3,9 @@
 	"package": "xedziu.beetastic.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"BeeMixin"
+		"BeeMixin",
+		"GlassBottleDispenseMixin",
+		"ShearsDispenseMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

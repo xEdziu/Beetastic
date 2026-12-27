@@ -25,7 +25,10 @@ public record NectarBatch(List<Identifier> contributions) {
 	}
 
 	public NectarBatch recordDelivery(int currentHoneyLevel, NectarProfile profile) {
-		List<Identifier> updated = new ArrayList<>(this.contributions);
+		// Honey can be reset without a harvest (another mod, a command); drop the outdated contributions.
+		List<Identifier> updated = new ArrayList<>(
+			this.contributions.subList(0, Math.min(currentHoneyLevel, this.contributions.size()))
+		);
 		while (updated.size() < Math.min(currentHoneyLevel, MAX_CONTRIBUTIONS)) {
 			updated.add(NectarProfile.WILDFLOWER.id());
 		}

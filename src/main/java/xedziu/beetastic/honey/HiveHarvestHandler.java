@@ -27,7 +27,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
-import xedziu.beetastic.attachment.BeetasticAttachments;
 import xedziu.beetastic.component.NectarProducts;
 
 public final class HiveHarvestHandler {
@@ -60,8 +59,7 @@ public final class HiveHarvestHandler {
 			return InteractionResult.PASS;
 		}
 
-		NectarBatch batch = hive.getAttachedOrCreate(BeetasticAttachments.HIVE_NECTAR_BATCH).completeForHarvest();
-		NectarProfile profile = batch.dominantProfile();
+		NectarProfile profile = NectarHarvest.takeProfile(hive);
 		Item usedItem = heldStack.getItem();
 
 		if (heldStack.is(Items.SHEARS)) {
@@ -77,9 +75,6 @@ public final class HiveHarvestHandler {
 		}
 
 		player.awardStat(Stats.ITEM_USED.get(usedItem));
-		hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
-		hive.setChanged();
-
 		if (CampfireBlock.isSmokeyPos(level, pos)) {
 			beehiveBlock.resetHoneyLevel(level, state, pos);
 		} else {
