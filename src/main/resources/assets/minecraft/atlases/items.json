@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "beetastic:palettes/honey_key",
+      "permutations": {
+        "beetastic_cornflower": "beetastic:palettes/cornflower",
+        "beetastic_dandelion": "beetastic:palettes/dandelion"
+      },
+      "textures": [
+        "minecraft:item/honey_bottle",
+        "minecraft:item/honeycomb"
+      ]
+    }
+  ]
+}
