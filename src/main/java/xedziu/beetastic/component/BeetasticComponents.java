@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
 import xedziu.beetastic.Beetastic;
+import xedziu.beetastic.honey.NectarBatch;
 
 public final class BeetasticComponents {
 	public static final DataComponentType<Identifier> NECTAR_PROFILE = Registry.register(
@@ -14,6 +15,16 @@ public final class BeetasticComponents {
 		DataComponentType.<Identifier>builder()
 			.persistent(Identifier.CODEC)
 			.networkSynchronized(Identifier.STREAM_CODEC)
+			.build()
+	);
+
+	/** Carries a hive's nectar batch while the hive is an item; a placed hive keeps it as an attachment. */
+	public static final DataComponentType<NectarBatch> NECTAR_BATCH = Registry.register(
+		BuiltInRegistries.DATA_COMPONENT_TYPE,
+		Beetastic.id("nectar_batch"),
+		DataComponentType.<NectarBatch>builder()
+			.persistent(NectarBatch.CODEC)
+			.networkSynchronized(NectarBatch.STREAM_CODEC)
 			.build()
 	);
 

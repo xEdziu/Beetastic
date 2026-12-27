@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import xedziu.beetastic.attachment.BeetasticAttachments;
 import xedziu.beetastic.clientcontent.BeetasticCreativeTabs;
 import xedziu.beetastic.component.BeetasticComponents;
+import xedziu.beetastic.honey.HiveBatchTransport;
 import xedziu.beetastic.honey.HiveHarvestHandler;
 
 public class Beetastic implements ModInitializer {
@@ -26,6 +27,7 @@ public class Beetastic implements ModInitializer {
 		BeetasticAttachments.initialize();
 		BeetasticCreativeTabs.initialize();
 		HiveHarvestHandler.initialize();
+		HiveBatchTransport.initialize();
 
 		LOGGER.info("Beetastic initialized");
 	}

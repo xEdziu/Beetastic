@@ -4,8 +4,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
-import net.minecraft.network.codec.ByteBufCodecs;
-
 import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.honey.NectarBatch;
 
@@ -15,7 +13,7 @@ public final class BeetasticAttachments {
 		builder -> builder
 			.initializer(() -> NectarBatch.EMPTY)
 			.persistent(NectarBatch.CODEC)
-			.syncWith(ByteBufCodecs.fromCodecWithRegistries(NectarBatch.CODEC), AttachmentSyncPredicate.all())
+			.syncWith(NectarBatch.STREAM_CODEC, AttachmentSyncPredicate.all())
 	);
 
 	private BeetasticAttachments() {
