@@ -8,7 +8,8 @@ Butelki i plastry miodu odmianowego znajdują się w osobnej karcie trybu
 kreatywnego „Beetastic” (oraz w wyszukiwarce).
 
 Miód mniszkowy syci bardziej niż zwykły, a chabrowy daje na chwilę Szybkość.
-Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany.
+Pełny ul lub gniazdo pokazuje kolor miodu swojej odmiany, a w opisie takiego
+przedmiotu w ekwipunku widać także nazwę miodu.
 
 ## Rozwój
 - Minecraft 26.2
