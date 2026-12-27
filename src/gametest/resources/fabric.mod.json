@@ -11,7 +11,8 @@
 			"xedziu.beetastic.gametest.HiveRelocationGameTest"
 		],
 		"fabric-client-gametest": [
-			"xedziu.beetastic.gametest.CreativeTabClientGameTest"
+			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
+			"xedziu.beetastic.gametest.HiveAccentClientGameTest"
 		]
 	},
 	"depends": {
