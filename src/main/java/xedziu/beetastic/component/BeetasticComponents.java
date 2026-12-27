@@ -1,7 +1,10 @@
 package xedziu.beetastic.component;
 
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
@@ -33,5 +36,7 @@ public final class BeetasticComponents {
 
 	public static void initialize() {
 		// Loading this class registers its component types.
+		// Vanilla's honey level line comes from the block state component.
+		ItemComponentTooltipProviderRegistry.addAfter(DataComponents.BLOCK_STATE, NECTAR_BATCH);
 	}
 }

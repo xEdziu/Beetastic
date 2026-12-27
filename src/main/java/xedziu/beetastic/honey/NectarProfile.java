@@ -50,6 +50,11 @@ public enum NectarProfile {
 		return "item.beetastic." + this.path + "_honeycomb";
 	}
 
+	/** The tooltip line of a full hive item. */
+	public String hiveTooltipTranslationKey() {
+		return "tooltip.beetastic." + this.path + "_hive";
+	}
+
 	public Identifier honeyBottleModel() {
 		return Beetastic.id(this.path + "_honey_bottle");
 	}

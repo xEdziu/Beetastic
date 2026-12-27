@@ -3,5 +3,8 @@
   "item.beetastic.dandelion_honey_bottle": "Dandelion Honey Bottle",
   "item.beetastic.dandelion_honeycomb": "Dandelion Honeycomb",
   "item.beetastic.cornflower_honey_bottle": "Cornflower Honey Bottle",
-  "item.beetastic.cornflower_honeycomb": "Cornflower Honeycomb"
+  "item.beetastic.cornflower_honeycomb": "Cornflower Honeycomb",
+  "tooltip.beetastic.wildflower_hive": "Honey: Wildflower",
+  "tooltip.beetastic.dandelion_hive": "Honey: Dandelion",
+  "tooltip.beetastic.cornflower_hive": "Honey: Cornflower"
 }

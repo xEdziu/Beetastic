@@ -12,16 +12,11 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.block.BeehiveBlock;
 
 import xedziu.beetastic.client.mixin.ItemStackRenderStateAccessor;
-import xedziu.beetastic.component.BeetasticComponents;
-import xedziu.beetastic.honey.NectarBatch;
 import xedziu.beetastic.honey.NectarHarvest;
 import xedziu.beetastic.honey.NectarProfile;
 
@@ -48,7 +43,7 @@ final class VarietalHiveItemModel extends WrapperBakedItemModel {
 		ItemOwner owner,
 		int seed
 	) {
-		NectarProfile profile = fullHiveProfile(item);
+		NectarProfile profile = NectarHarvest.fullHiveProfile(item);
 		VarietalHoney variety = profile == null ? null : this.varieties.get(profile);
 		if (variety == null) {
 			super.update(output, item, resolver, displayContext, level, owner, seed);
@@ -63,16 +58,6 @@ final class VarietalHiveItemModel extends WrapperBakedItemModel {
 		for (int index = first; index < layers.beetastic$getActiveLayerCount(); index++) {
 			recolour(layers.beetastic$getLayers()[index], variety);
 		}
-	}
-
-	/** Null when the item is not a full hive with a nectar batch. */
-	private static NectarProfile fullHiveProfile(ItemStack item) {
-		NectarBatch batch = item.get(BeetasticComponents.NECTAR_BATCH);
-		Integer honeyLevel = item.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY)
-			.get(BeehiveBlock.HONEY_LEVEL);
-		return batch != null && honeyLevel != null && honeyLevel == BeehiveBlock.MAX_HONEY_LEVELS
-			? NectarHarvest.profileOf(batch)
-			: null;
 	}
 
 	// Baked quads are immutable, so they are re-emitted into the layer's mesh, which Fabric renders as well.
