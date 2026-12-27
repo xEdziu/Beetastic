@@ -5,7 +5,12 @@
       "palette_key": "beetastic:palettes/honey_key",
       "permutations": {
         "beetastic_cornflower": "beetastic:palettes/cornflower",
-        "beetastic_dandelion": "beetastic:palettes/dandelion"
+        "beetastic_dandelion": "beetastic:palettes/dandelion",
+        "beetastic_poppy": "beetastic:palettes/poppy",
+        "beetastic_orchid": "beetastic:palettes/orchid",
+        "beetastic_allium": "beetastic:palettes/allium",
+        "beetastic_daisy": "beetastic:palettes/daisy",
+        "beetastic_sunflower": "beetastic:palettes/sunflower"
       },
       "textures": [
         "minecraft:block/beehive_front_honey",

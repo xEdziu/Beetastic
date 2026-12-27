@@ -1,40 +1,56 @@
 package xedziu.beetastic.honey;
 
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.function.Consumer;
 
+import net.minecraft.SharedConstants;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import xedziu.beetastic.Beetastic;
 
 public enum NectarProfile {
-	// The colour is that of honey dripping from a full hive, null for vanilla's; it matches the variety's palette.
-	// The last argument is what drinking the honey does on top of the vanilla honey bottle.
-	WILDFLOWER("wildflower", null, null, drinker -> { }),
+	// Each variety is: the colour of honey dripping from a full hive (matching its palette, null for vanilla's), the
+	// rarity of its products and what drinking its bottle does on top of the vanilla honey bottle.
+	// The lower-case name is the id, and also names the flower tag, the translation keys and the asset files.
+	// The order is the order of the creative tab.
+	WILDFLOWER(null, Rarity.COMMON, drinker -> { }),
 	// Brings the saturation of a bottle from vanilla's 1.2 to 3.6.
-	DANDELION("dandelion", flowerTag("dandelion"), 0xFFE62B, drinker -> addSaturation(drinker, 2.4F)),
-	CORNFLOWER("cornflower", flowerTag("cornflower"), 0x5C8CFF, drinker -> drinker.addEffect(new MobEffectInstance(MobEffects.SPEED, 200)));
+	DANDELION(0xFFE62B, Rarity.COMMON, drinker -> addSaturation(drinker, 2.4F)),
+	CORNFLOWER(0x5C8CFF, Rarity.COMMON, effect(MobEffects.SPEED, 10)),
+	// Phantoms come after three days without sleep. Nothing else of a night's sleep happens.
+	POPPY(0xE03A2F, Rarity.COMMON, NectarProfile::restartPhantomTimer),
+	ORCHID(0x35E0B8, Rarity.UNCOMMON, effect(MobEffects.BREATH_OF_THE_NAUTILUS, 10)),
+	ALLIUM(0xA030D0, Rarity.UNCOMMON, effect(MobEffects.FIRE_RESISTANCE, 6)),
+	DAISY(0xFFFDF6, Rarity.COMMON, effect(MobEffects.REGENERATION, 5)),
+	SUNFLOWER(0x6A3A14, Rarity.UNCOMMON, effect(MobEffects.HASTE, 20));
 
-	private final String path;
 	private final Identifier id;
 	private final TagKey<Block> flowerTag;
 	private final Integer dripColor;
+	private final Rarity rarity;
 	private final Consumer<LivingEntity> drinkEffect;
 
-	NectarProfile(String path, TagKey<Block> flowerTag, Integer dripColor, Consumer<LivingEntity> drinkEffect) {
-		this.path = path;
-		this.id = Beetastic.id(path);
-		this.flowerTag = flowerTag;
+	NectarProfile(Integer dripColor, Rarity rarity, Consumer<LivingEntity> drinkEffect) {
+		this.id = Beetastic.id(this.name().toLowerCase(Locale.ROOT));
+		// Wildflower has no tag file: it is what every other flower gives.
+		this.flowerTag = TagKey.create(Registries.BLOCK, this.id.withPrefix("nectar_sources/"));
 		this.dripColor = dripColor;
+		this.rarity = rarity;
 		this.drinkEffect = drinkEffect;
 	}
 
@@ -43,29 +59,34 @@ public enum NectarProfile {
 	}
 
 	public String honeyBottleTranslationKey() {
-		return "item.beetastic." + this.path + "_honey_bottle";
+		return "item.beetastic." + this.id.getPath() + "_honey_bottle";
 	}
 
 	public String honeycombTranslationKey() {
-		return "item.beetastic." + this.path + "_honeycomb";
+		return "item.beetastic." + this.id.getPath() + "_honeycomb";
 	}
 
 	/** The tooltip line of a full hive item. */
 	public String hiveTooltipTranslationKey() {
-		return "tooltip.beetastic." + this.path + "_hive";
+		return "tooltip.beetastic." + this.id.getPath() + "_hive";
 	}
 
 	public Identifier honeyBottleModel() {
-		return Beetastic.id(this.path + "_honey_bottle");
+		return Beetastic.id(this.id.getPath() + "_honey_bottle");
 	}
 
 	public Identifier honeycombModel() {
-		return Beetastic.id(this.path + "_honeycomb");
+		return Beetastic.id(this.id.getPath() + "_honeycomb");
 	}
 
 	/** The RGB colour of honey dripping from a full hive, or null when it stays vanilla. */
 	public Integer dripColor() {
 		return this.dripColor;
+	}
+
+	/** The rarity of the products; a common one adds nothing to their stacks. */
+	public Rarity rarity() {
+		return this.rarity;
 	}
 
 	public boolean isWildflower() {
@@ -78,7 +99,7 @@ public enum NectarProfile {
 
 	public static NectarProfile fromFlower(BlockState flower) {
 		return Arrays.stream(values())
-			.filter(profile -> profile.flowerTag != null && flower.is(profile.flowerTag))
+			.filter(profile -> flower.is(profile.flowerTag))
 			.findFirst()
 			.orElse(WILDFLOWER);
 	}
@@ -97,7 +118,13 @@ public enum NectarProfile {
 		}
 	}
 
-	private static TagKey<Block> flowerTag(String path) {
-		return TagKey.create(Registries.BLOCK, Beetastic.id("nectar_sources/" + path));
+	private static void restartPhantomTimer(LivingEntity drinker) {
+		if (drinker instanceof ServerPlayer player) {
+			player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
+		}
+	}
+
+	private static Consumer<LivingEntity> effect(Holder<MobEffect> effect, int seconds) {
+		return drinker -> drinker.addEffect(new MobEffectInstance(effect, seconds * SharedConstants.TICKS_PER_SECOND));
 	}
 }

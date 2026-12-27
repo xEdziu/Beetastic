@@ -8,5 +8,6 @@ public class BeetasticClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		VarietalHives.initialize();
+		PoppyHoneyTooltip.initialize();
 	}
 }
