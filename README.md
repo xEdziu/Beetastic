@@ -34,7 +34,7 @@ Dochodzą do zakładki „Rolnictwo” z vanilli:
 |---|---|
 | Z jednego kwiatu | zdobądź butelkę albo plaster miodu odmianowego |
 | Koneser miodu | wypij miód każdej z siedmiu odmian (wyzwanie, 50 punktów doświadczenia) |
-| Przeprowadzka | przenieś ul lub gniazdo razem z nektarem (Jedwabny Dotyk) |
+| Z całym dobytkiem | przenieś ul lub gniazdo razem z nektarem (Jedwabny Dotyk) |
 | Miodowy sen | wypij miód makowy po trzech dniach bez snu |
 | Na gorąco | wypij miód czosnkowy, płonąc |
 
