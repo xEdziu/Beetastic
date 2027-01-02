@@ -12,6 +12,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 import xedziu.beetastic.Beetastic;
+import xedziu.beetastic.almanac.AlmanacItem;
 import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.NectarProducts;
 import xedziu.beetastic.honey.NectarProfile;
@@ -33,6 +34,7 @@ public final class BeetasticCreativeTabs {
 					output.acceptAll(honeycombs());
 					output.accept(BeetasticBlocks.HONEY_CAKE_ITEM);
 					output.acceptAll(meads());
+					output.accept(AlmanacItem.BEEKEEPERS_ALMANAC);
 				})
 				.build()
 		);

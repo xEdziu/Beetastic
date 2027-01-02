@@ -7,6 +7,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import xedziu.beetastic.almanac.AlmanacItem;
 import xedziu.beetastic.attachment.BeetasticAttachments;
 import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.BeetasticComponents;
@@ -32,6 +33,7 @@ public class Beetastic implements ModInitializer {
 		HiveBatchTransport.initialize();
 		NectarDrinkEffect.initialize();
 		MeadContent.initialize();
+		AlmanacItem.initialize();
 
 		LOGGER.info("Beetastic initialized");
 	}

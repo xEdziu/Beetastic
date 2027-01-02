@@ -35,6 +35,16 @@
       "textures": [
         "minecraft:item/ominous_bottle"
       ]
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "beetastic:palettes/book_key",
+      "permutations": {
+        "beetastic_almanac": "beetastic:palettes/almanac"
+      },
+      "textures": [
+        "minecraft:item/book"
+      ]
     }
   ]
 }

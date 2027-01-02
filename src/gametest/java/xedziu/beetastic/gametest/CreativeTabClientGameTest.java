@@ -34,6 +34,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import xedziu.beetastic.Beetastic;
+import xedziu.beetastic.almanac.AlmanacItem;
 import xedziu.beetastic.block.BeetasticBlocks;
 import xedziu.beetastic.component.BeetasticComponents;
 import xedziu.beetastic.component.NectarProducts;
@@ -169,7 +170,8 @@ public class CreativeTabClientGameTest implements FabricClientGameTest {
 			varieties.stream().map(profile -> NectarProducts.honeycomb(profile, 1)),
 			Stream.of(new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM)),
 			Arrays.stream(NectarProfile.values()).flatMap(profile -> MeadEffects.strengths(profile).stream()
-				.map(strength -> NectarProducts.mead(profile, strength)))
+				.map(strength -> NectarProducts.mead(profile, strength))),
+			Stream.of(new ItemStack(AlmanacItem.BEEKEEPERS_ALMANAC))
 		).flatMap(stacks -> stacks).toList();
 		List<ItemStack> actual = List.copyOf(items);
 		boolean matches = actual.size() == expected.size()
