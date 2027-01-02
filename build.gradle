@@ -6,6 +6,11 @@ plugins {
 // The released version and jar name also carry the Minecraft version.
 version = "${project.mod_version}+mc${project.minecraft_version}"
 
+// The jar names also name the loader.
+base {
+	archivesName = "${project.name}-fabric"
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
