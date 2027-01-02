@@ -9,8 +9,8 @@ import org.slf4j.LoggerFactory;
 
 import xedziu.beetastic.attachment.BeetasticAttachments;
 import xedziu.beetastic.block.BeetasticBlocks;
-import xedziu.beetastic.clientcontent.BeetasticCreativeTabs;
 import xedziu.beetastic.component.BeetasticComponents;
+import xedziu.beetastic.creative.BeetasticCreativeTabs;
 import xedziu.beetastic.honey.HiveBatchTransport;
 import xedziu.beetastic.honey.NectarDrinkEffect;
 import xedziu.beetastic.mead.MeadContent;

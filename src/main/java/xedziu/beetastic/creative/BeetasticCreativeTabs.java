@@ -1,4 +1,4 @@
-package xedziu.beetastic.clientcontent;
+package xedziu.beetastic.creative;
 
 import java.util.Arrays;
 import java.util.List;
