@@ -12,6 +12,7 @@
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
 			"xedziu.beetastic.gametest.HiveRelocationGameTest",
 			"xedziu.beetastic.gametest.MeadGameTest",
+			"xedziu.beetastic.gametest.NectarDeliveryGameTest",
 			"xedziu.beetastic.gametest.ProfileAssetsGameTest",
 			"xedziu.beetastic.gametest.VarietyGameTest"
 		],
