@@ -24,6 +24,12 @@
 		],
 		"jei_mod_plugin": [
 			"xedziu.beetastic.client.jei.BeetasticJeiPlugin"
+		],
+		"rei_client": [
+			"xedziu.beetastic.client.rei.BeetasticReiClientPlugin"
+		],
+		"rei_common": [
+			"xedziu.beetastic.rei.BeetasticReiCommonPlugin"
 		]
 	},
 	"mixins": [
@@ -40,6 +46,7 @@
 		"fabric-api": ">=0.158.0"
 	},
 	"suggests": {
-		"jei": "*"
+		"jei": "*",
+		"roughlyenoughitems": "*"
 	}
 }
