@@ -36,6 +36,9 @@ delivery came from:
 - if at least 3 of the 5 deliveries come from one flower in the table below, the hive gives that variety;
 - otherwise it gives wildflower honey, which is the ordinary vanilla honey.
 
+What counts is the flower at the moment the bee finishes pollinating. Swapping or breaking it while the bee flies home
+changes nothing.
+
 ### The honeys
 
 | Honey | Flower | Effect of drinking a bottle, on top of the vanilla one | Rarity |
@@ -118,6 +121,9 @@ Every bottle also gives **Tipsiness** for one minute:
 
 Milk removes Tipsiness.
 
+Hoppers can now put wheat into a brewing stand. If you automate potions, filter wheat out of the hopper that feeds the
+ingredient slot: wheat that gets there stays and stops the stand.
+
 ### Advancements
 
 Seven advancements join the vanilla Husbandry tab:
@@ -143,6 +149,11 @@ This is a beta. **Back up your world** before using it.
 
 In multiplayer the mod has to be installed on both the server and every client.
 
+### Removing the mod
+
+Without Beetastic, varietal bottles and honeycombs lose their variety, and mead and honey cakes are deleted. If you
+install it again, the old bottles and honeycombs look varietal but act as ordinary ones.
+
 ## Compatibility
 
 - **Sodium** 0.9.4: tested.
@@ -150,7 +161,8 @@ In multiplayer the mod has to be installed on both the server and every client.
   like ordinary honey.
 - **Flowers from other mods** give wildflower honey.
 - **Shaders**: not tested.
-- **Recipe viewers** such as JEI or REI may not show the mead recipes.
+- **Recipe viewers**: JEI and REI will not show how to brew mead, and JEI lists all varieties of a bottle or honeycomb
+  as one item.
 
 ## For developers
 

@@ -37,6 +37,9 @@ kwiatu pochodziła każda dostawa:
 - jeśli co najmniej 3 z 5 dostaw pochodzą z jednego kwiatu z tabeli poniżej, ul daje tę odmianę;
 - w przeciwnym razie daje miód wielokwiatowy, czyli zwykły miód z vanilli.
 
+Liczy się kwiat z chwili, w której pszczoła kończy zapylać. Podmiana albo zniszczenie go, gdy pszczoła wraca do ula,
+niczego nie zmienia.
+
 ### Miody
 
 | Miód | Kwiat | Co daje wypicie butelki ponad zwykłą z vanilli | Rzadkość |
@@ -119,6 +122,9 @@ Każda butelka daje też na minutę **Rausz**:
 
 Rausz usuwa mleko.
 
+Leje mogą teraz wkładać pszenicę do statywu alchemicznego. Jeśli automatyzujesz warzenie mikstur, odfiltruj pszenicę
+z leja zasilającego slot składnika: pszenica, która tam trafi, zostaje i zatrzymuje statyw.
+
 ### Osiągnięcia
 
 Do zakładki „Rolnictwo” z vanilli dochodzi siedem osiągnięć:
@@ -144,6 +150,11 @@ To wersja beta. Przed użyciem **zrób kopię zapasową świata**.
 
 W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gracza.
 
+### Usunięcie moda
+
+Bez Beetastic miody i plastry odmianowe tracą odmianę, a miód pitny i miodowniki znikają. Po ponownej instalacji stare
+butelki i plastry wyglądają na odmianowe, ale działają jak zwykłe.
+
 ## Zgodność
 
 - **Sodium** 0.9.4: sprawdzone.
@@ -151,7 +162,8 @@ W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gra
   miód.
 - **Kwiaty z innych modów** dają miód wielokwiatowy.
 - **Shadery**: niesprawdzone.
-- **Przeglądarki receptur**, takie jak JEI czy REI, mogą nie pokazywać przepisów na miód pitny.
+- **Przeglądarki receptur**: JEI i REI nie pokażą, jak warzyć miód pitny, a JEI pokazuje wszystkie odmiany butelki
+  albo plastra jako jeden przedmiot.
 
 ## Dla programistów
 
