@@ -19,6 +19,7 @@
 		],
 		"fabric-client-gametest": [
 			"xedziu.beetastic.gametest.AdvancementClientGameTest",
+			"xedziu.beetastic.gametest.AlmanacClientGameTest",
 			"xedziu.beetastic.gametest.CreativeTabClientGameTest",
 			"xedziu.beetastic.gametest.HiveAccentClientGameTest",
 			"xedziu.beetastic.gametest.HoneyCakeClientGameTest",
