@@ -5,6 +5,7 @@ import static xedziu.beetastic.gametest.HiveTestSupport.assertBatch;
 import static xedziu.beetastic.gametest.HiveTestSupport.assertStack;
 import static xedziu.beetastic.gametest.HiveTestSupport.click;
 import static xedziu.beetastic.gametest.HiveTestSupport.deliverNectar;
+import static xedziu.beetastic.gametest.HiveTestSupport.describe;
 import static xedziu.beetastic.gametest.HiveTestSupport.mockPlayer;
 import static xedziu.beetastic.gametest.HiveTestSupport.placeHive;
 import static xedziu.beetastic.gametest.HiveTestSupport.useOnHive;
@@ -20,7 +21,9 @@ import net.minecraft.advancements.AdvancementHolder;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -28,6 +31,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
@@ -143,6 +147,36 @@ public class HarvestGameTest {
 		useOnHive(helper, new ItemStack(Items.SHEARS));
 
 		assertDropped(helper, NectarProducts.honeycomb(CORNFLOWER, 3));
+		assertHarvested(helper);
+		helper.succeed();
+	}
+
+	// The test data pack adds drops to the harvest loot table for marked shears only.
+	@GameTest
+	public void playerShearsKeepTheChangedLootTable(GameTestHelper helper) {
+		placeHive(helper, FULL, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER, CORNFLOWER);
+		useOnHive(helper, markedShears());
+
+		assertChangedDrops(helper, CORNFLOWER);
+		assertHarvested(helper);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void dispenserShearsKeepTheChangedLootTable(GameTestHelper helper) {
+		placeHive(helper, FULL, DANDELION, DANDELION, DANDELION, DANDELION, DANDELION);
+		dispense(helper, markedShears(), dispenser -> {
+			assertChangedDrops(helper, DANDELION);
+			assertHarvested(helper);
+		});
+	}
+
+	@GameTest
+	public void changedLootTableDropsPlainFromWildflowerHive(GameTestHelper helper) {
+		placeHive(helper, FULL, WILDFLOWER, WILDFLOWER, WILDFLOWER, WILDFLOWER, WILDFLOWER);
+		useOnHive(helper, markedShears());
+
+		assertChangedDrops(helper, WILDFLOWER);
 		assertHarvested(helper);
 		helper.succeed();
 	}
@@ -284,12 +318,34 @@ public class HarvestGameTest {
 		helper.assertValueEqual(dispenser.getItem(0).getDamageValue(), damage, "shears damage");
 	}
 
-	private static void assertDropped(GameTestHelper helper, ItemStack expected) {
+	private static ItemStack markedShears() {
+		ItemStack shears = new ItemStack(Items.SHEARS);
+		shears.set(DataComponents.CUSTOM_DATA, customData("beetastic_gametest_drops"));
+		return shears;
+	}
+
+	private static CustomData customData(String flag) {
+		CompoundTag tag = new CompoundTag();
+		tag.putBoolean(flag, true);
+		return CustomData.of(tag);
+	}
+
+	private static void assertChangedDrops(GameTestHelper helper, NectarProfile profile) {
+		ItemStack extraComb = NectarProducts.honeycomb(profile, 2);
+		extraComb.set(DataComponents.CUSTOM_DATA, customData("beetastic_gametest_extra"));
+		assertDropped(helper, NectarProducts.honeycomb(profile, 3), extraComb, new ItemStack(Items.STICK));
+	}
+
+	// The drops have no particular order.
+	private static void assertDropped(GameTestHelper helper, ItemStack... expected) {
 		List<ItemStack> dropped = helper.getEntities(EntityTypes.ITEM, HIVE_POS, 3.0).stream()
 			.map(entity -> entity.getItem())
 			.toList();
-		helper.assertValueEqual(dropped.size(), 1, "dropped stack count");
-		assertStack(helper, dropped.getFirst(), expected);
+		helper.assertValueEqual(dropped.size(), expected.length, "dropped stack count");
+		for (ItemStack stack : expected) {
+			helper.assertTrue(dropped.stream().anyMatch(drop -> ItemStack.matches(drop, stack)),
+				"expected " + describe(stack) + " among " + dropped.stream().map(HiveTestSupport::describe).toList());
+		}
 	}
 
 	private static void assertCrafts(GameTestHelper helper, ItemStack expected, int width, int height, ItemStack... grid) {

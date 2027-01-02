@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:block_interact",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [{ "function": "minecraft:set_count", "count": 3.0 }],
+          "name": "minecraft:honeycomb"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": { "predicates": { "minecraft:custom_data": "{beetastic_gametest_drops:1b}" } }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            { "function": "minecraft:set_count", "count": 2.0 },
+            { "function": "minecraft:set_custom_data", "tag": "{beetastic_gametest_extra:1b}" }
+          ],
+          "name": "minecraft:honeycomb"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": { "predicates": { "minecraft:custom_data": "{beetastic_gametest_drops:1b}" } }
+        }
+      ],
+      "entries": [{ "type": "minecraft:item", "name": "minecraft:stick" }],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:harvest/beehive"
+}
