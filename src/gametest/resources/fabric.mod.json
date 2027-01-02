@@ -7,6 +7,7 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"xedziu.beetastic.gametest.AdvancementGameTest",
+			"xedziu.beetastic.gametest.AlmanacGameTest",
 			"xedziu.beetastic.gametest.HarvestGameTest",
 			"xedziu.beetastic.gametest.HoneyCakeGameTest",
 			"xedziu.beetastic.gametest.HoneyDrinkGameTest",
