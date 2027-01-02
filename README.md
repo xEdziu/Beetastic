@@ -150,7 +150,8 @@ This is a beta. **Back up your world** before using it.
 
 In multiplayer the mod has to be installed on both the server and every client.
 
-[JEI](https://modrinth.com/mod/jei) is optional; see [Compatibility](#compatibility).
+[JEI](https://modrinth.com/mod/jei) and [REI](https://modrinth.com/mod/rei) are optional; see
+[Compatibility](#compatibility).
 
 ### Removing the mod
 
@@ -167,7 +168,11 @@ install it again, the old bottles and honeycombs look varietal but act as ordina
 - **JEI** (optional, tested with 30.48.0.244): shows how to brew every mead and lists each variety of honey bottle,
   honeycomb and mead separately. Looking up what a variety is used in also shows the recipes that take any honey, mead
   of the other varieties included. The number of brewing steps shows as "?".
-- **REI**: does not show how to brew mead.
+- **REI** (optional, tested with 26.2.820 and 26.2.821): shows how to brew every mead in its brewing category and lists
+  each variety of honey bottle, honeycomb and mead separately. Looking up what a variety is used in also shows the
+  recipes that take any honey, mead of the other varieties included. Besides Fabric API, REI needs
+  [Architectury API](https://modrinth.com/mod/architectury-api) and
+  [Cloth Config](https://modrinth.com/mod/cloth-config).
 
 ## For developers
 
@@ -181,9 +186,11 @@ You need JDK 25. Commands for PowerShell, with `JAVA_HOME` pointing at JDK 25:
 .\gradlew.bat runClientGameTest -Psodium      # the same with Sodium, for testing only
 .\gradlew.bat runClientGameTest -Pjei         # the same with JEI, plus the test of the JEI plugin
 .\gradlew.bat runClientGameTest -Pjei=only    # only the test of the JEI plugin
+.\gradlew.bat runClientGameTest -Prei         # the same with REI, plus the test of the REI plugin
+.\gradlew.bat runClientGameTest -Prei=only    # only the test of the REI plugin
 ```
 
-Add `-Pjei` to `runClient` to try the JEI plugin in the development client.
+Add `-Pjei` or `-Prei` to `runClient` to try the plugin in the development client. The two options can be combined.
 
 The client test saves screenshots to `build/run/clientGameTest/screenshots/`.
 

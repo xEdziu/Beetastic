@@ -151,7 +151,7 @@ To wersja beta. Przed użyciem **zrób kopię zapasową świata**.
 
 W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gracza.
 
-[JEI](https://modrinth.com/mod/jei) jest opcjonalny; patrz [Zgodność](#zgodność).
+[JEI](https://modrinth.com/mod/jei) i [REI](https://modrinth.com/mod/rei) są opcjonalne; patrz [Zgodność](#zgodność).
 
 ### Usunięcie moda
 
@@ -168,7 +168,11 @@ butelki i plastry wyglądają na odmianowe, ale działają jak zwykłe.
 - **JEI** (opcjonalny, sprawdzony w wersji 30.48.0.244): pokazuje, jak uwarzyć każdy miód pitny, i wymienia osobno
   wszystkie odmiany butelki miodu, plastra i miodu pitnego. Wyszukanie zastosowań odmiany pokazuje też receptury
   przyjmujące dowolny miód, w tym miody pitne innych odmian. Liczba kroków warzenia to „?”.
-- **REI**: nie pokazuje, jak warzyć miód pitny.
+- **REI** (opcjonalny, sprawdzony w wersjach 26.2.820 i 26.2.821): pokazuje w swojej kategorii warzenia, jak uwarzyć
+  każdy miód pitny, i wymienia osobno wszystkie odmiany butelki miodu, plastra i miodu pitnego. Wyszukanie zastosowań
+  odmiany pokazuje też receptury przyjmujące dowolny miód, w tym miody pitne innych odmian. Poza Fabric API REI
+  wymaga [Architectury API](https://modrinth.com/mod/architectury-api)
+  i [Cloth Config](https://modrinth.com/mod/cloth-config).
 
 ## Dla programistów
 
@@ -182,9 +186,11 @@ Potrzebny jest JDK 25. Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na 
 .\gradlew.bat runClientGameTest -Psodium      # to samo z Sodium, tylko do testów
 .\gradlew.bat runClientGameTest -Pjei         # to samo z JEI oraz test wtyczki JEI
 .\gradlew.bat runClientGameTest -Pjei=only    # tylko test wtyczki JEI
+.\gradlew.bat runClientGameTest -Prei         # to samo z REI oraz test wtyczki REI
+.\gradlew.bat runClientGameTest -Prei=only    # tylko test wtyczki REI
 ```
 
-Dodaj `-Pjei` do `runClient`, żeby wypróbować wtyczkę JEI w kliencie deweloperskim.
+Dodaj `-Pjei` lub `-Prei` do `runClient`, żeby wypróbować wtyczkę w kliencie deweloperskim. Obie opcje można łączyć.
 
 Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
 
