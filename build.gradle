@@ -133,16 +133,17 @@ processResources {
 }
 
 // Optional tests are opt-in, and only then are their classes added to the game test mod's entrypoints:
-// -PnaturalTests for the slow tests that wait for unassisted bees and phantoms, -Pjei for the client test of the JEI
-// plugin (-Pjei=only runs just that client test).
+// -PnaturalTests for the slow tests that wait for unassisted bees and phantoms, -Pjei and -Prei for the client test of
+// that viewer's plugin (with =only, such tests are the only client tests run).
 tasks.named("processGametestResources") {
 	def natural = project.hasProperty("naturalTests")
-	def jei = project.hasProperty("jei") ? project.property("jei").toString() : "off"
+	def viewers = ["jei", "rei"].findAll { project.hasProperty(it) }
+		.collectEntries { [it, project.property(it).toString()] }
 	inputs.property "naturalTests", natural
-	inputs.property "jei", jei
+	inputs.property "viewers", viewers
 
 	doLast {
-		if (!natural && jei == "off") {
+		if (!natural && viewers.isEmpty()) {
 			return
 		}
 
@@ -154,12 +155,15 @@ tasks.named("processGametestResources") {
 				"xedziu.beetastic.gametest.NaturalPhantomGameTest"
 			])
 		}
-		if (jei != "off") {
-			if (jei == "only") {
-				mod.entrypoints["fabric-client-gametest"].clear()
-			}
+		if (viewers.containsValue("only")) {
+			mod.entrypoints["fabric-client-gametest"].clear()
+		}
+		if (viewers.containsKey("jei")) {
 			mod.entrypoints["fabric-client-gametest"].add("xedziu.beetastic.gametest.JeiClientGameTest")
 			mod.entrypoints["jei_mod_plugin"] = ["xedziu.beetastic.gametest.JeiRuntimeProbe"]
+		}
+		if (viewers.containsKey("rei")) {
+			mod.entrypoints["fabric-client-gametest"].add("xedziu.beetastic.gametest.ReiClientGameTest")
 		}
 		file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod))
 	}
