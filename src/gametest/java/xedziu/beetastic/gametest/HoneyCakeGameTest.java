@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +21,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -48,6 +50,14 @@ public class HoneyCakeGameTest {
 	private static final BlockPos CAKE = FLOOR.above();
 	private static final int SLICES = 7;
 	private static final float SLICE_SATURATION = 4.8F;
+
+	@GameTest
+	public void cakeIsTaggedLikeVanillaCake(GameTestHelper helper) {
+		ItemStack cake = new ItemStack(BeetasticBlocks.HONEY_CAKE_ITEM);
+		helper.assertTrue(cake.is(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS), "not food to place");
+		helper.assertTrue(cake.is(ItemTags.PANDA_EATS_FROM_GROUND), "pandas ignore it");
+		helper.succeed();
+	}
 
 	@GameTest
 	public void everySliceFeedsAHungryPlayer(GameTestHelper helper) {

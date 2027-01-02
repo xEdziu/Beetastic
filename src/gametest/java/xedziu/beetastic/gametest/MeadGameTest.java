@@ -24,6 +24,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.SharedConstants;
@@ -94,6 +95,14 @@ public class MeadGameTest {
 		Map.entry(SUNFLOWER, Map.of(BASE, status(MobEffects.HASTE, 1800, 0), LONG, status(MobEffects.HASTE, 4800, 0))),
 		Map.entry(DARK, Map.of(BASE, status(MobEffects.RESISTANCE, 900, 0), LONG, status(MobEffects.RESISTANCE, 1800, 0)))
 	);
+
+	@GameTest
+	public void meadIsTaggedAsMagicDrinkInABottle(GameTestHelper helper) {
+		ItemStack mead = NectarProducts.mead(NectarProfile.WILDFLOWER, MeadStrength.BASE);
+		helper.assertTrue(mead.is(ConventionalItemTags.MAGIC_DRINKS), "not a magic drink");
+		helper.assertTrue(mead.is(ConventionalItemTags.DRINK_CONTAINING_BOTTLE), "not a drink in a bottle");
+		helper.succeed();
+	}
 
 	@GameTest(maxTicks = 500)
 	public void brewingStandMakesAndImprovesMead(GameTestHelper helper) {
