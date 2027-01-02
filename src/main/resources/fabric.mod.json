@@ -16,9 +16,6 @@
 		],
 		"client": [
 			"xedziu.beetastic.client.BeetasticClient"
-		],
-		"fabric-datagen": [
-			"xedziu.beetastic.client.BeetasticDataGenerator"
 		]
 	},
 	"mixins": [

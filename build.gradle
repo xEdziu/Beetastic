@@ -40,10 +40,6 @@ loom {
 }
 
 fabricApi {
-	configureDataGeneration {
-		client = true
-	}
-
 	// Creates the `gametest` source set, which is not part of the release jar,
 	// and the `runGameTest` (included in `check`) and `runClientGameTest` tasks.
 	configureTests {
