@@ -1,7 +1,6 @@
 package xedziu.beetastic.honey;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -37,11 +36,8 @@ public record NectarBatch(List<Identifier> contributions) implements TooltipProv
 	}
 
 	public NectarBatch recordDelivery(int currentHoneyLevel, NectarProfile profile) {
-		List<Identifier> updated = new ArrayList<>(this.trimmedTo(currentHoneyLevel).contributions);
-		while (updated.size() < Math.min(currentHoneyLevel, MAX_CONTRIBUTIONS)) {
-			updated.add(NectarProfile.WILDFLOWER.id());
-		}
-
+		List<Identifier> updated = this.trimmedTo(currentHoneyLevel)
+			.paddedTo(Math.min(currentHoneyLevel, MAX_CONTRIBUTIONS));
 		if (updated.size() < MAX_CONTRIBUTIONS) {
 			updated.add(profile.id());
 		}
@@ -57,16 +53,18 @@ public record NectarBatch(List<Identifier> contributions) implements TooltipProv
 	}
 
 	public NectarBatch completeForHarvest() {
-		List<Identifier> completed = new ArrayList<>(this.contributions);
-		Identifier fallback = completed.isEmpty()
-			? NectarProfile.WILDFLOWER.id()
-			: completed.getLast();
+		return new NectarBatch(this.paddedTo(MAX_CONTRIBUTIONS));
+	}
 
-		while (completed.size() < MAX_CONTRIBUTIONS) {
-			completed.add(fallback);
+	// The honey level can be ahead of the batch: vanilla sometimes adds two levels at once. Such levels count as the
+	// last known contribution, wildflower when there is none.
+	private List<Identifier> paddedTo(int size) {
+		List<Identifier> padded = new ArrayList<>(this.contributions);
+		Identifier filler = padded.isEmpty() ? NectarProfile.WILDFLOWER.id() : padded.getLast();
+		while (padded.size() < size) {
+			padded.add(filler);
 		}
-
-		return new NectarBatch(completed);
+		return padded;
 	}
 
 	public NectarProfile dominantProfile() {
@@ -74,8 +72,9 @@ public record NectarBatch(List<Identifier> contributions) implements TooltipProv
 			.collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
 		return counts.entrySet().stream()
+			// The threshold is more than half of a batch, so at most one profile reaches it.
 			.filter(entry -> entry.getValue() >= DOMINANCE_THRESHOLD)
-			.max(Map.Entry.comparingByValue(Comparator.naturalOrder()))
+			.findAny()
 			.map(Map.Entry::getKey)
 			.map(NectarProfile::fromId)
 			.orElse(NectarProfile.WILDFLOWER);

@@ -430,13 +430,14 @@ public class NaturalBeeGameTest {
 					this.helper.getTick(), this.seenHoneyLevel, honeyLevel, this.seenBatch, batch);
 			}
 
-			List<NectarProfile> kept = this.seenBatch.subList(0, Math.min(this.seenHoneyLevel, this.seenBatch.size()));
+			List<NectarProfile> kept = new ArrayList<>(
+				this.seenBatch.subList(0, Math.min(this.seenHoneyLevel, this.seenBatch.size())));
+			// After a double increase the next delivery repeats the last entry for the level it skipped.
+			while (kept.size() < this.seenHoneyLevel) {
+				kept.add(kept.isEmpty() ? WILDFLOWER : kept.getLast());
+			}
 			boolean prefixKept = batch.size() >= kept.size() && batch.subList(0, kept.size()).equals(kept);
 			List<NectarProfile> added = new ArrayList<>(prefixKept ? batch.subList(kept.size(), batch.size()) : List.of());
-			// Wildflower entries here are padding after a double increase, unless a bee brought wildflower.
-			if (!delivered.contains(WILDFLOWER)) {
-				added.removeIf(profile -> profile == WILDFLOWER);
-			}
 			int expected = Math.min(Math.min(delivered.size(), 2), NectarBatch.MAX_CONTRIBUTIONS - this.seenHoneyLevel);
 			List<NectarProfile> unmatched = new ArrayList<>(delivered);
 			if (!prefixKept || added.size() != expected || !added.stream().allMatch(unmatched::remove)) {
@@ -461,14 +462,10 @@ public class NaturalBeeGameTest {
 			return bee.position().distanceTo(Vec3.atBottomCenterOf(this.helper.absolutePos(flower)));
 		}
 
-		/** The batch has the profile only, apart from the padding after double increases. */
 		private void assertOnly(NectarProfile expected) {
-			// A rare double level increase leaves a gap that the next delivery pads with wildflower.
 			List<NectarProfile> batch = this.batch();
-			long padded = batch.stream().filter(profile -> profile == WILDFLOWER).count();
-			this.helper.assertTrue(batch.contains(expected)
-				&& batch.stream().allMatch(profile -> profile == expected || profile == WILDFLOWER)
-				&& padded <= this.doubleIncreases, "unexpected contributions in " + batch);
+			this.helper.assertTrue(!batch.isEmpty() && batch.stream().allMatch(profile -> profile == expected),
+				"unexpected contributions in " + batch);
 		}
 
 		private int honeyLevel() {
