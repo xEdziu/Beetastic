@@ -150,6 +150,8 @@ To wersja beta. Przed użyciem **zrób kopię zapasową świata**.
 
 W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gracza.
 
+[JEI](https://modrinth.com/mod/jei) jest opcjonalny; patrz [Zgodność](#zgodność).
+
 ### Usunięcie moda
 
 Bez Beetastic miody i plastry odmianowe tracą odmianę, a miód pitny i miodowniki znikają. Po ponownej instalacji stare
@@ -162,8 +164,10 @@ butelki i plastry wyglądają na odmianowe, ale działają jak zwykłe.
   miód.
 - **Kwiaty z innych modów** dają miód wielokwiatowy.
 - **Shadery**: niesprawdzone.
-- **Przeglądarki receptur**: JEI i REI nie pokażą, jak warzyć miód pitny, a JEI pokazuje wszystkie odmiany butelki
-  albo plastra jako jeden przedmiot.
+- **JEI** (opcjonalny, sprawdzony w wersji 30.48.0.244): pokazuje, jak uwarzyć każdy miód pitny, i wymienia osobno
+  wszystkie odmiany butelki miodu, plastra i miodu pitnego. Wyszukanie zastosowań odmiany pokazuje też receptury
+  przyjmujące dowolny miód, w tym miody pitne innych odmian. Liczba kroków warzenia to „?”.
+- **REI**: nie pokazuje, jak warzyć miód pitny.
 
 ## Dla programistów
 
@@ -175,7 +179,11 @@ Potrzebny jest JDK 25. Polecenia dla PowerShella, z `JAVA_HOME` wskazującym na 
 .\gradlew.bat runGameTest -PnaturalTests      # także testy z prawdziwymi pszczołami i fantomami (wolniejsze, losowe)
 .\gradlew.bat runClientGameTest               # test klienta, otwiera okno gry; nie należy do build
 .\gradlew.bat runClientGameTest -Psodium      # to samo z Sodium, tylko do testów
+.\gradlew.bat runClientGameTest -Pjei         # to samo z JEI oraz test wtyczki JEI
+.\gradlew.bat runClientGameTest -Pjei=only    # tylko test wtyczki JEI
 ```
+
+Dodaj `-Pjei` do `runClient`, żeby wypróbować wtyczkę JEI w kliencie deweloperskim.
 
 Test klienta zapisuje zrzuty ekranu w `build/run/clientGameTest/screenshots/`.
 

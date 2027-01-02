@@ -149,6 +149,8 @@ This is a beta. **Back up your world** before using it.
 
 In multiplayer the mod has to be installed on both the server and every client.
 
+[JEI](https://modrinth.com/mod/jei) is optional; see [Compatibility](#compatibility).
+
 ### Removing the mod
 
 Without Beetastic, varietal bottles and honeycombs lose their variety, and mead and honey cakes are deleted. If you
@@ -161,8 +163,10 @@ install it again, the old bottles and honeycombs look varietal but act as ordina
   like ordinary honey.
 - **Flowers from other mods** give wildflower honey.
 - **Shaders**: not tested.
-- **Recipe viewers**: JEI and REI will not show how to brew mead, and JEI lists all varieties of a bottle or honeycomb
-  as one item.
+- **JEI** (optional, tested with 30.48.0.244): shows how to brew every mead and lists each variety of honey bottle,
+  honeycomb and mead separately. Looking up what a variety is used in also shows the recipes that take any honey, mead
+  of the other varieties included. The number of brewing steps shows as "?".
+- **REI**: does not show how to brew mead.
 
 ## For developers
 
@@ -174,7 +178,11 @@ You need JDK 25. Commands for PowerShell, with `JAVA_HOME` pointing at JDK 25:
 .\gradlew.bat runGameTest -PnaturalTests      # also the tests with real bees and phantoms (slower, random)
 .\gradlew.bat runClientGameTest               # client test, opens a game window; not part of build
 .\gradlew.bat runClientGameTest -Psodium      # the same with Sodium, for testing only
+.\gradlew.bat runClientGameTest -Pjei         # the same with JEI, plus the test of the JEI plugin
+.\gradlew.bat runClientGameTest -Pjei=only    # only the test of the JEI plugin
 ```
+
+Add `-Pjei` to `runClient` to try the JEI plugin in the development client.
 
 The client test saves screenshots to `build/run/clientGameTest/screenshots/`.
 
