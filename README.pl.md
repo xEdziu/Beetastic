@@ -96,10 +96,10 @@ nie stackuje się, a po zniszczeniu nic z niego nie wypada.
 
 ### Miód pitny
 
-Uwarz butelkę miodu z pszenicą w statywie alchemicznym. Miód pitny przejmuje odmianę miodu. Czerwony pył wydłuża
-potem działanie niektórych miodów pitnych, a jasnopył niektóre wzmacnia; można użyć tylko jednego z nich.
+Uwarz butelkę miodu z pszenicą w statywie alchemicznym. Miód pitny przejmuje odmianę miodu. Sproszkowany redstone
+wydłuża potem działanie niektórych miodów pitnych, a jasnopył niektóre wzmacnia; można użyć tylko jednego z nich.
 
-| Miód pitny | Podstawowy | Wydłużony (czerwony pył) | Wzmocniony (jasnopył) |
+| Miód pitny | Podstawowy | Wydłużony (sproszkowany redstone) | Wzmocniony (jasnopył) |
 |---|---|---|---|
 | zwykły | Szczęście I, 1:30 | - | - |
 | mniszkowy | 6 punktów głodu i 7,2 nasycenia | - | 6 punktów głodu i 12 nasycenia |
@@ -113,13 +113,13 @@ potem działanie niektórych miodów pitnych, a jasnopył niektóre wzmacnia; mo
 
 Szybkość, Noktowizja, Ognioodporność i Regeneracja trwają o połowę krócej niż po odpowiedniej miksturze, a Szczęście
 ze zwykłego miodu pitnego jeszcze krócej. Miód pitny stackuje się do 16, można go pić z pełnym paskiem głodu i zostaje
-po nim szklana butelka. W przeciwieństwie do miodu nie usuwa trucizny, a ciemny miód pitny nie usuwa obumierania.
+po nim szklana butelka. W przeciwieństwie do miodu nie usuwa zatrucia, a ciemny miód pitny nie usuwa obumierania.
 
 Każda butelka daje też na minutę **Rausz**:
 
 - pierwsza nie ma żadnych skutków ubocznych;
-- druga wypita w trakcie rauszu działa, ale przynosi nudności;
-- każda kolejna nic dobrego już nie daje: nie ma efektu miodu pitnego, są tylko dłuższe nudności.
+- druga wypita w trakcie rauszu działa, ale przynosi mdłości;
+- każda kolejna nic dobrego już nie daje: nie ma efektu miodu pitnego, są tylko dłuższe mdłości.
 
 Rausz usuwa mleko.
 
