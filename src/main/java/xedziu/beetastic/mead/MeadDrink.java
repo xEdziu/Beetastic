@@ -81,12 +81,12 @@ public record MeadDrink() implements ConsumeEffect {
 		return new DrinkEffect.Status(MeadContent.TIPSY, TIPSY_TICKS, amplifier);
 	}
 
-	static NectarProfile profile(ItemStack stack) {
+	public static NectarProfile profile(ItemStack stack) {
 		// A mead without the component is wildflower mead.
 		return NectarProfile.fromId(stack.get(BeetasticComponents.NECTAR_PROFILE));
 	}
 
-	static MeadStrength strength(ItemStack stack) {
+	public static MeadStrength strength(ItemStack stack) {
 		return stack.getOrDefault(BeetasticComponents.MEAD_STRENGTH, MeadStrength.BASE);
 	}
 

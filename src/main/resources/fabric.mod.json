@@ -21,6 +21,9 @@
 		],
 		"client": [
 			"xedziu.beetastic.client.BeetasticClient"
+		],
+		"jei_mod_plugin": [
+			"xedziu.beetastic.client.jei.BeetasticJeiPlugin"
 		]
 	},
 	"mixins": [
@@ -35,5 +38,8 @@
 		"minecraft": "~26.2",
 		"java": ">=25",
 		"fabric-api": ">=0.158.0"
+	},
+	"suggests": {
+		"jei": "*"
 	}
 }
