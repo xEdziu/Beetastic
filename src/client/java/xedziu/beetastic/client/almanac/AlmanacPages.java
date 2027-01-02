@@ -122,7 +122,6 @@ final class AlmanacPages {
 			text("choosing.deliveries", NectarBatch.MAX_CONTRIBUTIONS),
 			text("choosing.majority", NectarBatch.DOMINANCE_THRESHOLD),
 			text("choosing.wildflower"),
-			CommonComponents.EMPTY,
 			text("choosing.moment")
 		));
 	}
