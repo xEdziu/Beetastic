@@ -11,6 +11,7 @@ One vanilla bee, many honeys: the flowers around the hive decide what you harves
 ![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-green)
 ![Loader: Fabric](https://img.shields.io/badge/loader-Fabric-beige)
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)
+[![Total downloads](https://img.shields.io/github/downloads/xEdziu/Beetastic/total?label=downloads)](https://github.com/xEdziu/Beetastic/releases)
 
 Beetastic is a Fabric mod that gives Minecraft's bees and honey a little more depth while keeping the vanilla feel.
 There are no new bee species and no new machines. Your bees visit flowers as they always have, and the honey in the

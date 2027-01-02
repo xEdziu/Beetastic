@@ -11,6 +11,7 @@ Jedna pszczoła z vanilli, wiele miodów: o tym, co zbierzesz, decydują kwiaty 
 ![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-green)
 ![Loader: Fabric](https://img.shields.io/badge/loader-Fabric-beige)
 ![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-blue)
+[![Łączna liczba pobrań](https://img.shields.io/github/downloads/xEdziu/Beetastic/total?label=pobrania)](https://github.com/xEdziu/Beetastic/releases)
 
 Beetastic to mod dla Fabrica, który dodaje pszczołom i miodowi trochę głębi, nie odbierając im klimatu vanilli. Nie
 ma tu nowych gatunków pszczół ani nowych maszyn. Pszczoły latają do kwiatów tak jak zawsze, a miód w ulu bierze
