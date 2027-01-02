@@ -126,6 +126,19 @@ Rausz usuwa mleko.
 Leje mogą teraz wkładać pszenicę do statywu alchemicznego. Jeśli automatyzujesz warzenie mikstur, odfiltruj pszenicę
 z leja zasilającego slot składnika: pszenica, która tam trafi, zostaje i zatrzymuje statyw.
 
+### Almanach pszczelarza
+
+Książka o modzie, którą robi się z książki i dowolnego plastra miodu. Przepis odblokowuje się, gdy masz plaster albo
+butelkę miodu. Po użyciu przeczytasz w niej:
+
+- skąd się bierze odmiana;
+- spis treści, którego pozycje przenoszą na właściwe strony;
+- po stronie o każdym miodzie: jego kwiat, co daje wypicie miodu i co daje miód pitny z niego;
+- jak bezpiecznie zbierać, jak uwarzyć miód pitny, co robi Rausz i jak upiec miodownik.
+
+Kwiaty i efekty są odczytywane z gry, więc widać też zmiany wprowadzone przez datapack. Almanach stackuje się do 16,
+mieści się w rzeźbionej biblioteczce i jest w karcie „Beetastic” w trybie kreatywnym.
+
 ### Osiągnięcia
 
 Do zakładki „Rolnictwo” z vanilli dochodzi siedem osiągnięć:
@@ -155,8 +168,8 @@ W grze wieloosobowej mod musi być zainstalowany i na serwerze, i u każdego gra
 
 ### Usunięcie moda
 
-Bez Beetastic miody i plastry odmianowe tracą odmianę, a miód pitny i miodowniki znikają. Po ponownej instalacji stare
-butelki i plastry wyglądają na odmianowe, ale działają jak zwykłe.
+Bez Beetastic miody i plastry odmianowe tracą odmianę, a miód pitny, miodowniki i almanachy znikają. Po ponownej
+instalacji stare butelki i plastry wyglądają na odmianowe, ale działają jak zwykłe.
 
 ## Zgodność
 

@@ -125,6 +125,19 @@ Milk removes Tipsiness.
 Hoppers can now put wheat into a brewing stand. If you automate potions, filter wheat out of the hopper that feeds the
 ingredient slot: wheat that gets there stays and stops the stand.
 
+### Beekeeper's almanac
+
+A book about the mod, made from a book and any honeycomb. The recipe unlocks once you have a honeycomb or a honey
+bottle. Use it to read:
+
+- how a hive decides its variety;
+- a contents page whose entries jump to their pages;
+- a page for each honey: its flower, what drinking the honey does and what its mead does;
+- how to harvest safely, how to brew mead, what Tipsiness does and how to bake a honey cake.
+
+The flowers and the effects are read from the game, so changes made by a data pack show up. The almanac stacks to 16,
+fits in a chiseled bookshelf and is in the "Beetastic" creative tab.
+
 ### Advancements
 
 Seven advancements join the vanilla Husbandry tab:
@@ -155,8 +168,8 @@ In multiplayer the mod has to be installed on both the server and every client.
 
 ### Removing the mod
 
-Without Beetastic, varietal bottles and honeycombs lose their variety, and mead and honey cakes are deleted. If you
-install it again, the old bottles and honeycombs look varietal but act as ordinary ones.
+Without Beetastic, varietal bottles and honeycombs lose their variety, and mead, honey cakes and almanacs are deleted.
+If you install it again, the old bottles and honeycombs look varietal but act as ordinary ones.
 
 ## Compatibility
 
