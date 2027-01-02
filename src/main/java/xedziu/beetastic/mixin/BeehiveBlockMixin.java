@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -67,11 +68,16 @@ public abstract class BeehiveBlockMixin {
 		@Local(argsOnly = true) BlockPos pos,
 		@Share("profile") LocalRef<NectarProfile> profile
 	) {
+		// Another mod may have put something else here.
+		if (!original.is(Items.HONEY_BOTTLE)) {
+			return original;
+		}
+
 		// A failed Inventory.add constructs a second bottle, after the batch has already been consumed.
 		if (profile.get() == null) {
 			profile.set(NectarHarvest.takeProfile(level.getBlockEntity(pos)));
 		}
 
-		return NectarProducts.honeyBottle(profile.get());
+		return NectarProducts.withProfile(original, profile.get());
 	}
 }
