@@ -46,7 +46,6 @@ public final class NectarHarvest {
 		NectarProfile profile = peekProfile(hive);
 		if (!hive.getLevel().isClientSide()) {
 			hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
-			hive.setChanged();
 		}
 		return profile;
 	}
