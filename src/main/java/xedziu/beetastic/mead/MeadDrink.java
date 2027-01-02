@@ -59,6 +59,22 @@ public record MeadDrink() implements ConsumeEffect {
 
 	/** Written like a potion's: the good effect, then the tipsiness. */
 	public static void addTooltip(ItemStack stack, Consumer<Component> lines, float tickRate) {
+		describe(stack, List.of(tipsiness(0).instance()), lines, tickRate);
+	}
+
+	/** The lines of {@link #addTooltip} without the tipsiness every mead brings. */
+	public static void addEffectTooltip(ItemStack stack, Consumer<Component> lines, float tickRate) {
+		describe(stack, List.of(), lines, tickRate);
+	}
+
+	/** The line of the tipsiness one mead brings. */
+	public static void addTipsinessTooltip(Consumer<Component> lines, float tickRate) {
+		PotionContents.addPotionTooltip(List.of(tipsiness(0).instance()), lines, 1.0F, tickRate);
+	}
+
+	private static void describe(
+		ItemStack stack, List<MobEffectInstance> alongside, Consumer<Component> lines, float tickRate
+	) {
 		MeadEffects.Version version = version(stack);
 		List<MobEffectInstance> statuses = new ArrayList<>();
 		if (version.status() != null) {
@@ -73,8 +89,11 @@ public record MeadDrink() implements ConsumeEffect {
 			version.extra().addTooltip(
 				"tooltip.beetastic." + profile(stack).id().getPath() + "_mead", lines, tickRate);
 		}
-		statuses.add(tipsiness(0).instance());
-		PotionContents.addPotionTooltip(statuses, lines, 1.0F, tickRate);
+		statuses.addAll(alongside);
+		// An empty list would be written as "No Effects".
+		if (!statuses.isEmpty()) {
+			PotionContents.addPotionTooltip(statuses, lines, 1.0F, tickRate);
+		}
 	}
 
 	private static DrinkEffect.Status tipsiness(int amplifier) {

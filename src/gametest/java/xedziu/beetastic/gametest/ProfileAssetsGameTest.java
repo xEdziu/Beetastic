@@ -43,7 +43,8 @@ public class ProfileAssetsGameTest {
 			checkMeadFiles(missing, name);
 			// Also wildflower honey names itself in the tooltip of a full hive item.
 			List<String> keys = new ArrayList<>(List.of(
-				profile.hiveTooltipTranslationKey(), MeadContent.translationKey(profile)));
+				profile.hiveTooltipTranslationKey(), MeadContent.translationKey(profile),
+				profile.almanacTitleTranslationKey()));
 			if (!profile.isWildflower()) {
 				keys.add(profile.honeyBottleTranslationKey());
 				keys.add(profile.honeycombTranslationKey());

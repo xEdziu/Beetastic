@@ -70,6 +70,16 @@ public enum NectarProfile {
 		return "item.beetastic." + this.id.getPath() + "_honeycomb";
 	}
 
+	/** The flowers that give this variety, as a block tag. Wildflower's has none: it is what every other flower gives. */
+	public TagKey<Block> flowerTag() {
+		return this.flowerTag;
+	}
+
+	/** The title of its pages in the almanac. */
+	public String almanacTitleTranslationKey() {
+		return "almanac.beetastic.variety." + this.id.getPath();
+	}
+
 	/** The tooltip line of a full hive item. */
 	public String hiveTooltipTranslationKey() {
 		return "tooltip.beetastic." + this.id.getPath() + "_hive";
