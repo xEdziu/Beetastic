@@ -43,3 +43,9 @@ replay_*.log
 
 /CLAUDE.md
 /docs/projekt.md
+
+# secrets
+
+.env
+.env.*
+!.env.example
