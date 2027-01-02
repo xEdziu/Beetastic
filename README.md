@@ -18,9 +18,10 @@ There are no new bee species and no new machines. Your bees visit flowers as the
 hive takes after them. Plant cornflowers around an apiary and you get cornflower honey; mix the flowers and you get
 ordinary wildflower honey. The honey can also go into a honey cake or be brewed into mead.
 
-![The Beetastic creative tab: eight honey bottles, eight honeycombs, the honey cake and nineteen meads](docs/images/honey-items.png)
+![The Beetastic creative tab: eight honey bottles, eight honeycombs, the honey cake, nineteen meads and the beekeeper's almanac](docs/images/honey-items.png)
 
-*The Beetastic creative tab: bottles and honeycombs of the eight varieties, the honey cake and the meads.*
+*The Beetastic creative tab: bottles and honeycombs of the eight varieties, the honey cake, the meads and the
+beekeeper's almanac.*
 
 ![Full hives and bee nests in the colours of nine honeys, with a hive and a nest that are not full at the right end](docs/images/honey-hives.png)
 

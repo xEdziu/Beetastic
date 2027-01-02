@@ -18,9 +18,10 @@ ma tu nowych gatunków pszczół ani nowych maszyn. Pszczoły latają do kwiató
 charakter od nich. Posadź wokół pasieki chabry, a dostaniesz miód chabrowy; wymieszaj kwiaty, a wyjdzie zwykły
 wielokwiatowy. Z miodu można też upiec miodownik albo uwarzyć miód pitny.
 
-![Karta „Beetastic” w trybie kreatywnym: osiem butelek miodu, osiem plastrów, miodownik i dziewiętnaście miodów pitnych](docs/images/honey-items.png)
+![Karta „Beetastic” w trybie kreatywnym: osiem butelek miodu, osiem plastrów, miodownik, dziewiętnaście miodów pitnych i almanach pszczelarza](docs/images/honey-items.png)
 
-*Karta „Beetastic” w trybie kreatywnym: butelki i plastry ośmiu odmian, miodownik i miody pitne.*
+*Karta „Beetastic” w trybie kreatywnym: butelki i plastry ośmiu odmian, miodownik, miody pitne i almanach
+pszczelarza.*
 
 ![Pełne ule i gniazda w kolorach dziewięciu miodów, a na prawym końcu niepełne ul i gniazdo](docs/images/honey-hives.png)
 
