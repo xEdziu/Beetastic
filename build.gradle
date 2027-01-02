@@ -13,6 +13,19 @@ repositories {
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
 
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "BlameJared"
+				url = "https://maven.blamejared.com"
+			}
+		}
+		filter {
+			includeGroup "mezz.jei"
+			includeGroup "net.mezzdev.config"
+		}
+	}
+
 	if (project.hasProperty("sodium")) {
 		exclusiveContent {
 			forRepository {
@@ -57,6 +70,17 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// The optional JEI plugin needs only the API to compile; JEI is never bundled.
+	compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+
+	// Opt-in (-Pjei): runs the game with JEI. Its POM asks for a newer loader than its mod metadata does, so the
+	// project's own loader stays.
+	if (project.hasProperty("jei")) {
+		localRuntime("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
+			exclude group: "net.fabricmc", module: "fabric-loader"
+		}
+	}
 
 	// Opt-in (-Psodium): runs the game with Sodium. localRuntime is not published.
 	if (project.hasProperty("sodium")) {
