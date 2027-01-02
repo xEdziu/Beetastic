@@ -1,21 +1,25 @@
 package xedziu.beetastic.mixin;
 
+import java.util.function.BiConsumer;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,24 +31,29 @@ import xedziu.beetastic.honey.NectarProfile;
 /** Replaces only the harvested product; vanilla does everything else. */
 @Mixin(BeehiveBlock.class)
 public abstract class BeehiveBlockMixin {
-	// Shared by the player's and the dispenser's shears.
-	@WrapMethod(method = "dropHoneycomb")
-	private static void beetastic$dropVarietalHoneycomb(
+	// Shared by the player's and the dispenser's shears. The loot table, which data packs may change, still decides what
+	// drops; only its honeycombs take the variety.
+	@WrapOperation(
+		method = "dropHoneycomb",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/BeehiveBlock;dropFromBlockInteractLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/item/ItemInstance;Lnet/minecraft/world/entity/Entity;Ljava/util/function/BiConsumer;)Z"
+		)
+	)
+	private static boolean beetastic$dropVarietalHoneycomb(
 		ServerLevel level,
-		ItemStack tool,
+		ResourceKey<LootTable> table,
 		BlockState state,
 		BlockEntity blockEntity,
+		ItemInstance tool,
 		Entity entity,
-		BlockPos pos,
-		Operation<Void> original
+		BiConsumer<ServerLevel, ItemStack> dropper,
+		Operation<Boolean> original
 	) {
 		NectarProfile profile = NectarHarvest.takeProfile(blockEntity);
-		if (profile.isWildflower()) {
-			// Keeps the vanilla loot table, including data pack changes to it.
-			original.call(level, tool, state, blockEntity, entity, pos);
-		} else {
-			Block.popResource(level, pos, NectarProducts.honeycomb(profile, 3));
-		}
+		BiConsumer<ServerLevel, ItemStack> varietal = (dropLevel, stack) ->
+			dropper.accept(dropLevel, NectarProducts.withProfile(stack, profile));
+		return original.call(level, table, state, blockEntity, tool, entity, varietal);
 	}
 
 	// The only item stacks constructed there are the honey bottle of a player's harvest, one per way of handing it over.

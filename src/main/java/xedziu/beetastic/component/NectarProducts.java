@@ -16,13 +16,25 @@ public final class NectarProducts {
 	}
 
 	public static ItemStack honeyBottle(NectarProfile profile) {
-		return applyProfile(
-			new ItemStack(Items.HONEY_BOTTLE), profile, profile.honeyBottleTranslationKey(), profile.honeyBottleModel());
+		return withProfile(new ItemStack(Items.HONEY_BOTTLE), profile);
 	}
 
 	public static ItemStack honeycomb(NectarProfile profile, int count) {
-		return applyProfile(
-			new ItemStack(Items.HONEYCOMB, count), profile, profile.honeycombTranslationKey(), profile.honeycombModel());
+		return withProfile(new ItemStack(Items.HONEYCOMB, count), profile);
+	}
+
+	/**
+	 * Turns a honey bottle or honeycomb stack into the variety's, keeping its count and other components. Any other
+	 * stack is left alone.
+	 */
+	public static ItemStack withProfile(ItemStack stack, NectarProfile profile) {
+		if (stack.is(Items.HONEY_BOTTLE)) {
+			return applyProfile(stack, profile, profile.honeyBottleTranslationKey(), profile.honeyBottleModel());
+		}
+		if (stack.is(Items.HONEYCOMB)) {
+			return applyProfile(stack, profile, profile.honeycombTranslationKey(), profile.honeycombModel());
+		}
+		return stack;
 	}
 
 	public static ItemStack mead(NectarProfile profile, MeadStrength strength) {
