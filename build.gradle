@@ -74,6 +74,8 @@ dependencies {
 	// The optional JEI plugin needs only the API to compile; JEI is never bundled.
 	compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
 
+	gametestCompileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+
 	// Opt-in (-Pjei): runs the game with JEI. Its POM asks for a newer loader than its mod metadata does, so the
 	// project's own loader stays.
 	if (project.hasProperty("jei")) {
@@ -97,22 +99,36 @@ processResources {
 	}
 }
 
-// The tests that wait for unassisted bees and phantoms take much longer than the rest, so they are opt-in
-// (-PnaturalTests): only then are their classes added to the game test entrypoint.
+// Optional tests are opt-in, and only then are their classes added to the game test mod's entrypoints:
+// -PnaturalTests for the slow tests that wait for unassisted bees and phantoms, -Pjei for the client test of the JEI
+// plugin (-Pjei=only runs just that client test).
 tasks.named("processGametestResources") {
 	def natural = project.hasProperty("naturalTests")
+	def jei = project.hasProperty("jei") ? project.property("jei").toString() : "off"
 	inputs.property "naturalTests", natural
+	inputs.property "jei", jei
 
 	doLast {
+		if (!natural && jei == "off") {
+			return
+		}
+
+		def file = new File(destinationDir, "fabric.mod.json")
+		def mod = new groovy.json.JsonSlurper().parse(file)
 		if (natural) {
-			def file = new File(destinationDir, "fabric.mod.json")
-			def mod = new groovy.json.JsonSlurper().parse(file)
 			mod.entrypoints["fabric-gametest"].addAll([
 				"xedziu.beetastic.gametest.NaturalBeeGameTest",
 				"xedziu.beetastic.gametest.NaturalPhantomGameTest"
 			])
-			file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod))
 		}
+		if (jei != "off") {
+			if (jei == "only") {
+				mod.entrypoints["fabric-client-gametest"].clear()
+			}
+			mod.entrypoints["fabric-client-gametest"].add("xedziu.beetastic.gametest.JeiClientGameTest")
+			mod.entrypoints["jei_mod_plugin"] = ["xedziu.beetastic.gametest.JeiRuntimeProbe"]
+		}
+		file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod))
 	}
 }
 
