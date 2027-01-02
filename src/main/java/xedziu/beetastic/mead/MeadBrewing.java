@@ -1,5 +1,8 @@
 package xedziu.beetastic.mead;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -9,6 +12,40 @@ import xedziu.beetastic.honey.NectarProfile;
 /** What the brewing stand does with honey and mead. The mixins add it to vanilla's potion brewing. */
 public final class MeadBrewing {
 	private MeadBrewing() {
+	}
+
+	/** One brewing step: what stands in the bottle slot, what is put on top and what the bottle becomes. */
+	public record Recipe(ItemStack input, ItemStack ingredient, ItemStack output) {
+	}
+
+	/**
+	 * Everything the brewing stand makes of honey: a mead from each bottle, then what the mead can be turned into.
+	 * For recipe viewers, which cannot see what the mixins add.
+	 */
+	public static List<Recipe> recipes() {
+		List<ItemStack> ingredients = List.of(
+			new ItemStack(Items.WHEAT),
+			new ItemStack(Items.REDSTONE),
+			new ItemStack(Items.GLOWSTONE_DUST)
+		);
+		List<Recipe> recipes = new ArrayList<>();
+		for (NectarProfile profile : NectarProfile.values()) {
+			addRecipes(NectarProducts.honeyBottle(profile), ingredients, recipes);
+		}
+		// The meads just found are the inputs of the upgrades.
+		for (Recipe base : List.copyOf(recipes)) {
+			addRecipes(base.output(), ingredients, recipes);
+		}
+		return recipes;
+	}
+
+	private static void addRecipes(ItemStack source, List<ItemStack> ingredients, List<Recipe> recipes) {
+		for (ItemStack ingredient : ingredients) {
+			ItemStack mead = result(source, ingredient);
+			if (mead != null) {
+				recipes.add(new Recipe(source, ingredient, mead));
+			}
+		}
 	}
 
 	/** Redstone and glowstone dust are vanilla ingredients already. */

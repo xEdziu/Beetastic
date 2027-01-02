@@ -1,6 +1,5 @@
 package xedziu.beetastic.client.jei;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import mezz.jei.api.IModPlugin;
@@ -19,8 +18,6 @@ import net.minecraft.world.item.Items;
 
 import xedziu.beetastic.Beetastic;
 import xedziu.beetastic.component.BeetasticComponents;
-import xedziu.beetastic.component.NectarProducts;
-import xedziu.beetastic.honey.NectarProfile;
 import xedziu.beetastic.mead.MeadBrewing;
 import xedziu.beetastic.mead.MeadContent;
 import xedziu.beetastic.mead.MeadDrink;
@@ -54,40 +51,16 @@ public class BeetasticJeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
-		registration.addRecipes(RecipeTypes.BREWING, meadRecipes(registration.getVanillaRecipeFactory()));
-	}
-
-	/** Everything the brewing stand makes of honey: a mead from each bottle, then what the mead can be turned into. */
-	private static List<IJeiBrewingRecipe> meadRecipes(IVanillaRecipeFactory factory) {
-		List<ItemStack> ingredients = List.of(
-			new ItemStack(Items.WHEAT),
-			new ItemStack(Items.REDSTONE),
-			new ItemStack(Items.GLOWSTONE_DUST)
+		IVanillaRecipeFactory factory = registration.getVanillaRecipeFactory();
+		registration.addRecipes(
+			RecipeTypes.BREWING,
+			MeadBrewing.recipes().stream().map(recipe -> jeiRecipe(factory, recipe)).toList()
 		);
-		List<IJeiBrewingRecipe> recipes = new ArrayList<>();
-		for (NectarProfile profile : NectarProfile.values()) {
-			addRecipes(factory, NectarProducts.honeyBottle(profile), ingredients, recipes);
-		}
-		// The meads just found are the inputs of the upgrades.
-		for (IJeiBrewingRecipe base : List.copyOf(recipes)) {
-			addRecipes(factory, base.getPotionOutput(), ingredients, recipes);
-		}
-		return recipes;
 	}
 
-	private static void addRecipes(
-		IVanillaRecipeFactory factory,
-		ItemStack source,
-		List<ItemStack> ingredients,
-		List<IJeiBrewingRecipe> recipes
-	) {
-		for (ItemStack ingredient : ingredients) {
-			ItemStack mead = MeadBrewing.result(source, ingredient);
-			if (mead != null) {
-				Identifier uid = Beetastic.id("brewing/" + MeadDrink.profile(mead).id().getPath()
-					+ "_mead_" + MeadDrink.strength(mead).getSerializedName());
-				recipes.add(factory.createBrewingRecipe(List.of(ingredient), source, mead, uid));
-			}
-		}
+	private static IJeiBrewingRecipe jeiRecipe(IVanillaRecipeFactory factory, MeadBrewing.Recipe recipe) {
+		Identifier uid = Beetastic.id("brewing/" + MeadDrink.profile(recipe.output()).id().getPath()
+			+ "_mead_" + MeadDrink.strength(recipe.output()).getSerializedName());
+		return factory.createBrewingRecipe(List.of(recipe.ingredient()), recipe.input(), recipe.output(), uid);
 	}
 }
