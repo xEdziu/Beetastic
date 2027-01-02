@@ -31,6 +31,21 @@ repositories {
 		}
 	}
 
+	// REI and what it needs to run.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Shedaniel"
+				url = "https://maven.shedaniel.me"
+			}
+		}
+		filter {
+			includeGroup "me.shedaniel"
+			includeGroup "me.shedaniel.cloth"
+			includeGroup "dev.architectury"
+		}
+	}
+
 	if (project.hasProperty("sodium")) {
 		exclusiveContent {
 			forRepository {
@@ -76,16 +91,29 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// The optional JEI plugin needs only the API to compile; JEI is never bundled.
-	compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+	// The optional recipe viewer plugins need only the APIs to compile; the viewers are never bundled.
+	[
+		"mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}",
+		"me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}",
+		// The brewing category and its registration.
+		"me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}",
+		// Named by the signatures of the REI API.
+		"dev.architectury:architectury-fabric:${project.architectury_version}"
+	].each {
+		compileOnly it
+		gametestCompileOnly it
+	}
 
-	gametestCompileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
-
-	// Opt-in (-Pjei): runs the game with JEI. Its POM asks for a newer loader than its mod metadata does, so the
-	// project's own loader stays.
-	if (project.hasProperty("jei")) {
-		localRuntime("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
-			exclude group: "net.fabricmc", module: "fabric-loader"
+	// Opt-in (-Pjei, -Prei): runs the game with the viewer. JEI's POM asks for a newer loader than its mod metadata
+	// does, so the project's own loader stays.
+	[
+		jei: "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}",
+		rei: "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
+	].each { property, viewer ->
+		if (project.hasProperty(property)) {
+			localRuntime(viewer) {
+				exclude group: "net.fabricmc", module: "fabric-loader"
+			}
 		}
 	}
 
