@@ -23,6 +23,11 @@ public final class NectarDelivery {
 			return;
 		}
 
+		// Writing to a hive with a fire nearby makes vanilla empty it, here in the middle of releasing this bee.
+		if (hive.isFireNearby()) {
+			return;
+		}
+
 		BlockState hiveState = level.getBlockState(hivePos);
 		if (!hiveState.hasProperty(BeehiveBlock.HONEY_LEVEL)) {
 			return;
@@ -39,8 +44,7 @@ public final class NectarDelivery {
 			profile = NectarProfile.fromFlower(level.getBlockState(flowerPos));
 		}
 
-		NectarBatch current = hive.getAttachedOrCreate(BeetasticAttachments.HIVE_NECTAR_BATCH);
+		NectarBatch current = hive.getAttachedOrElse(BeetasticAttachments.HIVE_NECTAR_BATCH, NectarBatch.EMPTY);
 		hive.setAttached(BeetasticAttachments.HIVE_NECTAR_BATCH, current.recordDelivery(honeyLevel, profile));
-		hive.setChanged();
 	}
 }
