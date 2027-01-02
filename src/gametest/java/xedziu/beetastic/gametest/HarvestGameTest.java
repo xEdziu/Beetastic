@@ -11,6 +11,7 @@ import static xedziu.beetastic.gametest.HiveTestSupport.placeHive;
 import static xedziu.beetastic.gametest.HiveTestSupport.useOnHive;
 import static xedziu.beetastic.honey.NectarProfile.CORNFLOWER;
 import static xedziu.beetastic.honey.NectarProfile.DANDELION;
+import static xedziu.beetastic.honey.NectarProfile.POPPY;
 import static xedziu.beetastic.honey.NectarProfile.WILDFLOWER;
 
 import java.util.List;
@@ -235,6 +236,25 @@ public class HarvestGameTest {
 		deliverNectar(helper, Blocks.CORNFLOWER);
 
 		assertBatch(helper, hive, CORNFLOWER);
+		helper.succeed();
+	}
+
+	// Vanilla sometimes adds two honey levels for one delivery.
+	@GameTest
+	public void deliveryFillsASkippedLevelWithTheLastContribution(GameTestHelper helper) {
+		BeehiveBlockEntity hive = placeHive(helper, 3, DANDELION, CORNFLOWER);
+		deliverNectar(helper, Blocks.POPPY);
+
+		assertBatch(helper, hive, DANDELION, CORNFLOWER, CORNFLOWER, POPPY);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void deliveryFillsUnknownLevelsWithWildflower(GameTestHelper helper) {
+		BeehiveBlockEntity hive = placeHive(helper, 2);
+		deliverNectar(helper, Blocks.CORNFLOWER);
+
+		assertBatch(helper, hive, WILDFLOWER, WILDFLOWER, CORNFLOWER);
 		helper.succeed();
 	}
 
